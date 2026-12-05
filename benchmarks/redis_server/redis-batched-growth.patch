@@ -1,0 +1,74 @@
+--- a/rotated_bench_data.cpp
++++ b/rotated_bench_data.cpp
+@@ -1,5 +1,6 @@
+ #include "rotated_array.hpp"
+ 
++#include <algorithm>
+ #include <bit>
+ #include <limits>
+ #include <memory>
+@@ -39,9 +40,24 @@
+ 
+ struct Chunk {
+     explicit Chunk(Size bytes)
+-        : bytes(bytes), capacity(reserve_within(bytes)), store(capacity) {}
++        : bytes(bytes), capacity(reserve_within(bytes)), reserved_capacity(capacity), store(capacity) {}
++
++    void grow_for_backfill() {
++        const Size next_capacity = capacity + 1;
++        if (next_capacity > reserved_capacity) {
++            const Size batch_size = std::clamp<Size>(capacity / 32, 1, 64);
++            const Size next_reservation = capacity + batch_size;
++            store.reserve(next_reservation);
++            reserved_capacity = next_reservation;
++        }
++        // Redis checks this logical size to decide when to split the chunk.
++        capacity = next_capacity;
++        bytes = bytes_needed(capacity);
++    }
++
+     Size bytes;
+     Size capacity;
++    Size reserved_capacity;
+     Store store;
+ };
+ }
+@@ -52,7 +68,7 @@
+ extern "C" Size rls_count(const void* raw) { return static_cast<const Chunk*>(raw)->store.size(); }
+ extern "C" Size rls_bytes(const void* raw, bool include_struct) {
+     const auto* chunk = static_cast<const Chunk*>(raw);
+-    return include_struct ? bytes_needed(chunk->capacity) + sizeof(Chunk) : chunk->bytes;
++    return include_struct ? bytes_needed(chunk->reserved_capacity) + sizeof(Chunk) : chunk->bytes;
+ }
+ 
+ extern "C" Stamp rls_first(const void* raw) {
+@@ -90,11 +106,7 @@
+ extern "C" void rls_upsert(void* raw, Stamp stamp, double value, bool replace) {
+     auto& chunk = *static_cast<Chunk*>(raw);
+     if (replace) chunk.store.erase(chunk.store.lower_bound_rank(encode(stamp)));
+-    if (chunk.store.size() == chunk.capacity) {
+-        ++chunk.capacity;
+-        chunk.bytes = bytes_needed(chunk.capacity);
+-        chunk.store.reserve(chunk.capacity);
+-    }
++    if (chunk.store.size() == chunk.capacity) chunk.grow_for_backfill();
+     chunk.store.insert(encode(stamp, value));
+ }
+ 
+@@ -126,7 +138,7 @@
+     const auto ordered = chunk.store.normalize();
+     std::vector<Key> kept(ordered.begin(), ordered.begin() + low);
+     kept.insert(kept.end(), ordered.begin() + high, ordered.end());
+-    chunk.store = Store::from_sorted(kept, chunk.capacity);
++    chunk.store = Store::from_sorted(kept, chunk.reserved_capacity);
+     return high - low;
+ }
+ 
+@@ -151,6 +163,7 @@
+     auto head_store = Store::from_sorted(ordered.first(mid), mid);
+     head.store = std::move(head_store);
+     head.capacity = mid;
++    head.reserved_capacity = mid;
+     head.bytes = bytes_needed(mid);
+     return tail.release();
+ }

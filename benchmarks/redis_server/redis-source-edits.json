@@ -1,0 +1,99 @@
+{
+  "Makefile": {
+    "sha256": "e06272ddee7e29db230b94b40df897ca655ba4b6d3a0c0b948cde0266b2b9644",
+    "edits": [
+      [
+        168,
+        1,
+        [
+          "LD_LIBS += $(call flatten,$(LD_LIBS.deps)) $(ROOT)/rotated_bench_data.o\n"
+        ]
+      ],
+      [
+        175,
+        0,
+        [
+          "\trotated_bench_chunk.c\n"
+        ]
+      ],
+      [
+        387,
+        1,
+        [
+          "$(TARGET): $(BIN_DIRS) $(MISSING_DEPS) $(OBJECTS) $(ROOT)/rotated_bench_data.o\n"
+        ]
+      ]
+    ]
+  },
+  "src/chunk.c": {
+    "sha256": "6f54aef13f23c0993496456950bdabb999a382d9c1a1f8acaf1c7e7c0af883bf",
+    "edits": [
+      [
+        167,
+        0,
+        [
+          "static size_t searchTimestamp(const Chunk *chunk, timestamp_t ts, bool upper) {\n",
+          "    size_t first = 0, last = chunk->num_samples;\n",
+          "    while (first < last) {\n",
+          "        size_t middle = first + (last - first) / 2;\n",
+          "        timestamp_t candidate = chunk->samples[middle].timestamp;\n",
+          "        if (candidate < ts || (upper && candidate == ts)) first = middle + 1;\n",
+          "        else last = middle;\n",
+          "    }\n",
+          "    return first;\n",
+          "}\n",
+          "\n"
+        ]
+      ],
+      [
+        171,
+        10,
+        [
+          "    size_t i = searchTimestamp(regChunk, ts, false);\n",
+          "    Sample *sample = i < regChunk->num_samples ? ChunkGetSample(regChunk, i) : NULL;\n"
+        ]
+      ],
+      [
+        257,
+        27,
+        [
+          "    const size_t si = searchTimestamp(_chunk, start, false);\n",
+          "    const size_t after = searchTimestamp(_chunk, end, true);\n",
+          "    if (si >= after) return;\n",
+          "    const size_t ei = after - 1;\n",
+          "    size_t i;\n",
+          "    enrichedChunk->samples.num_samples = after - si;\n"
+        ]
+      ]
+    ]
+  },
+  "src/generic_chunk.c": {
+    "sha256": "07eb5cd7b026dd3b1872b4066de8e5bc20510c1458ef9e71e11947c56fead8e1",
+    "edits": [
+      [
+        9,
+        0,
+        [
+          "extern const ChunkFuncs rotatedBenchChunk;\n",
+          "\n"
+        ]
+      ],
+      [
+        101,
+        1,
+        [
+          "        case CHUNK_REGULAR: {\n",
+          "            const char *layout = getenv(\"RLS_BENCH_LAYOUT\");\n",
+          "            if (layout && strcmp(layout, \"rotated\") == 0) return &rotatedBenchChunk;\n"
+        ]
+      ],
+      [
+        103,
+        0,
+        [
+          "        }\n"
+        ]
+      ]
+    ]
+  }
+}

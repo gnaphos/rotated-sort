@@ -1,0 +1,52 @@
+trial,layout,workload,storage,test,rps,p50_ms,p99_ms,sample_count
+1,stock,core,,SET,309597.50,0.087,0.135,
+1,stock,core,,GET,305810.41,0.087,0.127,
+1,stock,core,,ZADD,335570.47,0.079,0.159,
+1,stock,random-add,compressed-4KiB,TS.ADD bench:random 1__rand_int__ 1.25 ON_DUPLICATE LAST,45871.56,1.055,1.535,99951
+1,stock,full-range,compressed-4KiB,TS.RANGE ts - +,48.94,140.159,182.271,90000
+1,stock,random-add,uncompressed-64KiB,TS.ADD bench:random 1__rand_int__ 1.25 ON_DUPLICATE LAST,216919.73,0.183,0.559,99951
+1,stock,full-range,uncompressed-64KiB,TS.RANGE ts - +,49.12,76.543,175.103,90000
+1,packed,core,,SET,292397.66,0.095,0.159,
+1,packed,core,,GET,301204.84,0.095,0.135,
+1,packed,core,,ZADD,343642.59,0.079,0.151,
+1,packed,random-add,uncompressed-64KiB,TS.ADD bench:random 1__rand_int__ 1.25 ON_DUPLICATE LAST,277008.31,0.135,0.471,99951
+1,packed,full-range,uncompressed-64KiB,TS.RANGE ts - +,48.78,91.391,220.671,90000
+1,rotated,core,,SET,309597.50,0.087,0.143,
+1,rotated,core,,GET,338983.06,0.079,0.127,
+1,rotated,core,,ZADD,341296.91,0.079,0.151,
+1,rotated,random-add,uncompressed-64KiB,TS.ADD bench:random 1__rand_int__ 1.25 ON_DUPLICATE LAST,132100.39,0.351,0.543,99951
+1,rotated,full-range,uncompressed-64KiB,TS.RANGE ts - +,48.88,136.575,173.311,90000
+2,packed,core,,SET,335570.47,0.079,0.151,
+2,packed,core,,GET,319488.81,0.079,0.135,
+2,packed,core,,ZADD,348432.06,0.079,0.159,
+2,packed,random-add,uncompressed-64KiB,TS.ADD bench:random 1__rand_int__ 1.25 ON_DUPLICATE LAST,263852.25,0.143,0.463,99951
+2,packed,full-range,uncompressed-64KiB,TS.RANGE ts - +,47.12,148.351,175.615,90000
+2,rotated,core,,SET,333333.31,0.079,0.151,
+2,rotated,core,,GET,331125.84,0.079,0.127,
+2,rotated,core,,ZADD,352112.66,0.071,0.151,
+2,rotated,random-add,uncompressed-64KiB,TS.ADD bench:random 1__rand_int__ 1.25 ON_DUPLICATE LAST,133868.81,0.343,0.535,99951
+2,rotated,full-range,uncompressed-64KiB,TS.RANGE ts - +,49.00,68.863,174.463,90000
+2,stock,core,,SET,295858.00,0.095,0.143,
+2,stock,core,,GET,309597.50,0.087,0.135,
+2,stock,core,,ZADD,335570.47,0.079,0.167,
+2,stock,random-add,compressed-4KiB,TS.ADD bench:random 1__rand_int__ 1.25 ON_DUPLICATE LAST,46104.20,1.039,1.575,99951
+2,stock,full-range,compressed-4KiB,TS.RANGE ts - +,48.78,158.591,179.199,90000
+2,stock,random-add,uncompressed-64KiB,TS.ADD bench:random 1__rand_int__ 1.25 ON_DUPLICATE LAST,242130.77,0.167,0.471,99951
+2,stock,full-range,uncompressed-64KiB,TS.RANGE ts - +,48.71,153.215,175.103,90000
+3,rotated,core,,SET,303951.38,0.087,0.143,
+3,rotated,core,,GET,304878.03,0.087,0.135,
+3,rotated,core,,ZADD,335570.47,0.079,0.151,
+3,rotated,random-add,uncompressed-64KiB,TS.ADD bench:random 1__rand_int__ 1.25 ON_DUPLICATE LAST,133689.83,0.351,0.519,99951
+3,rotated,full-range,uncompressed-64KiB,TS.RANGE ts - +,50.96,89.279,175.487,90000
+3,stock,core,,SET,308641.97,0.087,0.183,
+3,stock,core,,GET,318471.31,0.079,0.135,
+3,stock,core,,ZADD,352112.66,0.079,0.151,
+3,stock,random-add,compressed-4KiB,TS.ADD bench:random 1__rand_int__ 1.25 ON_DUPLICATE LAST,45703.84,1.055,1.551,99951
+3,stock,full-range,compressed-4KiB,TS.RANGE ts - +,47.29,77.695,183.167,90000
+3,stock,random-add,uncompressed-64KiB,TS.ADD bench:random 1__rand_int__ 1.25 ON_DUPLICATE LAST,264550.28,0.151,0.375,99951
+3,stock,full-range,uncompressed-64KiB,TS.RANGE ts - +,48.71,155.263,174.591,90000
+3,packed,core,,SET,323624.62,0.079,0.135,
+3,packed,core,,GET,322580.66,0.079,0.127,
+3,packed,core,,ZADD,347222.25,0.079,0.159,
+3,packed,random-add,uncompressed-64KiB,TS.ADD bench:random 1__rand_int__ 1.25 ON_DUPLICATE LAST,278551.53,0.135,0.455,99951
+3,packed,full-range,uncompressed-64KiB,TS.RANGE ts - +,48.74,147.839,201.983,90000

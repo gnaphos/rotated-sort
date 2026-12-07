@@ -1,4 +1,5 @@
 #include "rotated_array.hpp"
+#include "benchmark_chunk_stores.hpp"
 
 #include <algorithm>
 #include <bit>
@@ -7,9 +8,17 @@
 
 namespace {
 using Key = __uint128_t;
+#if defined(RLS_BENCH_SLOTTED)
+using Store = SlottedBenchStore<Key>;
+#elif defined(RLS_BENCH_PACKED)
+using Store = PackedBenchStore<Key>;
+#else
 using Store = rotated_sort::RotatedArray<Key>;
+#endif
 using Stamp = std::uint64_t;
 using Size = std::size_t;
+Size buffer_growths = 0;
+Size chunk_splits = 0;
 
 struct Sample {
     Stamp timestamp;
@@ -27,9 +36,15 @@ Sample decode(Key key) {
 }
 
 Size bytes_needed(Size count) {
+#if defined(RLS_BENCH_SLOTTED)
+    return count * (sizeof(Key) + sizeof(Store::Slot));
+#elif defined(RLS_BENCH_PACKED)
+    return count * sizeof(Key);
+#else
     Size blocks = 0;
     while (blocks * (blocks + 3) / 2 < count) ++blocks;
     return count * sizeof(Key) + blocks * sizeof(Size);
+#endif
 }
 
 Size reserve_within(Size bytes) {
@@ -42,13 +57,22 @@ struct Chunk {
     explicit Chunk(Size bytes)
         : bytes(bytes), capacity(reserve_within(bytes)), reserved_capacity(capacity), store(capacity) {}
 
+    explicit Chunk(Store&& contents)
+        : bytes(bytes_needed(contents.size())), capacity(contents.size()), reserved_capacity(capacity),
+          store(std::move(contents)) {}
+
     void grow_for_backfill() {
         const Size next_capacity = capacity + 1;
         if (next_capacity > reserved_capacity) {
+#if defined(RLS_BENCH_SINGLE_SAMPLE_GROWTH)
+            const Size batch_size = 1;
+#else
             const Size batch_size = std::clamp<Size>(capacity / 32, 1, 64);
+#endif
             const Size next_reservation = capacity + batch_size;
             store.reserve(next_reservation);
             reserved_capacity = next_reservation;
+            ++buffer_growths;
         }
         // Redis checks this logical size to decide when to split the chunk.
         capacity = next_capacity;
@@ -64,6 +88,11 @@ struct Chunk {
 
 extern "C" void* rls_new(Size bytes) { return new Chunk(bytes); }
 extern "C" void rls_free(void* raw) { delete static_cast<Chunk*>(raw); }
+
+extern "C" void rls_replay_stats(Size* growths, Size* splits) {
+    *growths = buffer_growths;
+    *splits = chunk_splits;
+}
 
 extern "C" Size rls_count(const void* raw) { return static_cast<const Chunk*>(raw)->store.size(); }
 extern "C" Size rls_bytes(const void* raw, bool include_struct) {
@@ -156,14 +185,20 @@ extern "C" void* rls_clone(const void* raw) {
 
 extern "C" void* rls_split(void* raw) {
     auto& head = *static_cast<Chunk*>(raw);
+    const Size mid = (head.store.size() + 1) / 2;
+#if defined(RLS_BENCH_SLOTTED)
+    const Size tail_size = head.store.size() - mid;
+    auto tail = std::make_unique<Chunk>(head.store.copy_range(mid, head.store.size(), tail_size));
+    auto head_store = head.store.copy_range(0, mid, mid);
+#else
     const auto ordered = head.store.normalize();
-    const Size mid = (ordered.size() + 1) / 2;
-    auto tail = std::make_unique<Chunk>(bytes_needed(ordered.size() - mid));
-    tail->store = Store::from_sorted(ordered.subspan(mid), tail->capacity);
+    auto tail = std::make_unique<Chunk>(Store::from_sorted(ordered.subspan(mid), ordered.size() - mid));
     auto head_store = Store::from_sorted(ordered.first(mid), mid);
+#endif
     head.store = std::move(head_store);
     head.capacity = mid;
     head.reserved_capacity = mid;
     head.bytes = bytes_needed(mid);
+    ++chunk_splits;
     return tail.release();
 }

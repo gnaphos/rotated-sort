@@ -133,14 +133,19 @@ def fields(text):
     return dict(part.split("=", 1) for part in text.split(",") if "=" in part)
 
 
+def replay_counters(client):
+    values = info_map(client.cmd("INFO", "timeseries_chunk_replay"))
+    return tuple(int(values[key]) for key in ("timeseries_buffer_growths", "timeseries_chunk_splits"))
+
+
 def series_info(client, key):
     row = client.cmd("TS.INFO", key)
     return dict(zip(row[::2], row[1::2]))
 
 
-def verify(client):
+def verify(client, encoding="UNCOMPRESSED"):
     name = "verification"
-    client.cmd("TS.CREATE", name, "ENCODING", "UNCOMPRESSED", "CHUNK_SIZE", 64, "DUPLICATE_POLICY", "LAST")
+    client.cmd("TS.CREATE", name, "ENCODING", encoding, "CHUNK_SIZE", 64, "DUPLICATE_POLICY", "LAST")
     expect = {}
     for ts in range(100, 0, -1):
         assert client.cmd("TS.ADD", name, ts, ts / 4) == ts
@@ -159,17 +164,19 @@ def verify(client):
     client.cmd("DEL", name)
 
 
-def measure(client, cap, params, *, keys=KEYS, multichunk=False):
+def measure(client, cap, params, *, keys=KEYS, multichunk=False, counters=False, verify_all=False,
+            encoding="UNCOMPRESSED"):
     initial, arrivals, actual_late, commands, count = params
     for key in keys:
         client.cmd("DEL", key)
-        assert client.cmd("TS.CREATE", key, "ENCODING", "UNCOMPRESSED", "CHUNK_SIZE", cap * 16) == b"OK"
+        assert client.cmd("TS.CREATE", key, "ENCODING", encoding, "CHUNK_SIZE", cap * 16) == b"OK"
     for start in range(0, len(initial), 128):
         batch = initial[start : start + 128]
         for key in keys:
             args = [item for ts, value in batch for item in (key, ts, value)]
             response = client.cmd("TS.MADD", *args)
             assert response == [ts for ts, _ in batch]
+    initial_counters = replay_counters(client) if counters else ()
     client.cmd("CONFIG", "RESETSTAT")
     clock = perf_counter()
     client.run(commands)
@@ -184,13 +191,17 @@ def measure(client, cap, params, *, keys=KEYS, multichunk=False):
     if int(adds["calls"]) != len(keys) * len(arrivals) or int(ranges.get("calls", "0")) != count - int(adds["calls"]):
         raise AssertionError(f"wrong workload counts: {adds}, {ranges}, {count}")
     expected = sorted(initial + arrivals)
-    observed = [(ts, float(value)) for ts, value in client.cmd("TS.RANGE", keys[0], "-", "+")]
-    if observed != expected:
-        raise AssertionError("full sorted range differed")
+    for key in keys if verify_all else keys[:1]:
+        observed = [(ts, float(value)) for ts, value in client.cmd("TS.RANGE", key, "-", "+")]
+        if observed != expected:
+            raise AssertionError(f"full sorted range differed for {key}")
     memories = [series_info(client, key) for key in keys]
     assert all(info[b"totalSamples"] == len(expected) for info in memories)
+    assert all(info[b"chunkType"] == encoding.lower().encode() and info[b"chunkSize"] == cap * 16
+               for info in memories)
     chunk_counts = [info[b"chunkCount"] for info in memories]
-    assert all((chunks > 1 if multichunk else chunks == 1) for chunks in chunk_counts)
+    if encoding == "UNCOMPRESSED":
+        assert all((chunks > 1 if multichunk else chunks == 1) for chunks in chunk_counts)
     result = [
         100 * actual_late / len(arrivals), count / elapsed, float(adds["usec_per_call"]),
         float(ranges.get("usec_per_call", 0)), float(add_latency.get("p99", 0)),
@@ -199,6 +210,8 @@ def measure(client, cap, params, *, keys=KEYS, multichunk=False):
     if multichunk:
         combined_us = int(adds["usec"]) + int(ranges.get("usec", "0"))
         result.extend((combined_us / int(adds["calls"]), median(chunk_counts)))
+    if counters:
+        result.extend(final - initial for initial, final in zip(initial_counters, replay_counters(client)))
     return result
 
 

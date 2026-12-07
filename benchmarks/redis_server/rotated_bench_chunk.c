@@ -16,6 +16,16 @@ size_t rls_range(const void *raw, uint64_t start, uint64_t end, uint64_t *timest
 size_t rls_delete_range(void *raw, uint64_t start, uint64_t end);
 void *rls_clone(const void *raw);
 void *rls_split(void *raw);
+void rls_replay_stats(size_t *growths, size_t *splits);
+
+void rls_bench_info(RedisModuleInfoCtx *ctx, int crash_report) {
+    if (crash_report) return;
+    size_t growths, splits;
+    rls_replay_stats(&growths, &splits);
+    RedisModule_InfoAddSection(ctx, "chunk_replay");
+    RedisModule_InfoAddFieldULongLong(ctx, "buffer_growths", growths);
+    RedisModule_InfoAddFieldULongLong(ctx, "chunk_splits", splits);
+}
 
 static int rls_defrag(RedisModuleDefragCtx *ctx, void *data, unsigned char *key,
                       size_t keylen, void **newptr) {

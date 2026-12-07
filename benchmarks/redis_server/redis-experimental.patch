@@ -1,0 +1,133 @@
+diff --git a/Makefile b/Makefile
+index e0bd3c8..753dcae 100644
+--- a/Makefile
++++ b/Makefile
+@@ -166,13 +166,14 @@ define LD_LIBS.deps +=
+ 	  $(RMUTIL)
+ 	  $(CPU_FEATURES)
+ endef
+-LD_LIBS += $(call flatten,$(LD_LIBS.deps))
++LD_LIBS += $(call flatten,$(LD_LIBS.deps)) $(ROOT)/rotated_bench_data.o
+ 
+ LD_LIBS.ext += ssl crypto
+ LD_FLAGS.macos += -L$(openssl_prefix)/lib
+ 
+ define _SOURCES
+ 	chunk.c
++	rotated_bench_chunk.c
+ 	common.c
+ 	compaction.c
+ 	compressed_chunk.c
+@@ -385,7 +386,7 @@ $(REGULAR_OBJECTS) : $(BINDIR)/%.o : $(SRCDIR)/%.c
+ 	@echo Compiling $<...
+ 	$(SHOW)$(CC) $(CC_FLAGS) $(CC_C_FLAGS) -c $< -o $@
+ 
+-$(TARGET): $(BIN_DIRS) $(MISSING_DEPS) $(OBJECTS)
++$(TARGET): $(BIN_DIRS) $(MISSING_DEPS) $(OBJECTS) $(ROOT)/rotated_bench_data.o
+ 	@echo Linking $@...
+ 	$(SHOW)$(CXX) $(SO_LD_FLAGS) $(LD_FLAGS) -o $@ $(OBJECTS) $(LD_LIBS)
+ 
+diff --git a/src/chunk.c b/src/chunk.c
+index 113acf2..9426f76 100644
+--- a/src/chunk.c
++++ b/src/chunk.c
+@@ -165,20 +165,23 @@ static void upsertChunk(Chunk *chunk, size_t idx, Sample *sample) {
+  * @param size
+  * @return
+  */
++static size_t searchTimestamp(const Chunk *chunk, timestamp_t ts, bool upper) {
++    size_t first = 0, last = chunk->num_samples;
++    while (first < last) {
++        size_t middle = first + (last - first) / 2;
++        timestamp_t candidate = chunk->samples[middle].timestamp;
++        if (candidate < ts || (upper && candidate == ts)) first = middle + 1;
++        else last = middle;
++    }
++    return first;
++}
++
+ ChunkResult Uncompressed_UpsertSample(UpsertCtx *uCtx, int *size, DuplicatePolicy duplicatePolicy) {
+     *size = 0;
+     Chunk *regChunk = (Chunk *)uCtx->inChunk;
+     timestamp_t ts = uCtx->sample.timestamp;
+-    short numSamples = regChunk->num_samples;
+-    // find sample location
+-    size_t i = 0;
+-    Sample *sample = NULL;
+-    for (; i < numSamples; ++i) {
+-        sample = ChunkGetSample(regChunk, i);
+-        if (ts <= sample->timestamp) {
+-            break;
+-        }
+-    }
++    size_t i = searchTimestamp(regChunk, ts, false);
++    Sample *sample = i < regChunk->num_samples ? ChunkGetSample(regChunk, i) : NULL;
+     // update value in case timestamp exists
+     if (sample != NULL && ts == sample->timestamp) {
+         ChunkResult cr = handleDuplicateSample(duplicatePolicy, *sample, &uCtx->sample);
+@@ -255,33 +258,12 @@ void Uncompressed_ProcessChunk(const Chunk_t *chunk,
+         return;
+     }
+ 
+-    size_t si = _chunk->num_samples, ei = _chunk->num_samples - 1, i = 0;
+-
+-    // find start index
+-    for (; i < _chunk->num_samples; i++) {
+-        if (_chunk->samples[i].timestamp >= start) {
+-            si = i;
+-            break;
+-        }
+-    }
+-
+-    if (si == _chunk->num_samples) { // all TS are smaller than start
+-        return;
+-    }
+-
+-    // find end index
+-    for (; i < _chunk->num_samples; i++) {
+-        if (_chunk->samples[i].timestamp > end) {
+-            ei = i - 1;
+-            break;
+-        }
+-    }
+-
+-    enrichedChunk->samples.num_samples = ei - si + 1;
+-    if (enrichedChunk->samples.num_samples == 0) {
+-        return;
+-    }
+-
++    const size_t si = searchTimestamp(_chunk, start, false);
++    const size_t after = searchTimestamp(_chunk, end, true);
++    if (si >= after) return;
++    const size_t ei = after - 1;
++    size_t i;
++    enrichedChunk->samples.num_samples = after - si;
+     if (unlikely(reverse)) {
+         for (i = 0; i < enrichedChunk->samples.num_samples; ++i) {
+             enrichedChunk->samples.timestamps[i] = _chunk->samples[ei - i].timestamp;
+diff --git a/src/generic_chunk.c b/src/generic_chunk.c
+index df6bded..b5d6b8f 100644
+--- a/src/generic_chunk.c
++++ b/src/generic_chunk.c
+@@ -7,6 +7,8 @@
+ #include <math.h>
+ #include "rmutil/alloc.h"
+ 
++extern const ChunkFuncs rotatedBenchChunk;
++
+ static const ChunkFuncs regChunk = {
+     .NewChunk = Uncompressed_NewChunk,
+     .FreeChunk = Uncompressed_FreeChunk,
+@@ -99,8 +101,11 @@ ChunkResult handleDuplicateSample(DuplicatePolicy policy, Sample oldSample, Samp
+ 
+ const ChunkFuncs *GetChunkClass(CHUNK_TYPES_T chunkType) {
+     switch (chunkType) {
+-        case CHUNK_REGULAR:
++        case CHUNK_REGULAR: {
++            const char *layout = getenv("RLS_BENCH_LAYOUT");
++            if (layout && strcmp(layout, "rotated") == 0) return &rotatedBenchChunk;
+             return &regChunk;
++        }
+         case CHUNK_COMPRESSED:
+             return &comprChunk;
+     }

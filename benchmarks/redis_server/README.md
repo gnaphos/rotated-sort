@@ -11,7 +11,7 @@ Use a scratch directory with Redis 8.10.1 in `redis-core` and RedisTimeSeries v8
 From this benchmark directory, with `BENCH_BUILD` set to the absolute scratch directory, prepare the experimental build as follows.
 
 ```sh
-python3 apply_redis_changes.py "$BENCH_BUILD/redis-timeseries-8"
+git -C "$BENCH_BUILD/redis-timeseries-8" apply "$PWD/redis-experimental.patch"
 cp rotated_bench_chunk.c "$BENCH_BUILD/redis-timeseries-8/src/"
 c++ -std=c++20 -O3 -DNDEBUG -fPIC -I../.. -c rotated_bench_data.cpp \
     -o "$BENCH_BUILD/redis-timeseries-8/rotated_bench_data.o"
@@ -58,10 +58,9 @@ The matched comparison uses a 64 KiB uncompressed chunk budget. The stock defaul
 
 After a chunk fills, the rotated implementation reserves space for up to 64 samples at once. Each inserted sample still advances the logical chunk size by one. Redis uses that logical size for its split threshold and `TS.INFO` includes the reserved space in its series memory estimate.
 
-Keep the original experimental module at `timeseries-experimental.so` and build the updated module to `timeseries-growth.so`. To reproduce the original module, reverse the [growth patch](redis-batched-growth.patch) on a temporary copy of the current bridge source and compile it using the same C++ settings.
+Keep the original experimental module at `timeseries-experimental.so` and build the updated module to `timeseries-growth.so`. To rebuild the single-sample growth variant with the current bridge, add `-DRLS_BENCH_SINGLE_SAMPLE_GROWTH` when compiling `rotated_bench_data.cpp` and link it into the baseline module. The [original patch](redis-batched-growth.patch) records the change that introduced batching.
 
 ```sh
-patch -R -o "$BENCH_BUILD/rotated-before-growth.cpp" rotated_bench_data.cpp < redis-batched-growth.patch
 python3 compare_redis_benchmark.py "$BENCH_BUILD" --growth-module "$BENCH_BUILD/timeseries-growth.so" \
     --trials 8 > results/redis-growth-arm64-trials.csv
 ```
@@ -93,3 +92,91 @@ c++ -std=c++20 -O3 -DNDEBUG ../compare_redis_chunk.cpp -o /tmp/compare-redis-chu
 ```
 
 [Per-trial timings](results/chunk-slotted-arm64-trials.csv)
+
+## Redis replay by lateness distance and burst length
+
+The replay compares stock uncompressed Redis Time Series with three layouts using the same Redis adapter and batched growth policy. The matched layouts are a packed array with binary search, the rotated array, and an array of samples indexed by sorted 16-bit slot identifiers. They use the same configured chunk-byte budget, including layout metadata. Their final series sizes can differ.
+
+Use the pinned build above, preserve the stock module, and apply `redis-replay-metrics.patch` after `redis-experimental.patch`. The replay patch exposes the cumulative number of backing-buffer growths and chunk splits via `INFO timeseries_chunk_replay`. Build and link the bridge with `-DRLS_BENCH_PACKED` for `timeseries-replay-packed.so`, with `-DRLS_BENCH_SLOTTED` for `timeseries-replay-slotted.so`, and with neither flag for `timeseries-replay-rotated.so`. Copy the three modules to a common directory and pass it as `REPLAY_MODULES`.
+
+```sh
+python3 compare_backfill_patterns.py "$BENCH_BUILD" "$REPLAY_MODULES" --trials 6 \
+    > results/redis-backfill-patterns-arm64-trials.csv
+```
+
+The default sweep tests 64 and 256 KiB chunks, 10% and 50% late writes, 1–64 or 4,096–8,192 nominal sample intervals of lateness, and scattered or 64-write bursts. It runs each case with writes only and with one short range read per ten writes. Each trial replays the same workload on all four layouts and checks the full contents of both series after timing. The per-trial CSV records command throughput, Redis execution time, layout counters, and the per-series memory estimate from `TS.INFO`. The counters cover both series during timed replay and count each capacity growth or split once. The memory figures are final allocation estimates from the module.
+
+For observed arrivals, pass `--trace /path/to/arrivals.csv` with integer `event_time_ms` and `arrival_time_ms` columns, or use the matching `_us` columns for microsecond timestamps. The runner orders records by arrival time, using file order for ties by default, and assigns distinct Redis timestamps to records that share an event time. By default the CSV needs at least three nominal chunks' worth of records and the first two chunks' worth serve as prefill. Use `--trace-prefill` to set a fixed prefill count and `--range-every 0` to replay writes only.
+
+### NOAA MADIS METAR replay
+
+The projected trace retains the observation time (`timeObs`), receipt time (`timeReceived`), and station identifier from NOAA's 2026-12-04 00:00 UTC nominal-hour file. It contains 8,013 reports from 4,637 stations. Observation times span 23:45–00:44 UTC and recorded receipt times span 23:38–01:40 UTC. The source file was `20261204_0000.gz` with SHA-256 `c579c64f97320a5fe90a6109a18e3946fb23f0c43dd3453fa1d23f2d122ffc32`. Regenerate the projected trace with `python3 project_madis_trace.py /path/to/20261204_0000.gz > results/madis-metar-20261204-00-arrivals.csv`. [NOAA data archive](https://madis-data.ncep.noaa.gov/madisPublic1/data/point/metar/netcdf/) · [NOAA METAR documentation](https://madis.ncep.noaa.gov/madis_metar.shtml)
+
+The replay combines all stations into one logical ingestion stream and runs it on two identical Redis keys. Each observation receives a distinct Redis timestamp within its original event-time bucket and an ordinal-derived value. The first 4,260 arrivals through 00:10 UTC are sorted for prefill, and the remaining 3,753 are written in receipt-minute order. Because the receipt clock is quantized to minutes, we measure both archive order and ascending observation time within ties. The mixed workload adds one 60-second range query per ten writes, with starts sampled from the prefill time span. The four layouts use uncompressed chunks and local Redis without persistence. The archive window contains enough reports for the 4 and 64 KiB budgets.
+
+```sh
+python3 compare_backfill_patterns.py "$BENCH_BUILD" "$REPLAY_MODULES" \
+    --trace results/madis-metar-20261204-00-arrivals.csv --trace-prefill 4260 \
+    --receipt-ties file-order event-ascending --trace-range-ms 60000 \
+    --chunks 4 64 --range-every 0 10 --trials 12 \
+    > results/redis-madis-metar-20261204-00-arm64-trials.csv
+```
+
+### Stock Redis compression on the NOAA replay
+
+The compressed comparison includes the stock Redis `COMPRESSED` encoding at its default 4 KiB chunk size and at 64 KiB. All five layouts receive the same observations. The temperature trace keeps the original `temperature` field in Kelvin as the sample value. After excluding 59 reports with missing temperatures, 7,954 observations remain. The first 4,227 arrivals cover the same prefill period through 00:10 UTC as the timestamp-only replay. The optional `value` column sets the values used in Redis and the receipt ordering and timestamp tie-breaking rules are the same as above. Regenerate the temperature trace with `python3 project_madis_trace.py --temperature /path/to/20261204_0000.gz > results/madis-metar-20261204-00-temperature.csv`. [Redis encoding and chunk sizes](https://redis.io/docs/latest/commands/ts.create/) · [NOAA METAR variables](https://madis.ncep.noaa.gov/sfc_metar_variable_list.shtml)
+
+```sh
+python3 compare_backfill_patterns.py "$BENCH_BUILD" "$REPLAY_MODULES" \
+    --trace results/madis-metar-20261204-00-temperature.csv --trace-prefill 4227 \
+    --receipt-ties file-order event-ascending --trace-range-ms 60000 \
+    --chunks 4 64 --range-every 0 10 --trials 12 --include-compressed \
+    > results/redis-madis-compressed-temperature-arm64-trials.csv
+```
+
+For the value sensitivity check, remove the `value` column to retain the same observations and generate ordinal values. Run the same command with this trace, six trials, and `--layouts stock-compressed rotated-batched` to test the two layouts. Each replay checks the encoding, chunk target, command counts, and all final timestamps and values of both series. `TS.INFO` reports the per-series memory estimate.
+
+### Tardis trade captures
+
+The arrival profiles cover the public Binance Futures BTCUSDT sample for 2020-02-01, BitMEX XBTUSD for 2019-07-01, and OKX Spot BTC-USDT for 2020-01-01. Across these three days the exchange timestamp never decreases in capture order. The Redis replay uses the first 49,152 Binance records, preserving receipt order, exchange timestamps, and trade prices. It preloads 32,768 records, then times 16,384 writes per series. The mixed workload adds one one-second range read per ten writes. The per-trial CSV combines separate runs at 4 KiB and at 64 and 256 KiB. [Binance Futures source](https://docs.tardis.dev/historical-data-details/binance-futures) · [BitMEX source](https://docs.tardis.dev/historical-data-details/bitmex) · [OKX Spot source](https://docs.tardis.dev/historical-data-details/okex)
+
+```sh
+python3 project_tardis_trade_trace.py /path/to/binance-trades.csv.gz --trace /tmp/binance-trace.csv
+python3 compare_backfill_patterns.py "$BENCH_BUILD" "$REPLAY_MODULES" \
+    --trace /tmp/binance-trace.csv --trace-prefill 32768 --trace-range-ms 1000 \
+    --chunks 4 64 256 --range-every 0 10 --trials 6 --include-compressed
+```
+
+### Ocean glider recovery replay
+
+The source is deployment 0001 of the Ocean Observatories Initiative coastal glider CTD `CE05MOAS-G0871-05-CTDGVM000`, recovered-host stream `ctdgv_m_glider_instrument_recovered`. The replay uses archive rows `0:1:65535` and retains observation time, recorded granule ingestion time, and depth. These observations cover parts of January 21–24, 2021 UTC and were ingested over about 19 seconds on July 3, 2021 UTC. Sort by ingestion time, preserving archive order for ties, which is already observation order within ties for this slice. Preload the earliest 32,768 ingested rows and time the remaining 32,768 writes per series. The mixed run adds one two-minute range read per ten writes. [Source file and field metadata](https://thredds.dataexplorer.oceanobservatories.org/thredds/dodsC/ooigoldcopy/public/CE05MOAS-G0871-04-DOSTAM000-recovered_host-dosta_abcdjm_glider_recovered/deployment0001_CE05MOAS-G0871-05-CTDGVM000-recovered_host-ctdgv_m_glider_instrument_recovered_20210121T180500.597000-20210324T201353.059000.nc.html)
+
+Save the [three-array ASCII subset](https://thredds.dataexplorer.oceanobservatories.org/thredds/dodsC/ooigoldcopy/public/CE05MOAS-G0871-04-DOSTAM000-recovered_host-dosta_abcdjm_glider_recovered/deployment0001_CE05MOAS-G0871-05-CTDGVM000-recovered_host-ctdgv_m_glider_instrument_recovered_20210121T180500.597000-20210324T201353.059000.nc.ascii?ingestion_timestamp%5B0:1:65535%5D,time%5B0:1:65535%5D,depth%5B0:1:65535%5D) as `ooi-subset.txt`. The projection script also reports how many samples each insertion would shift within its target packed chunk, using the pinned Redis split rule and the packed layout's logical capacity.
+
+```sh
+python3 project_ooi_trace.py ooi-subset.txt /tmp/ooi-trace.csv
+python3 compare_backfill_patterns.py "$BENCH_BUILD" "$REPLAY_MODULES" \
+    --trace /tmp/ooi-trace.csv --trace-prefill 32768 --trace-range-ms 120000 \
+    --chunks 64 256 --range-every 0 10 --trials 6
+```
+
+Data were provided by the Ocean Observatories Initiative, a program sponsored by the U.S. National Science Foundation. [OOI citation guidance](https://oceanobservatories.org/how-to-use-acknowledge-and-cite-data/)
+
+### Second ocean recovery and Citi Bike completion-order replay
+
+The second ocean replay uses deployment 0001 of `CE05MOAS-G1135-05-CTDGVM000`, the recovered-host CTD stream from a different glider. It uses the first 65,536 archive observations, covering parts of May 20–22, 2025 UTC, with recorded ingestion times spanning about 37 seconds on January 6, 2026 UTC. The first 32,758 ingested rows serve as prefill, which ends just before the receipt timestamp shared by the rows around the midpoint. The remaining 32,778 writes use measured depth as their value. [G1135 dataset metadata](https://thredds.dataexplorer.oceanobservatories.org/thredds/dodsC/ooigoldcopy/public/CE05MOAS-G1135-04-DOSTAM000-recovered_host-dosta_abcdjm_glider_recovered/deployment0001_CE05MOAS-G1135-05-CTDGVM000-recovered_host-ctdgv_m_glider_instrument_recovered_20250520T195452.121000-20250728T165946.008000.nc.html) · [G1135 ASCII subset](https://thredds.dataexplorer.oceanobservatories.org/thredds/dodsC/ooigoldcopy/public/CE05MOAS-G1135-04-DOSTAM000-recovered_host-dosta_abcdjm_glider_recovered/deployment0001_CE05MOAS-G1135-05-CTDGVM000-recovered_host-ctdgv_m_glider_instrument_recovered_20250520T195452.121000-20250728T165946.008000.nc.ascii?ingestion_timestamp%5B0:1:65535%5D,time%5B0:1:65535%5D,depth%5B0:1:65535%5D)
+
+The Citi Bike replay uses the first 65,536 completed trips from the Jersey City area June 2026 archive, ordered by trip end, with trip start as event time and duration in seconds as the value. Trip completion supplies an arrival proxy. The replay keeps the rides in one logical series and uses the first 32,768 records as prefill. Both datasets break ties in recorded ingestion or trip completion time by ascending event time. Each case has six paired trials at 64 and 256 KiB and includes both writes alone and one two-minute range read per ten writes. [Citi Bike data dictionary](https://citibikenyc.com/system-data) · [June 2026 archive](https://s3.amazonaws.com/tripdata/JC-202606-citibike-tripdata.csv.zip)
+
+```sh
+python3 project_ooi_trace.py g1135-subset.txt /tmp/g1135-trace.csv --prefill 32758
+python3 project_citibike_trace.py /tmp/citibike-trace.csv JC-202606-citibike-tripdata.csv.zip
+
+python3 compare_backfill_patterns.py "$BENCH_BUILD" "$REPLAY_MODULES" \
+    --trace /tmp/g1135-trace.csv --trace-prefill 32758 --receipt-ties event-ascending \
+    --trace-range-ms 120000 --chunks 64 256 --range-every 0 10 --trials 6
+python3 compare_backfill_patterns.py "$BENCH_BUILD" "$REPLAY_MODULES" \
+    --trace /tmp/citibike-trace.csv --trace-prefill 32768 --receipt-ties event-ascending \
+    --trace-range-ms 120000 --chunks 64 256 --range-every 0 10 --trials 6
+```
+

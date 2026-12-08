@@ -1,3 +1,3 @@
-# Benchmark figure data
+# Benchmark figures and tables
 
-Run `python3 paper/prepare_plot_data.py` and `python3 paper/prepare_replay_data.py` from the repository root.
+The generated `.tex` files and figure PDFs are ready to use. The [paper build instructions](../README.md) describe which scripts and inputs regenerate the tables.

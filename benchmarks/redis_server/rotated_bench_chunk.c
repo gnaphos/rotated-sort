@@ -1,6 +1,12 @@
 #include "chunk.h"
 #include "rmutil/alloc.h"
 
+#ifdef RLS_BENCH_DIAGNOSTICS
+#include "benchmark_diagnostics.h"
+#include <stdio.h>
+#include <time.h>
+#endif
+
 void *rls_new(size_t bytes);
 void rls_free(void *raw);
 size_t rls_count(const void *raw);
@@ -25,6 +31,21 @@ void rls_bench_info(RedisModuleInfoCtx *ctx, int crash_report) {
     RedisModule_InfoAddSection(ctx, "chunk_replay");
     RedisModule_InfoAddFieldULongLong(ctx, "buffer_growths", growths);
     RedisModule_InfoAddFieldULongLong(ctx, "chunk_splits", splits);
+#ifdef RLS_BENCH_DIAGNOSTICS
+    const RlsDiagnostics *stats = rls_diagnostics();
+#define RLS_REPORT_FIELD(name) RedisModule_InfoAddFieldULongLong(ctx, #name, stats->name);
+    RLS_DIAGNOSTIC_FIELDS(RLS_REPORT_FIELD)
+#undef RLS_REPORT_FIELD
+    char field[32];
+    for (int i = 0; i < RLS_DEPTH_BINS; ++i) {
+        snprintf(field, sizeof(field), "depth_bin_%d", i);
+        RedisModule_InfoAddFieldULongLong(ctx, field, stats->depth_hist[i]);
+    }
+    for (int i = 0; i < RLS_OCCUPANCY_BINS; ++i) {
+        snprintf(field, sizeof(field), "occupancy_bin_%d", i);
+        RedisModule_InfoAddFieldULongLong(ctx, field, stats->occupancy_hist[i]);
+    }
+#endif
 }
 
 static int rls_defrag(RedisModuleDefragCtx *ctx, void *data, unsigned char *key,
@@ -59,6 +80,18 @@ static void rls_process(const Chunk_t *chunk, uint64_t start, uint64_t end,
                                          out->samples._values, out->samples.values_per_sample, reverse);
     out->rev = reverse;
 }
+
+#ifdef RLS_BENCH_DIAGNOSTICS
+void rls_range_resize_scratch(Samples *samples, size_t count) {
+    struct timespec start, end;
+    clock_gettime(CLOCK_MONOTONIC, &start);
+    ReallocSamplesArray(samples, count);
+    clock_gettime(CLOCK_MONOTONIC, &end);
+    const uint64_t ns = (end.tv_sec - start.tv_sec) * UINT64_C(1000000000) + end.tv_nsec - start.tv_nsec;
+    const size_t bytes = count * (sizeof(timestamp_t) + samples->values_per_sample * sizeof(double));
+    rls_observe_range_scratch(bytes, ns);
+}
+#endif
 
 static uint64_t rls_samples(Chunk_t *chunk) { return rls_count(chunk); }
 static uint64_t rls_start(Chunk_t *chunk) { return rls_first(chunk); }

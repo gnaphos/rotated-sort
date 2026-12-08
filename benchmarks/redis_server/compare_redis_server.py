@@ -164,18 +164,22 @@ def verify(client, encoding="UNCOMPRESSED"):
     client.cmd("DEL", name)
 
 
-def measure(client, cap, params, *, keys=KEYS, multichunk=False, counters=False, verify_all=False,
-            encoding="UNCOMPRESSED"):
-    initial, arrivals, actual_late, commands, count = params
+def load_series(client, initial, chunk_bytes, keys, encoding="UNCOMPRESSED"):
     for key in keys:
         client.cmd("DEL", key)
-        assert client.cmd("TS.CREATE", key, "ENCODING", encoding, "CHUNK_SIZE", cap * 16) == b"OK"
+        assert client.cmd("TS.CREATE", key, "ENCODING", encoding, "CHUNK_SIZE", chunk_bytes) == b"OK"
     for start in range(0, len(initial), 128):
         batch = initial[start : start + 128]
         for key in keys:
             args = [item for ts, value in batch for item in (key, ts, value)]
             response = client.cmd("TS.MADD", *args)
             assert response == [ts for ts, _ in batch]
+
+
+def measure(client, cap, params, *, keys=KEYS, multichunk=False, counters=False, verify_all=False,
+            encoding="UNCOMPRESSED"):
+    initial, arrivals, actual_late, commands, count = params
+    load_series(client, initial, cap * 16, keys, encoding)
     initial_counters = replay_counters(client) if counters else ()
     client.cmd("CONFIG", "RESETSTAT")
     clock = perf_counter()

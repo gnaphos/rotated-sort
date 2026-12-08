@@ -22,7 +22,7 @@ HEADER = (
 )
 
 
-def pack_replay(initial, arrivals, range_every, seed, spacing=PADDING, range_width=None):
+def pack_replay(initial, arrivals, range_every, seed, spacing=PADDING, range_width=None, *, windows=None):
     rng = random.Random(seed + 87)
     width = range_width if range_width is not None else (32 if range_every > 1 else 128) * spacing
     frontier = initial[-1][0]
@@ -41,6 +41,8 @@ def pack_replay(initial, arrivals, range_every, seed, spacing=PADDING, range_wid
             commands.append(encode("TS.ADD", key, ts, value))
         if range_every and i % range_every == 0:
             start = rng.randrange(initial[0][0], initial[-1][0] + 1)
+            if windows is not None:
+                windows.append((start, start + width))
             for key in KEYS:
                 commands.append(encode("TS.RANGE", key, start, start + width))
     lags.sort()
@@ -91,7 +93,7 @@ def synthetic(cap, percent, pattern, lag_band, range_every, seed):
     return profile, params
 
 
-def trace_replay(path, cap, range_every, seed, prefill, receipt_ties, range_ms):
+def trace_replay(path, cap, range_every, seed, prefill, receipt_ties, range_ms, *, windows=None):
     with path.open(newline="") as source:
         reader = csv.DictReader(source)
         columns = set(reader.fieldnames or ())
@@ -125,7 +127,8 @@ def trace_replay(path, cap, range_every, seed, prefill, receipt_ties, range_ms):
     event_times = sorted({event for _, event, _ in rows})
     spacing = median(b - a for a, b in zip(event_times, event_times[1:])) if len(event_times) > 1 else 1
     width = range_ms * units_per_ms * tie_stride if range_ms is not None else None
-    return pack_replay(sorted(stamped[:take]), stamped[take:], range_every, seed, int(spacing) * tie_stride, width)
+    return pack_replay(sorted(stamped[:take]), stamped[take:], range_every, seed, int(spacing) * tie_stride, width,
+                       windows=windows)
 
 
 def run(args):

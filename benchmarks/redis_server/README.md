@@ -91,7 +91,7 @@ c++ -std=c++20 -O3 -DNDEBUG ../compare_redis_chunk.cpp -o /tmp/compare-redis-chu
 /tmp/compare-redis-chunk --slotted > results/chunk-slotted-arm64-trials.csv
 ```
 
-[Per-trial timings](results/chunk-slotted-arm64-trials.csv)
+[Per-trial timings](results/chunk-slotted-arm64-trials.csv) · [Paper source](../../paper/rotated-backfill.tex)
 
 ## Redis replay by lateness distance and burst length
 
@@ -180,3 +180,23 @@ python3 compare_backfill_patterns.py "$BENCH_BUILD" "$REPLAY_MODULES" \
     --trace-range-ms 120000 --chunks 64 256 --range-every 0 10 --trials 6
 ```
 
+## Write and range diagnostics
+
+Preserve the original matched modules in `REPLAY_MODULES` for timing. For diagnostics, apply `redis-range-diagnostics.patch` after the replay metrics patch and copy `benchmark_diagnostics.h` and `rotated_bench_chunk.c` into the RedisTimeSeries source directory. Define `RLS_BENCH_DIAGNOSTICS` when compiling `rotated_bench_data.cpp`, `rotated_bench_chunk.c`, and `series_iterator.c`. Rebuild all three layouts with the same layout flags as above, saving the modules in `DIAGNOSTIC_MODULES`. For the allocation control, rebuild `series_iterator.c` with both `RLS_BENCH_DIAGNOSTICS` and `RLS_BENCH_FIXED_QUERY_SCRATCH=24576`, relink the three layouts, and save them in `FIXED_SCRATCH_MODULES`. Recompile the C objects when changing their flags.
+
+Run the diagnostics using the projected Ocean I, Ocean II, and Citi Bike inputs described above.
+
+```sh
+python3 diagnose_backfill.py writes "$BENCH_BUILD" "$DIAGNOSTIC_MODULES" \
+    --ocean-i /tmp/ooi-trace.csv --ocean-ii /tmp/g1135-trace.csv --citi-bike /tmp/citibike-trace.csv \
+    --trials 3 > results/redis-write-costs-arm64-trials.csv
+python3 diagnose_backfill.py ranges "$BENCH_BUILD" "$DIAGNOSTIC_MODULES" \
+    --timing-modules "$REPLAY_MODULES" --fixed-scratch-modules "$FIXED_SCRATCH_MODULES" \
+    --citi-bike /tmp/citibike-trace.csv --trials 6 > results/redis-citibike-range-diagnostics-arm64-trials.csv
+```
+
+The write runner uses a fresh Redis process per workload and layout. It counts writes and costs for both series. Insertion depth is the number of samples after the insertion point in the actual target chunk after any split. The depth histogram covers all writes with bins for 0, 1–7, 8–31, 32–127, 128–511, 512–2,047, 2,048–8,191, 8,192–16,383, and 16,384 or more samples. Subtract append counts from the first bin to obtain the distribution for historical writes. The occupancy histogram describes occupied slots divided by reserved slots immediately before each insert, in ten-point percentage intervals with a separate bin for 100%. Insertion bytes count relocated samples or slotted identifiers and exclude the new record. Growth bytes count live entries copied when a backing vector changes capacity. Split bytes count records and metadata written to the successors plus one write per record in a rotated block that needs normalization. These are logical copy counts. Growth, new-chunk, and split timers cover the corresponding work inside the chunk adapter. `rss_delta` compares final process RSS with the empty-process reading before prefill. `series_bytes` is Redis's estimate for one series.
+
+The range runner uses the same two-minute queries at every tenth write as the recorded Citi Bike replay. It then issues the same query bounds against the final series with its original chunk boundaries and against a sorted snapshot with identical boundaries across layouts. The matched snapshots use the same number of sample slots per chunk by adjusting the configured byte capacity for each layout. `TS.INFO DEBUG` verifies the boundaries, and the instrumented passes compare reply digests across layouts and both final snapshots. The diagnostic counters separate chunks visited, rows returned, search, result materialization, and temporary buffer growth. Requested scratch bytes sum the requested sizes of both arrays across resizes. The fixed-scratch control keeps the original 256 KiB replay and makes each query request the same initial 24,576-sample buffer. Use `build=timing` for uninstrumented performance and compare `instrumented` with `fixed-scratch` to evaluate the allocation control.
+
+[Write-cost trials](results/redis-write-costs-arm64-trials.csv) · [Citi Bike range trials](results/redis-citibike-range-diagnostics-arm64-trials.csv)

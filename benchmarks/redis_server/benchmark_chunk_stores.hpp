@@ -9,6 +9,10 @@
 #include <utility>
 #include <vector>
 
+#ifdef RLS_BENCH_DIAGNOSTICS
+#include "rotated_array.hpp"
+#endif
+
 template<class Key>
 class PackedBenchStore {
 public:
@@ -17,6 +21,12 @@ public:
     auto size() const { return records_.size(); }
     bool empty() const { return records_.empty(); }
     Key select(std::size_t rank) const { return records_[rank]; }
+
+#ifdef RLS_BENCH_DIAGNOSTICS
+    rotated_sort::detail::BenchmarkBuffers benchmark_buffers() const {
+        return {{{records_.size(), records_.capacity(), sizeof(Key)}, {0, 0, 0}}};
+    }
+#endif
 
     std::size_t lower_bound_rank(Key key) const {
         return std::lower_bound(records_.begin(), records_.end(), key) - records_.begin();
@@ -65,6 +75,13 @@ public:
     auto size() const { return order_.size(); }
     bool empty() const { return order_.empty(); }
     Key select(std::size_t rank) const { return records_[order_[rank]]; }
+
+#ifdef RLS_BENCH_DIAGNOSTICS
+    rotated_sort::detail::BenchmarkBuffers benchmark_buffers() const {
+        return {{{records_.size(), records_.capacity(), sizeof(Key)},
+                 {order_.size(), order_.capacity(), sizeof(Slot)}}};
+    }
+#endif
 
     std::size_t lower_bound_rank(Key key) const { return lower_bound(key) - order_.begin(); }
 

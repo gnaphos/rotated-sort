@@ -1,0 +1,29 @@
+diff --git a/src/series_iterator.c b/src/series_iterator.c
+--- a/src/series_iterator.c
++++ b/src/series_iterator.c
+@@ -13,6 +13,10 @@
+ #include "tsdb.h"
+ #include "enriched_chunk.h"
+ 
++#ifdef RLS_BENCH_DIAGNOSTICS
++extern void rls_range_resize_scratch(Samples *samples, size_t count);
++#endif
++
+ EnrichedChunk *SeriesIteratorGetNextChunk(AbstractIterator *iterator);
+ 
+ void SeriesIteratorClose(AbstractIterator *iterator);
+@@ -99,6 +103,14 @@ EnrichedChunk *SeriesIteratorGetNextChunk(AbstractIterator *abstractIterator) {
+     uint64_t n_samples = iter->series->funcs->GetNumOfSample(curChunk);
+     if (n_samples > iter->enrichedChunk->samples.size) {
++#ifdef RLS_BENCH_DIAGNOSTICS
++#ifdef RLS_BENCH_FIXED_QUERY_SCRATCH
++        if (n_samples < RLS_BENCH_FIXED_QUERY_SCRATCH)
++            n_samples = RLS_BENCH_FIXED_QUERY_SCRATCH;
++#endif
++        rls_range_resize_scratch(&iter->enrichedChunk->samples, n_samples);
++#else
+         ReallocSamplesArray(&iter->enrichedChunk->samples, n_samples);
++#endif
+     }
+     iter->series->funcs->ProcessChunk(
+         curChunk, iter->minTimestamp, iter->maxTimestamp, iter->enrichedChunk, iter->reverse_chunk);

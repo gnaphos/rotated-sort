@@ -14,7 +14,22 @@
 #include <utility>
 #include <vector>
 
+#ifdef RLS_BENCH_DIAGNOSTICS
+#include <array>
+#endif
+
 namespace rotated_sort {
+
+#ifdef RLS_BENCH_DIAGNOSTICS
+namespace detail {
+struct BenchmarkBuffer {
+    std::size_t size;
+    std::size_t capacity;
+    std::size_t entry_bytes;
+};
+using BenchmarkBuffers = std::array<BenchmarkBuffer, 2>;
+}
+#endif
 
 template<std::integral Key = std::uint64_t>
     requires std::same_as<Key, std::remove_cv_t<Key>> && (!std::same_as<Key, bool>)
@@ -42,6 +57,15 @@ public:
 
     [[nodiscard]] size_type size() const noexcept { return keys_.size(); }
     [[nodiscard]] bool empty() const noexcept { return keys_.empty(); }
+
+#ifdef RLS_BENCH_DIAGNOSTICS
+    static inline size_type benchmark_record_destinations = 0;
+
+    [[nodiscard]] detail::BenchmarkBuffers benchmark_buffers() const noexcept {
+        return {{{keys_.size(), keys_.capacity(), sizeof(Key)},
+                 {layout_.pivots.size(), layout_.pivots.capacity(), sizeof(size_type)}}};
+    }
+#endif
 
     void reserve(size_type capacity) {
         keys_.reserve(capacity);
@@ -209,6 +233,12 @@ private:
             if (capacity) pivots.reserve(block_for(capacity - 1) + 1);
         }
 
+        static void count_record_destinations([[maybe_unused]] size_type count) noexcept {
+#ifdef RLS_BENCH_DIAGNOSTICS
+            benchmark_record_destinations += count;
+#endif
+        }
+
         // Keeps the smallest keys in the full list and returns the greatest key.
         Key exchange(std::span<Key> list, size_type& pivot, Key key) noexcept {
             const size_type length = list.size();
@@ -218,6 +248,7 @@ private:
             const size_type minimum = wrap(pivot + 1, length);
             if (key <= list[minimum]) {
                 list[pivot] = key;
+                count_record_destinations(1);
                 pivot = previous(pivot, length);
                 return maximum;
             }
@@ -227,15 +258,18 @@ private:
             Key* const data = list.data();
             if (target < pivot) {
                 std::memmove(data + target + 1, data + target, (pivot - target) * sizeof(Key));
+                count_record_destinations(pivot - target);
             } else if (target > pivot) {
                 // The shifted interval crosses the end of the underlying array.
                 std::memmove(data + 1, data, pivot * sizeof(Key));
                 data[0] = data[length - 1];
+                count_record_destinations(pivot + length - target);
                 if (target + 1 < length) {
                     std::memmove(data + target + 1, data + target, (length - target - 1) * sizeof(Key));
                 }
             }
             data[target] = key;
+            count_record_destinations(1);
             return maximum;
         }
 
@@ -257,7 +291,10 @@ private:
             });
             const size_type first = successor == 0 ? 0 : successor - 1;
             const size_type last = blocks - 1;
-            if (key < keys[start(first)]) key = std::exchange(keys[start(first)], key);
+            if (key < keys[start(first)]) {
+                key = std::exchange(keys[start(first)], key);
+                count_record_destinations(1);
+            }
 
             if (first < last) {
                 key = exchange(keys.subspan(start(first) + 1, first + 1), pivots[first], key);
@@ -268,14 +305,17 @@ private:
                     key = std::exchange(keys[separator], key);
                     size_type& pivot = pivots[block];
                     key = std::exchange(keys[separator + 1 + pivot], key);
+                    count_record_destinations(2);
                     pivot = previous(pivot, block + 1);
                 }
                 key = std::exchange(keys[start(last)], key);
+                count_record_destinations(1);
             }
 
             const size_type offset = start(last) + 1;
             if (opens_block) {
                 keys[used] = exchange(keys.subspan(offset, last + 1), pivots[last], key);
+                count_record_destinations(1);
             } else {
                 const size_type position = first < last ? offset : offset + tail_lower_bound(
                     used - offset, key, [&](size_type rank) { return keys[offset + rank]; });
@@ -284,6 +324,7 @@ private:
                     std::memmove(target + 1, target, (used - position) * sizeof(Key));
                 }
                 keys[position] = key;
+                count_record_destinations(used - position + 1);
                 pivots[last] = used - offset;
             }
         }
@@ -426,6 +467,7 @@ private:
                 if (split < length) {
                     Key* const begin = keys.data() + offset;
                     std::rotate(begin, begin + split, begin + length);
+                    count_record_destinations(length);
                     pivots[block] = length - 1;
                 }
             }

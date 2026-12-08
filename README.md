@@ -1,6 +1,8 @@
 # Two-level Rotated Sort
 
-This repository accompanies *Rotated Chunks for Incremental Time-Series Backfill*. It includes the C++ implementation, the Python SortedList-compatible library, and the [Redis Time Series benchmarks and trial data](benchmarks/redis_server/README.md).
+This repository accompanies [*Rotated Chunks for Incremental Time-Series Backfill*](paper/rotated-backfill.pdf). It includes the C++ implementation, the Python SortedList-compatible library, and the [Redis Time Series benchmarks and trial data](benchmarks/redis_server/README.md).
+
+The [paper source and build instructions](paper/README.md) include the write-cost and Citi Bike range diagnostics.
 
 `rotated_array.hpp` is a header-only C++20 implementation of **two-level Rotated Insertion Sort**. It keeps keys in one contiguous array and stores one rotation offset per block. It supports signed and unsigned integer keys, including duplicates, and orders them in ascending order.
 

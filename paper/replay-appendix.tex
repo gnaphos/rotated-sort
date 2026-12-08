@@ -1,0 +1,51 @@
+\section{Complete matched replay summaries}
+\label{app:replay-results}
+The rows below summarize each case in the matched synthetic and recorded-data replay files. The artifact bundle also provides individual-trial measurements for throughput, server latency, reported memory, chunk count, growth and splits where available. It includes the earlier allocation, late-share, native slotted, and standard Redis benchmark results.
+
+\subsection{Synthetic arrival patterns}
+W denotes writes only. R10 adds one short range read per ten writes. Near delays span 1--64 nominal sample intervals, deep delays span 4,096--8,192, and burst workloads group late writes into runs of 64. Each case has six paired trials. The final column reports the median trial-by-trial percentage gain of rotation over matched packed.
+
+\begingroup
+\small
+\setlength{\tabcolsep}{4.2pt}
+\begin{longtable}{@{}rrlllrrrrr@{}}
+\caption{All 32 synthetic pattern cases. Rates are median thousands of commands/s (higher is better).}
+\label{tab:all-patterns}\\
+\toprule
+KiB & Late (\%) & Mix & Depth & Pattern & Redis U & Packed & Rotated & Slotted & Gain (\%) \\
+\midrule
+\endfirsthead
+\toprule
+KiB & Late (\%) & Mix & Depth & Pattern & Redis U & Packed & Rotated & Slotted & Gain (\%) \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\PatternReplayRows
+\end{longtable}
+\endgroup
+
+\subsection{Recorded and completion-order replays}
+Redis U and Redis C refer to the built-in uncompressed and compressed modes. Packed, rotated and slotted use the shared experimental adapter. F preserves file order within receipt ties, and E orders ties by event time. W denotes writes only, and R10 adds one range read per ten writes. For NOAA, the original sample uses ordinal values with the full archive window. The temperature and ordinal sensitivity runs omit records without temperatures. NOAA original and NOAA temperatures have twelve trials per case. Other replays have six. A dash indicates an untested layout.
+
+\begingroup
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{.94}
+\setlength{\LTpre}{6pt}
+\begin{longtable}{@{}lrlcrrrrr@{}}
+\caption{All recorded and completion-order replay cases. Rates are median thousands of commands/s (higher is better).}
+\label{tab:all-observed}\\
+\toprule
+Trace & KiB & Mix & Ties & Redis U & Packed & Rotated & Slotted & Redis C \\
+\midrule
+\endfirsthead
+\toprule
+Trace & KiB & Mix & Ties & Redis U & Packed & Rotated & Slotted & Redis C \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\ObservedReplayRows
+\end{longtable}
+\endgroup

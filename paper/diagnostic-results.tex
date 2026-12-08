@@ -1,0 +1,110 @@
+\subsection{Data movement, allocation, and occupancy}
+\label{sec:write-diagnostics}
+Table~\ref{tab:diagnostic-writes} separates insertion movement from buffer growth and splitting. At 256 KiB, rotation reduces ordinary insertion movement by factors of 22 and 31 relative to packed storage on Ocean I and Ocean II, respectively. On Ocean II, 61\% of late inserts in the packed layout shift at least 2,048 samples. On Citi Bike, 84\% shift fewer than 32. At the same 50\% late share, the synthetic deep workload moves about 92 times as many bytes per packed write as the near workload. Figure~\ref{fig:diagnostic-distributions} shows the distribution behind these averages.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Insertion depth and ordinary movement at 256 KiB. Depth is the mean suffix length for historical writes in packed. Movement counts existing sample or slot bytes relocated per write, including appends in the denominator. Each entry is the median of three trial means.}
+\label{tab:diagnostic-writes}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& \multicolumn{1}{c}{Packed depth} & \multicolumn{3}{c}{KiB/write (lower is better)} \\
+\cmidrule(l){3-5}
+Workload & Samples & Packed & Rotated & Slotted \\
+\midrule
+\WriteDiagnosticHeadline
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\pgfplotsset{diagnostic distribution/.style={paper axis,width=.98\linewidth,height=2.19in,
+  ymin=0,legend style={at={(.5,-.38)},anchor=north,legend columns=2}}}
+\begin{minipage}[t]{.49\linewidth}\centering
+\vspace{0pt}
+\begin{tikzpicture}
+\begin{axis}[diagnostic distribution,title={Packed late-insert depth},ymax=101,
+  xtick={0,1,2,3,4,5,6,7,8},xticklabels={0,7,31,127,511,2k,8k,16k,$\infty$},
+  xlabel={Samples shifted (bin upper bound)},ylabel={Cumulative late writes (\%)}]
+\addplot[packedblue,thick,mark=square*,mark size=1.2pt] table[x=x,y=oceanI]{\DiagnosticDepthData};
+\addlegendentry{Ocean I}
+\addplot[rotation,thick,mark=*,mark size=1.2pt] table[x=x,y=oceanII]{\DiagnosticDepthData};
+\addlegendentry{Ocean II}
+\addplot[readorange,thick,mark=triangle*,mark size=1.3pt] table[x=x,y=citi]{\DiagnosticDepthData};
+\addlegendentry{Citi Bike}
+\addplot[original,thick,dashed,mark=diamond*,mark size=1.3pt] table[x=x,y=near]{\DiagnosticDepthData};
+\addlegendentry{Synthetic near}
+\addplot[black!65,thick,dotted,mark=o,mark size=1.1pt] table[x=x,y=deep]{\DiagnosticDepthData};
+\addlegendentry{Synthetic deep}
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{.49\linewidth}\centering
+\vspace{0pt}
+\begin{tikzpicture}
+\begin{axis}[diagnostic distribution,title={Ocean II occupancy},ybar=0.3pt,bar width=3.8pt,
+  xmin=-5,xmax=105,xtick={0,20,40,60,80,100},
+  xlabel={Occupancy bin lower bound (\%)},ylabel={Writes (\%)}]
+\addplot[fill=packedblue!75,draw=packedblue] table[x=x,y=packed]{\DiagnosticOccupancyData};
+\addlegendentry{Packed}
+\addplot[fill=rotation!75,draw=rotation] table[x=x,y=rotated]{\DiagnosticOccupancyData};
+\addlegendentry{Rotated}
+\addplot[fill=original!73,draw=original] table[x=x,y=slotted]{\DiagnosticOccupancyData};
+\addlegendentry{Slotted}
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\caption{Distributions at 256 KiB. The depth bins mark exact upper bounds through 511, then 2,047, 8,191, 16,383, and all remaining depths. Occupancy is measured before inserting into the destination chunk after any split. The final occupancy bin contains exactly full chunks.}
+\label{fig:diagnostic-distributions}
+\end{figure}
+
+Ocean II's mean destination occupancy was 89\% for packed, 76\% for rotation, and 82\% for slotted. All three layouts split four times across the two series. Median trial means were 8.8, 23.4, and 20.4~$\mu$s per split, respectively. Growth adds another 3,221, 2,201, and 2,306 bytes of copying per write, respectively. The corresponding final process RSS increases over the empty server were 4.98, 4.02, and 5.30 MiB. Appendix~\ref{app:diagnostics} reports both chunk sizes and includes new-chunk allocations, growth events, and split counts and costs.
+
+Slotted wrote 3--5\% faster than rotation in the main 256 KiB ocean replays while moving more bytes during ordinary insertion in both. Slotted shifts contiguous 16-bit identifiers, while rotation relocates full samples across blocks and updates pivots. These measurements motivate separate costs for the two movement paths. A model also needs the frequency and cost of growth, since on Ocean II the rotated layout copies almost as many bytes in growth as it relocates during ordinary insertion.
+
+\subsection{Citi Bike range time and temporary buffers}
+\label{sec:range-diagnostics}
+The 256 KiB Citi Bike result in Figure~\ref{fig:field-depth} motivates a controlled range study. With the original mixed schedule, an uninstrumented rerun gives 5.10~$\mu$s per server range call for packed and 2.44~$\mu$s for rotation. The gap persists when we query the final state of the replay with its original chunk boundaries. On sorted snapshots with an identical partition, packed takes 2.19~$\mu$s and rotation takes 2.27~$\mu$s. The 64 KiB mixed replay also shows near parity between the two. Table~\ref{tab:diagnostic-range} includes both controls and the slotted results.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Citi Bike server range time in $\mu$s per call (lower is better). Each entry is the median of six trial means. The two scratch-allocation rows use the instrumented builds, and the other rows use the original timing builds. Snapshot labels refer to chunk boundaries.}
+\label{tab:diagnostic-range}
+\begin{tabular}{@{}rlrrr@{}}
+\toprule
+KiB & Setup & Packed & Rotated & Slotted \\
+\midrule
+\RangeDiagnosticHeadline
+\bottomrule
+\end{tabular}
+\end{table}
+
+The Redis Time Series iterator grows its temporary timestamp and value arrays to accommodate the full chunk before processing the requested interval. In the 256 KiB instrumented mixed replay, packed and rotation both visit about three chunks per query and return about five rows. Packed spends 2.94~$\mu$s per query growing the scratch arrays, compared with 0.27~$\mu$s for rotation and 0.23~$\mu$s for slotted. Packed's measured timestamp lookup and result materialization are slightly faster than rotation's. Figure~\ref{fig:diagnostic-range} separates these costs from the remainder of server time.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[paper axis,ybar stacked,bar width=20pt,width=.91\linewidth,height=2.65in,
+  xmin=.5,xmax=6.5,ymin=0,ymax=6.25,xtick={1,2,3,4,5,6},
+  xticklabels={Packed,Rotated,Slotted,Packed,Rotated,Slotted},
+  ylabel={Server time per range call ($\mu$s)},
+  legend style={at={(.5,-.20)},anchor=north,legend columns=4}]
+\addplot[fill=readorange!78,draw=readorange] table[x=x,y=scratch]{\DiagnosticRangeData};
+\addlegendentry{Scratch growth}
+\addplot[fill=packedblue!75,draw=packedblue] table[x=x,y=lookup]{\DiagnosticRangeData};
+\addlegendentry{Lookup}
+\addplot[fill=rotation!78,draw=rotation] table[x=x,y=materialize]{\DiagnosticRangeData};
+\addlegendentry{Materialization}
+\addplot[fill=original!23,draw=original!70] table[x=x,y=other]{\DiagnosticRangeData};
+\addlegendentry{Other server time}
+\draw[black!50,densely dashed] (axis cs:3.5,0) -- (axis cs:3.5,5.9);
+\node[font=\small] at (axis cs:2,5.86) {Ordinary scratch allocation};
+\node[font=\small] at (axis cs:5,5.86) {Common scratch allocation};
+\end{axis}
+\end{tikzpicture}
+\caption{Range time by phase in the instrumented 256 KiB Citi Bike mixed replay. Each component is a median of trial means. Other server time is total server time less the measured components. The common allocation preserves each layout's original chunk boundaries and query replies.}
+\label{fig:diagnostic-range}
+\end{figure}
+
+For an allocation control, we keep the original mixed sequence and chunk boundaries and allocate scratch space for 24,576 samples at the first resize. Each range call then makes one scratch growth request for 384 KiB across the two arrays. Packed falls from 5.28 to 2.44~$\mu$s, and rotation falls from 2.73 to 2.52~$\mu$s. Instrumented runs verify identical replies and chunk boundaries before and after the intervention within each layout. This result identifies the iterator's scratch-allocation path as the source of most of the original range-time gap on this host.

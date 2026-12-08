@@ -1,0 +1,156 @@
+\subsection{Lateness distance and burst grouping inside Redis}
+The matched Redis experiment records the contribution of chunk size and lateness distance under one allocation policy. Figure~\ref{fig:pattern-depth} holds the late fraction at 50\%. At 256 KiB on writes alone, deep arrivals give rotation a 23.5--25.0\% lead over packed storage, while near-tail arrivals give packed storage a lead of about 1\%. At 64 KiB, the corresponding deep-arrival gains are 6.5--8.2\%. Across the tested write-only cases, changing depth has a larger effect than regrouping late writes into 64-write bursts. One range read per ten writes narrows the 256 KiB deep-arrival gains to 7.9--10.0\%. The full 10\% and 50\% sweep appears in Appendix~\ref{app:replay-results}.
+
+\begin{figure}[htbp]
+\centering
+\pgfplotsset{pattern axis/.style={paper axis,width=.98\linewidth,height=2.17in,
+  xmin=.7,xmax=4.3,ymin=-6,ymax=29,xtick={1,2,3,4},ytick={-5,0,10,20},
+  xticklabels={{\shortstack{Near\\scattered}},{\shortstack{Near\\burst}},
+               {\shortstack{Deep\\scattered}},{\shortstack{Deep\\burst}}},
+  xmajorgrids=false}}
+\begin{minipage}[t]{.49\linewidth}\centering
+\begin{tikzpicture}
+\begin{axis}[pattern axis,title={Writes only},ylabel={Rotation gain vs. packed (\%)}]
+\addplot[black!40,dotted,forget plot] coordinates {(.7,0) (4.3,0)};
+\addplot[packedblue,thick,mark=square*] table[x=x,y=small]{\PatternWrites};
+\addplot[rotation,thick,mark=*] table[x=x,y=large]{\PatternWrites};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{.49\linewidth}\centering
+\begin{tikzpicture}
+\begin{axis}[pattern axis,title={One read per ten writes},
+  legend style={at={(.5,.95)},anchor=north,legend columns=2}]
+\addplot[black!40,dotted,forget plot] coordinates {(.7,0) (4.3,0)};
+\addplot[packedblue,thick,mark=square*] table[x=x,y=small]{\PatternMixed};
+\addlegendentry{64 KiB}
+\addplot[rotation,thick,mark=*] table[x=x,y=large]{\PatternMixed};
+\addlegendentry{256 KiB}
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\caption{Matched Redis replays with 50\% late writes. Near delays span 1--64 nominal sample intervals and deep delays span 4,096--8,192. Each point is the median paired throughput gain over packed storage across six trials.}
+\label{fig:pattern-depth}
+\end{figure}
+
+The slotted control remains competitive with rotation. For 256 KiB deep write-only workloads, its throughput exceeds rotation's by 5--7\% and its reported bytes per series are about 19\% higher. In the scattered case, the median counts are two in-window splits for packed and rotation and zero for slotted, summed across both keys. Counts describe the replay's chunk boundaries. Time spent copying during individual splits and occupancy over time are open measurements.
+
+\subsection{Recorded recovery and completion-order workloads}
+Table~\ref{tab:trace-depth} reports the number of existing samples a late insert would shift inside its target packed chunk. The same fraction of late writes can correspond to very different suffix lengths. Both ocean recoveries exceed 97\% late, while their 256 KiB median suffix lengths differ by more than an order of magnitude. On the completion-order Citi Bike replay, 78.4\% of writes are late and the median late write shifts seven samples. The NOAA nominal-hour replay also has a high late fraction and generally short shifts at 64 KiB. The complete Binance, BitMEX and OKX files contain 229,564, 1,460,963 and 70,079 trades, respectively. Across those days, exchange timestamps never decrease in collector receipt order.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Depth of late inserts in the modeled packed layout. Counts and late percentages refer to the timed writes in one series. Suffix lengths are conditional on being late. Dashes denote unavailable or undefined values.}
+\label{tab:trace-depth}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& & & \multicolumn{2}{c}{64 KiB} & \multicolumn{2}{c}{256 KiB} \\
+\cmidrule(lr){4-5}\cmidrule(l){6-7}
+Trace & Timed writes & Late (\%) & Median & p95 & Median & p95 \\
+\midrule
+\TraceDepthRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+At 256 KiB, rotation improves write throughput over matched packed by 45.1\% on Ocean I and 78.5\% on Ocean II, winning all six paired trials on each. Almost a third of the Ocean I writes and 59\% of the Ocean II writes would shift at least 4,096 samples in the packed baseline. Rotation and packed have similar write throughput on Citi Bike. At 64 KiB, packed has slightly higher write throughput on all three traces. Adding a two-minute range read per ten writes at 256 KiB yields rotation gains of 11.3\% and 13.9\% on the two ocean traces. The 10.7\% mixed-workload gain on Citi Bike comes with shorter server range times (2.83 versus 5.78~$\mu$s) and similar server write times (0.77 versus 0.75~$\mu$s). See Table~\ref{tab:field-writes} and Figure~\ref{fig:field-depth}.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Write-only throughput on the two ocean recoveries and the Citi Bike completion-order replay. Entries are median thousands of writes per second across six trials.}
+\label{tab:field-writes}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+& & \multicolumn{4}{c}{Thousands of writes/s (higher is better)} \\
+\cmidrule(l){3-6}
+Trace & KiB & Redis uncompressed & Matched packed & Rotated & Slotted \\
+\midrule
+\FieldWriteRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\pgfplotsset{field axis/.style={paper axis,width=.98\linewidth,height=2.07in,
+  ymin=.6,ymax=3.4,ytick={1,2,3},y dir=reverse,ymajorgrids=true,
+  legend style={at={(.5,-.33)},anchor=north,legend columns=2}}}
+\begin{minipage}[t]{.49\linewidth}\centering
+\begin{tikzpicture}
+\begin{axis}[field axis,title={Packed insertion depth},xmode=log,xmin=5,xmax=20000,
+  xtick={10,100,1000,10000},xticklabels={10,100,1000,10000},
+  yticklabels={Ocean I,Ocean II,Citi Bike},xlabel={Samples shifted in target chunk}]
+\addplot[only marks,packedblue,mark=square*,mark size=2.1pt] table[x=median,y expr=\thisrow{y}-.07]{\FieldDepthPlotData};
+\addlegendentry{Median}
+\addplot[only marks,readorange,mark=triangle*,mark size=2.3pt] table[x=p95,y expr=\thisrow{y}+.07]{\FieldDepthPlotData};
+\addlegendentry{p95}
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{.49\linewidth}\centering
+\begin{tikzpicture}
+\begin{axis}[field axis,title={Rotation throughput gain},xmin=-10,xmax=90,
+  xtick={0,20,40,60,80},yticklabels={,,},xlabel={Gain vs. matched packed (\%)}]
+\addplot[black!50,dotted,forget plot] coordinates {(0,.6) (0,3.4)};
+\addplot[only marks,rotation,mark=*,mark size=2.5pt] table[x=writes,y=y]{\FieldDepthPlotData};
+\addlegendentry{Writes only}
+\addplot[only marks,readorange,mark=diamond*,mark size=2.6pt] table[x=mixed,y=y]{\FieldDepthPlotData};
+\addlegendentry{With range reads}
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\caption{Insertion depth and throughput at 256 KiB. The left panel shows conditional median and p95 suffix lengths on a logarithmic scale. The right panel shows median paired gains for writes alone and one range read per ten writes.}
+\label{fig:field-depth}
+\end{figure}
+
+At 256 KiB, slotted writes are about 3\% faster than rotation on Ocean I and 5\% faster on Ocean II. Table~\ref{tab:field-memory} quantifies the reported memory tradeoff. Rotation uses 20\% more memory than packed on Ocean I and 12\% less on Ocean II. Slotted uses about 28\% more memory than rotation on Ocean II. Final occupancy and spare capacity affect the estimate. On Citi Bike, packed ends with four chunks and the other matched layouts end with five.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Reported memory after the 256 KiB write-only replay. Values are median per-series \command{TS.INFO} estimates in KiB.}
+\label{tab:field-memory}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& \multicolumn{4}{c}{KiB per series (lower is better)} \\
+\cmidrule(l){2-5}
+Trace & Redis uncompressed & Matched packed & Rotated & Slotted \\
+\midrule
+\FieldMemoryRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Stock compressed Redis}
+Figure~\ref{fig:recorded-compression} compares uncompressed rotation with Redis's default compressed layout at the default 4 KiB chunk target. For NOAA temperatures, the median rates are 628,000 and 60,000 writes per second, respectively. The other uncompressed layouts run at similar rates to rotation. Compression uses about 82\% less reported memory than rotation. The comparison with ordinal values on the same timestamps gives a similar order-of-magnitude throughput gap. With one read per ten writes and recorded temperatures, the median command rates narrow to approximately 40,000 for rotation and 26,000 for compressed Redis.
+
+The in-order Binance replay produces about 667,000 writes per second for each layout in the figure. Compression uses about 48\% less reported memory. Redis's historical insert path decodes and rebuilds the affected compressed chunk~\cite{redisBackfill}; the two traces illustrate why the write cost depends on arrival order. Appendix~\ref{app:replay-results} includes the 64 KiB compression tests and the Binance runs at 256 KiB.
+
+\begin{figure}[htbp]
+\centering
+\pgfplotsset{compression axis/.style={paper axis,width=.98\linewidth,height=2.15in,
+  ybar,bar width=20pt,xmin=.55,xmax=2.45,xtick={1,2},xticklabels={NOAA,Binance},
+  xmajorgrids=false}}
+\begin{minipage}[t]{.49\linewidth}\centering
+\begin{tikzpicture}
+\begin{axis}[compression axis,title={Write throughput},ylabel={Thousands of writes/s},ymin=0,ymax=740,
+  ytick={0,200,400,600}]
+\addplot[fill=original!72,draw=original] table[x=x,y=compressed]{\CompressionPlotData};
+\addplot[fill=rotation!72,draw=rotation] table[x=x,y=rotated]{\CompressionPlotData};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{.49\linewidth}\centering
+\begin{tikzpicture}
+\begin{axis}[compression axis,title={Reported memory},ylabel={Bytes per stored sample},ymin=0,ymax=21,
+  ytick={0,5,10,15,20}]
+\addplot[fill=original!72,draw=original] table[x=x,y=compressedBytes]{\CompressionPlotData};
+\addplot[fill=rotation!72,draw=rotation] table[x=x,y=rotatedBytes]{\CompressionPlotData};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\par\smallskip
+{\footnotesize\textcolor{original!72}{\rule{8pt}{5pt}}\ Redis compressed\qquad
+ \textcolor{rotation!72}{\rule{8pt}{5pt}}\ Rotated\par}
+\caption{Compression tradeoff in the 4 KiB write-only replays. Memory normalizes each layout's final \command{TS.INFO} estimate by the number of stored samples. NOAA replay uses observed temperatures and source order for receipt ties.}
+\label{fig:recorded-compression}
+\end{figure}

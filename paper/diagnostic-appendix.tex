@@ -1,0 +1,86 @@
+\clearpage
+\section{Write and range diagnostic summaries}
+\label{app:diagnostics}
+
+\subsection{Write costs and memory}
+The write experiments have three paired trials per case, with both recorded ocean recoveries, the Citi Bike replay, and synthetic scattered arrivals at 50\% late. Counts sum the two replayed series. Depth is conditional on a historical insert, while occupancy and bytes per write average all writes. Each displayed value is the median across trials. The trial CSV includes separate sample and slot relocation bytes, backing-vector reallocation counts, and depth and occupancy bins.
+
+\begingroup
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{longtable}{@{}lrlrrrrr@{}}
+\caption{Insertion depth, occupancy, and memory by layout and chunk size. RSS increase is final process RSS minus the empty-server baseline.}
+\label{tab:all-write-depth-memory}\\
+\toprule
+Workload & KiB & Layout & \shortstack{Mean depth\\(samples)} & \shortstack{Occupancy\\(\%)} &
+\shortstack{Moved\\(KiB/write)} & \shortstack{Per series\\(MiB)} & \shortstack{RSS increase\\(MiB)} \\
+\midrule
+\endfirsthead
+\toprule
+Workload & KiB & Layout & \shortstack{Mean depth\\(samples)} & \shortstack{Occupancy\\(\%)} &
+\shortstack{Moved\\(KiB/write)} & \shortstack{Per series\\(MiB)} & \shortstack{RSS increase\\(MiB)} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\WriteDepthMemoryRows
+\end{longtable}
+\endgroup
+
+\clearpage
+\subsection{Allocation and split costs}
+The counters record new-chunk allocations, buffer growths, and splits during replay. Growth copies count live entries copied when the backing vectors change capacity. Split copies include the new chunk contents and logical normalization writes in the rotated layout.
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{longtable}{@{}lrlrrrrrrrr@{}}
+\caption{Allocation and split costs by phase. Times are mean microseconds per event. The last two columns give logical bytes copied per write in each phase. A dash indicates no events in the median trial count.}
+\label{tab:all-write-allocations}\\
+\toprule
+& & & \multicolumn{2}{c}{New chunks} & \multicolumn{2}{c}{Buffer growth} &
+\multicolumn{2}{c}{Splits} & \multicolumn{2}{c}{B/write} \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(l){10-11}
+Workload & KiB & Layout & Count & $\mu$s & Count & $\mu$s & Count & $\mu$s & Growth & Split \\
+\midrule
+\endfirsthead
+\toprule
+& & & \multicolumn{2}{c}{New chunks} & \multicolumn{2}{c}{Buffer growth} &
+\multicolumn{2}{c}{Splits} & \multicolumn{2}{c}{B/write} \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(l){10-11}
+Workload & KiB & Layout & Count & $\mu$s & Count & $\mu$s & Count & $\mu$s & Growth & Split \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\WriteAllocationRows
+\end{longtable}
+\endgroup
+
+\clearpage
+\subsection{Citi Bike range costs}
+The instrumented range experiments have six paired trials per case. Each value is the median of the per-query means of the six trials. KiB requested sums the sizes requested for the timestamp and value arrays at each resize. Lookup finds the bounds within each visited chunk. Materialization decodes and copies samples into the result arrays.
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{longtable}{@{}rllrrrrrrr@{}}
+\caption{Citi Bike counters and measured phases per range call. The original snapshot preserves the layout's final replay boundaries. The matched snapshot uses identical boundaries across layouts.}
+\label{tab:all-range-phases}\\
+\toprule
+& & & \multicolumn{4}{c}{Counts and buffer requests} & \multicolumn{3}{c}{Time ($\mu$s)} \\
+\cmidrule(lr){4-7}\cmidrule(l){8-10}
+KiB & Setup & Layout & Chunks & Rows & Resizes & KiB & Lookup & Output & Resize \\
+\midrule
+\endfirsthead
+\toprule
+& & & \multicolumn{4}{c}{Counts and buffer requests} & \multicolumn{3}{c}{Time ($\mu$s)} \\
+\cmidrule(lr){4-7}\cmidrule(l){8-10}
+KiB & Setup & Layout & Chunks & Rows & Resizes & KiB & Lookup & Output & Resize \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\RangePhaseRows
+\end{longtable}
+\endgroup

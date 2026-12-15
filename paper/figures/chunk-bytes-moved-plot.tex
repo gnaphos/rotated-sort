@@ -1,0 +1,31 @@
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[
+  paper axis,
+  group style={group size=2 by 1,horizontal sep=22pt},
+  width=.375\linewidth,height=1.72in,scale only axis,
+  xmode=log,ymode=log,log basis x=2,log basis y=2,
+  xmin=1,xmax=20500,ymin=1,ymax=300000,
+  xtick={1,16,256,4096,16384},xticklabels={1,16,256,{4,096},{16,384}},
+  ytick={2,32,512,8192,131072},yticklabels={2,32,512,{8,192},{131,072}},
+  every axis plot/.append style={no marks,thick,line join=round}]
+\nextgroupplot[title={64 KiB (3,072 existing samples)},ylabel={Logical bytes moved}]
+\addplot[packedblue] table[x=depth,y=packed]{figures/chunk-bytes-moved-64.dat};
+\addplot[readorange,dashed] table[x=depth,y=slotted]{figures/chunk-bytes-moved-64.dat};
+\addplot[rotation,very thick] table[x=depth,y=rotated]{figures/chunk-bytes-moved-64.dat};
+\nextgroupplot[title={256 KiB (12,288 existing samples)},yticklabels=\empty,
+  legend to name=bytesMovedLegend,legend columns=3]
+\addplot[packedblue] table[x=depth,y=packed]{figures/chunk-bytes-moved-256.dat};
+\addlegendentry{Packed}
+\addplot[readorange,dashed] table[x=depth,y=slotted]{figures/chunk-bytes-moved-256.dat};
+\addlegendentry{Slotted}
+\addplot[rotation,very thick] table[x=depth,y=rotated]{figures/chunk-bytes-moved-256.dat};
+\addlegendentry{Rotated}
+\end{groupplot}
+\end{tikzpicture}\par
+\small Insertion depth (existing samples after the inserted timestamp)\par
+\pgfplotslegendfromname{bytesMovedLegend}
+\caption{Logical bytes moved by one historical insert into a preallocated chunk. Both axes use logarithmic scales. Each curve represents both prefill histories, which produced the same counts. Depth zero is the append control, which relocates zero bytes.}
+\label{fig:bytes-moved}
+\end{figure}

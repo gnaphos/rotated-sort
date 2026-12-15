@@ -200,3 +200,15 @@ The write runner uses a fresh Redis process per workload and layout. It counts w
 The range runner uses the same two-minute queries at every tenth write as the recorded Citi Bike replay. It then issues the same query bounds against the final series with its original chunk boundaries and against a sorted snapshot with identical boundaries across layouts. The matched snapshots use the same number of sample slots per chunk by adjusting the configured byte capacity for each layout. `TS.INFO DEBUG` verifies the boundaries, and the instrumented passes compare reply digests across layouts and both final snapshots. The diagnostic counters separate chunks visited, rows returned, search, result materialization, and temporary buffer growth. Requested scratch bytes sum the requested sizes of both arrays across resizes. The fixed-scratch control keeps the original 256 KiB replay and makes each query request the same initial 24,576-sample buffer. Use `build=timing` for uninstrumented performance and compare `instrumented` with `fixed-scratch` to evaluate the allocation control.
 
 [Write-cost trials](results/redis-write-costs-arm64-trials.csv) · [Citi Bike range trials](results/redis-citibike-range-diagnostics-arm64-trials.csv)
+
+### Bytes moved by insertion depth
+
+This experiment calls the instrumented C++ chunk code directly. It sets the same 64 or 256 KiB budget and loads the same 3,072 or 12,288 samples into each layout. Each probe starts with a fresh chunk. The two prefill histories insert either in order or every other timestamp first, then fill the gaps. Each probe inserts exactly one timestamp at a chosen sorted rank. Insertion depth is the number of existing samples after that rank, with depth zero using the append path.
+
+```sh
+sh run_bytes_moved.sh > results/chunk-bytes-moved-arm64.csv
+```
+
+The harness checks that all three layouts return the same timestamps and values at each depth. It also checks that no probe grows or splits a chunk and that the packed and slotted controls relocate 16 and 2 bytes per sample in the suffix, respectively. Counts are logical destination bytes for existing samples or slot identifiers. They exclude the new sample, writes to pivot metadata, Redis command overhead, and hardware memory traffic. The write-cost replays above provide separate growth and split counters under longer workloads.
+
+[Controlled depth sweep](results/chunk-bytes-moved-arm64.csv) · [Bytes moved versus depth](results/chunk-bytes-moved.png)

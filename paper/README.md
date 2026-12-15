@@ -1,4 +1,4 @@
-# Rotated Chunks for Incremental Time-Series Backfill
+# Mutable Chunk Layouts for Time-Series Backfill: An Experimental Study
 
 Build the manuscript from `paper/` with a LaTeX distribution that includes PGFPlots, `algorithm`, and `algpseudocode`.
 

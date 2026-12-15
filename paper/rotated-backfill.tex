@@ -1,40 +1,68 @@
 % Build from this directory with pdflatex -halt-on-error rotated-backfill.tex.
 % Run twice to resolve the cross-references.
-% Regenerate figure tables with prepare_plot_data.py, prepare_replay_data.py,
-% and prepare_diagnostic_data.py.
+% Regenerate figure tables with prepare_plot_data.py and prepare_replay_data.py.
 \documentclass[11pt,letterpaper]{article}
 \usepackage[margin=0.91in]{geometry}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern,microtype,amsmath,booktabs,float,graphicx,longtable}
-\usepackage{algorithm,algpseudocode}
-\graphicspath{{figures/}{rotated_sort/paper/figures/}}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,float,graphicx,longtable}
+
+\floatstyle{ruled}
+\newfloat{algorithm}{tbp}{loa}
+\floatname{algorithm}{Algorithm}
+\floatstyle{plain}
+\newcounter{pseudoline}
+\newcounter{pseudoindent}
+\newenvironment{algorithmic}[1][1]{%
+  \setcounter{pseudoline}{0}\setcounter{pseudoindent}{0}%
+  \begin{list}{}{\setlength{\labelwidth}{1.8em}%
+    \setlength{\labelsep}{.5em}\setlength{\leftmargin}{2.3em}%
+    \setlength{\rightmargin}{0pt}\setlength{\itemsep}{1pt}%
+    \setlength{\parsep}{0pt}\setlength{\topsep}{3pt}}%
+}{\end{list}}
+\newcommand{\State}{\stepcounter{pseudoline}%
+  \item[\scriptsize\arabic{pseudoline}:]%
+  \hspace*{\dimexpr\value{pseudoindent}\fontdimen6\font\relax}}
+\newcommand{\Require}[1]{\item[]\textbf{Require:} #1}
+\newcommand{\If}[1]{\State\textbf{if} #1 \textbf{then}\stepcounter{pseudoindent}}
+\newcommand{\Else}{\addtocounter{pseudoindent}{-1}\State\textbf{else}\stepcounter{pseudoindent}}
+\newcommand{\EndIf}{\addtocounter{pseudoindent}{-1}\State\textbf{end if}}
+\newcommand{\For}[1]{\State\textbf{for} #1 \textbf{do}\stepcounter{pseudoindent}}
+\newcommand{\EndFor}{\addtocounter{pseudoindent}{-1}\State\textbf{end for}}
+\newcommand{\While}[1]{\State\textbf{while} #1 \textbf{do}\stepcounter{pseudoindent}}
+\newcommand{\EndWhile}{\addtocounter{pseudoindent}{-1}\State\textbf{end while}}
+\newcommand{\Return}{\textbf{return}}
+\newcommand{\Call}[2]{\textsc{#1}(#2)}
+\newcommand{\Comment}[1]{\hfill\(\triangleright\)~#1}
+
+
 \usepackage[font=small,labelfont=bf]{caption}
 \renewcommand{\topfraction}{.88}
 \renewcommand{\textfraction}{.09}
 \renewcommand{\floatpagefraction}{.80}
 \setcounter{topnumber}{3}
+\usepackage{xcolor}
+\graphicspath{{figures/}}
 \usepackage{pgfplots}
 \usepackage{pgfplotstable}
 \pgfplotsset{compat=1.18,paper axis/.style={grid=major,grid style={gray!15},
   tick label style={font=\scriptsize},label style={font=\small},title style={font=\small\bfseries},
   legend style={font=\scriptsize,draw=none,fill=white,fill opacity=.95,text opacity=1},legend cell align=left}}
-\newcommand{\paperinput}[1]{\InputIfFileExists{#1}{}{\input{rotated_sort/paper/#1}}}
-\paperinput{figures/benchmark-plot-data.tex}
-\paperinput{figures/replay-data.tex}
-\paperinput{figures/diagnostic-data.tex}
+\input{figures/benchmark-plot-data.tex}
+\input{figures/replay-data.tex}
 \usepackage[colorlinks,allcolors=blue!45!black]{hyperref}
 \definecolor{rotation}{HTML}{007D69}
 \definecolor{packedblue}{HTML}{2D6394}
 \definecolor{original}{HTML}{526174}
 \definecolor{readorange}{HTML}{AB551E}
 \newcommand{\command}[1]{\texttt{#1}}
+
 \newcommand{\plotslotted}[1]{%
   \addplot[original,thick,dashed,mark=triangle*,mark size=1.15pt] table[x=late,y=small]{#1};
   \addplot[packedblue,thick,mark=square*,mark size=1pt] table[x=late,y=medium]{#1};
   \addplot[rotation,very thick,mark=*,mark size=1pt] table[x=late,y=large]{#1};}
-\hypersetup{pdftitle={Rotated Chunks for Incremental Time-Series Backfill},
+\hypersetup{pdftitle={Mutable Chunk Layouts for Time-Series Backfill: An Experimental Study},
   pdfauthor={Franky Lam, Raymond K. Wong}}
-\title{Rotated Chunks for Incremental Time-Series Backfill}
+\title{Mutable Chunk Layouts for Time-Series Backfill: An Experimental Study}
 \author{Franky Lam\\[2pt]
   \small\href{mailto:franky.lam@oracle.com}{\texttt{franky.lam@oracle.com}}\\[2pt]
   \small Oracle
@@ -43,29 +71,38 @@
   \small\href{mailto:wong@cse.unsw.edu.au}{\texttt{wong@cse.unsw.edu.au}}\\[2pt]
   \small School of Computer Science \& Engineering\\
   \small University of New South Wales, NSW 2052, Australia}
-\date{December 2026}
+\date{December 2026\\[3pt]\small Working draft}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Time-series databases accept late samples while answering queries over existing data. A historical insertion in a packed chunk can shift a long suffix. We implement the two-level layout of Rotated Library Sort in Redis Time Series, where circularly ordered blocks reduce sample movement and expose ordered spans for range queries. We compare rotation with packed and 16-bit slotted storage using matched allocation policies and chunk targets. In two recorded ocean glider recoveries, rotation at 256 KiB improves write throughput over matched packed by 45\% and 78\%. With one range read per ten writes, the gains are 11\% and 14\%. Slotted writes are slightly faster on both recoveries and use more reported memory. In a Citi Bike completion-order replay, 78\% of writes arrive late and the median late insert would shift seven packed samples. Write throughput is similar across the matched layouts. Recorded weather and market traces provide a reference against stock compressed Redis. Across the experiments, insertion depth within the target chunk, allocation policy and the read mix explain when rotation is beneficial.
+Late samples in time-series databases can require substantial work to maintain ordered storage. We compare three mutable chunk layouts in Redis Time Series: packed arrays that shift samples, slotted arrays that shift compact identifiers, and rotated blocks that propagate displaced samples through circular lists. The implementations use matched allocation policies and chunk-size budgets. In two recorded ocean glider recoveries, rotation at 256 KiB improves write throughput over matched packed storage by 45\% and 78\%; with one range read per ten writes, the gains fall to 11\% and 14\%. Slotted storage is slightly faster on both recoveries and uses more reported memory. In a Citi Bike completion-order replay, 78\% of writes arrive late but the median late insertion would shift only seven packed samples, and write throughput is similar across the layouts. Weather and market traces provide additional comparisons with stock compressed Redis. A depth-sensitive cost framework separates record movement, metadata, allocation, splitting and range access. Together, the experiments show why late-arrival percentage alone is insufficient to characterize insertion cost and identify workload conditions that distinguish the layouts.
 \end{abstract}
 
-\section{Introduction}
-Consider a telemetry series that has live samples through noon. A repair job later inserts observations from the preceding morning while dashboards continue to query the series. Each write targets the historical chunk that owns its timestamp. A packed uncompressed chunk keeps range reads simple by arranging samples in physical timestamp order. Maintaining that order during an insertion requires moving every sample after the insertion position within the chunk. Binary search reduces the search cost and leaves the movement cost proportional to the suffix length. Redis documents historical ingestion as a distinct performance workload and provides it as part of its Time Series API~\cite{redisBackfill}.
+\section{Introduction}\label{sec:intro}
+Consider a telemetry series that has live samples through noon. A repair job later inserts observations from the preceding morning while dashboards continue to query the series. Each write targets the historical chunk that owns its timestamp and must become visible to subsequent queries when the write completes. A packed chunk keeps range reads simple by arranging samples in timestamp order, but an insertion shifts the suffix after its sorted position. Binary search reduces lookup cost without reducing this movement. Redis documents historical ingestion as a distinct performance workload~\cite{redisBackfill}.
 
-Rotated Library Sort~\cite{lamwong} provides an alternative method of maintaining order within an array. In its two-level layout, the algorithm uses one rotation offset per block to carry displaced samples across blocks with constant work at each intermediate block. The practical question is whether this reduction in movement leads to faster \emph{incremental} backfill, where each sample becomes queryable when its write completes. An engine must also allocate storage, split chunks, and return range results, and a slotted layout can trade per-sample metadata for much cheaper movement.
+The fraction of samples arriving late is an incomplete description of this work. A late insertion near the end of its destination chunk may move only a few samples; one near the beginning can shift most of the chunk. We therefore examine \emph{within-chunk insertion depth} together with chunk size, arrival grouping and the read workload. The same lateness percentage can lead to different update costs when chunk boundaries, occupancy or arrival distances change.
 
-We contribute a Redis Time Series prototype with ordered range traversal and batched allocation, along with a matched evaluation of packed, rotated and PostgreSQL-inspired slotted chunks. The experiments vary late-write share, lateness distance and burst grouping independently. Replays of recorded ocean, weather and market arrivals and a completion-order bike trip workload then test how those results carry over. We distinguish within-chunk insertion depth from the cost of growth and splits. The results describe the throughput and memory tradeoffs that determine which layout fits a workload.
+We study three alternatives. Packed storage provides contiguous reads but shifts full samples during historical insertion. Slotted storage shifts compact identifiers while leaving existing payloads in place. Rotated blocks reduce the number of relocated samples through circular ordering within blocks. These choices trade movement, metadata, lookup and scan costs, and their relative performance also depends on growth and splitting. A compact identifier array can move more items yet write fewer bytes; a layout that saves update work can also require more work to return an ordered range.
 
-\section{Chunk layouts}
+We implement and compare these layouts in Redis Time Series under matched allocation policies and chunk budgets. The evaluation combines controlled arrival patterns with recorded ocean, weather and market arrivals and a completion-order trip workload. We ask:
+\begin{enumerate}
+\item \textbf{RQ1:} How do insertion depth, chunk size and arrival grouping affect historical insertion cost?
+\item \textbf{RQ2:} When do packed, slotted and rotated layouts offer favorable throughput and space tradeoffs?
+\item \textbf{RQ3:} How do allocation, splitting and range access alter the local movement advantage inside a database engine?
+\end{enumerate}
+
+The contributions are a matched implementation and evaluation of the three chunk layouts; a workload characterization that relates late arrivals to the actual suffixes affected by insertion; and a cost framework connecting sample and identifier movement to metadata, storage growth, splitting and range traversal. The results explain why evaluating late-arrival percentage alone can obscure large differences between workloads. They also show how allocation and reads can narrow or reverse a write advantage. Section~\ref{sec:layouts} defines the layouts and their operations, Section~\ref{sec:cost} develops the accounting framework, and Sections~\ref{sec:integration}--\ref{sec:results} describe the implementation and evaluation.
+
+\section{Chunk layouts}\label{sec:layouts}
 
 \paragraph{Packed arrays.}
 An uncompressed sample contains a 64-bit timestamp and a 64-bit value. Packed storage appends a newer sample or inserts an older sample at its sorted position. For a chunk with $n$ samples and a new sample of sorted rank $j$, a historical insertion shifts $n-j$ existing samples. The binary-search control keeps this representation and uses binary timestamp search for historical inserts and for range boundaries. It copies a contiguous run for a range query.
 
 \paragraph{Rotated blocks.}
-The implementation divides one sample array into consecutive blocks. Block $b$, numbered from zero, starts at offset $s_b=b(b+3)/2$. A full block contains one separator $a_b$ followed by $b+1$ samples in a list $L_b$. The separator is the smallest item in its block. Each block's keys are at most the next block's separator. The samples after the separator form a circularly sorted sequence. An offset $p_b$ identifies the maximum in that sequence, so traversal starts at the next position and wraps once. The final growing block remains in physical order and admits an append fast path. With $n$ live samples there are $O(\sqrt n)$ blocks, the largest of which contains $O(\sqrt n)$ samples.
+The rotated layout uses the explicit-pivot, gap-free two-level Rotated Sort construction~\cite{lamwong}. Its organization and operations are defined here. One sample array is divided into consecutive blocks. Block $b$, numbered from zero, starts at offset $s_b=b(b+3)/2$. A full block contains one separator $a_b$ followed by $b+1$ samples in a list $L_b$. The separator is the smallest item in its block. Each block's keys are at most the next block's separator. The samples after the separator form a circularly sorted sequence. An offset $p_b$ identifies the maximum in that sequence, so traversal starts at the next position and wraps once. The non-full growing tail remains in physical order and admits an append fast path. If an exchange rotates a full final block, a new tail is opened immediately; the rotated block is then no longer the active tail. With $n$ live samples there are $O(\sqrt n)$ blocks, the largest of which contains $O(\sqrt n)$ samples.
 
 \begin{figure}[H]
 \centering
@@ -78,7 +115,7 @@ A historical insert locates its block by searching the separators. It opens a sl
 
 Algorithm~\ref{alg:rotation-insert} describes the chunk-local insertion. \textsc{ExchangeFull} keeps the smallest $|L_b|$ samples from the list and the input, updates the pivot, and returns the greatest sample. It can use local shifts within the block. \textsc{AppendInOrder} appends at the physical end and either updates the tail pivot or opens a block. When historical insertion reaches a full tail, \textsc{ExchangeFull} sends the final maximum to a new block as its separator. The engine handles allocation, splits, and duplicates.
 
-\begin{algorithm}[H]
+\begin{algorithm}[htbp]
 \small
 \caption{Insert a new timestamp into a rotated chunk}
 \label{alg:rotation-insert}
@@ -112,11 +149,16 @@ Algorithm~\ref{alg:rotation-insert} describes the chunk-local insertion. \textsc
 \end{algorithmic}
 \end{algorithm}
 
-Work inside the landing and final blocks and across intermediate blocks is $O(\sqrt n)$ when the buffers have room. A resize or split can copy $O(n)$ samples. The within-chunk bound follows the two-level construction in the original paper~\cite{lamwong}.
+\paragraph{Local insertion cost.}\label{sec:local-insertion}
+For a nonempty chunk with $B$ occupied blocks, the first $B-1$ blocks are full and the final block contains at least its separator. Hence
+\begin{equation}\label{eq:block-count}
+ \frac{B(B+1)}{2}\le n\le\frac{B(B+3)}{2},
+\end{equation}
+because a full block $b$ contains $b+2$ samples. Thus $B=\Theta(\sqrt n)$, and the largest block contains at most $B+1=O(\sqrt n)$ samples. An insertion searches the separators in $O(\log n)$ time, shifts at most a block's worth of samples at each endpoint, and performs constant work in every intervening block because its pivot is stored explicitly. Total local insertion work is therefore $O(\sqrt n)$, using $O(\sqrt n)$ words for pivots. This bound assumes available buffer space. Growth or splitting can each require $O(n)$ additional copying.
 
 To serve a time range, the implementation determines two sorted ranks with binary searches over separators and within the selected blocks. For inclusive timestamp bounds $[\ell,h]$, \textsc{LowerBoundRank} finds the first rank with timestamp at least $\ell$ and \textsc{UpperBoundRank} the first rank with timestamp greater than $h$. Either search returns $n$ when it runs past the last sample. Algorithm~\ref{alg:rotation-range} emits the selected separator and up to two contiguous list spans per block. For example, the range $[60,80]$ in Figure~\ref{fig:chunk-layout} reads 60 at the physical end of block 2, then wraps to read 70 and 80.
 
-\begin{algorithm}[H]
+\begin{algorithm}[htbp]
 \small
 \caption{Read a timestamp range in ascending order}
 \label{alg:rotation-range}
@@ -143,18 +185,99 @@ To serve a time range, the implementation determines two sorted ranks with binar
 \end{algorithmic}
 \end{algorithm}
 
-A range returning $k$ samples takes $O(\log n+k)$ work, with different access locality from a contiguous packed scan. The rotation directory uses $O(\sqrt n)$ machine words. The fixed-width implementation computes the block for a rank by inverting $s_b$ and checking neighboring integer boundaries.
+\paragraph{Local range cost.}\label{sec:local-range}
+Each range boundary is found by binary search over the separators and within the selected circular list. With an explicit pivot, a logical list index maps to a physical slot by modular arithmetic, so both boundary searches together take $O(\log(n+1))$ time. Traversal emits the selected separator and at most two contiguous list spans per visited block. Each visited block contributes at least one result, so a nonempty range returning $k$ samples visits at most $k$ blocks and performs $O(k)$ traversal work. Total work is $O(\log(n+1)+k)$; an empty chunk is handled in constant time. The fixed-width implementation computes the block for a rank by inverting $s_b$ and checking neighboring integer boundaries. The access pattern differs from a contiguous packed scan.
 
 \paragraph{Slotted chunks.}
 PostgreSQL's page format maintains item identifiers that reference payloads stored elsewhere on the same page. During a B-tree insertion the page can shift the identifiers while the existing payloads stay in their slots~\cite{pgpage,pgcode}. Our C++ baseline models this distinction with an append-allocated sample array and a timestamp-ordered array of 16-bit slot identifiers. Its binary searches dereference the identifiers, historical inserts shift identifiers, and range reads gather samples by following them. It shifts $O(n)$ identifiers in the worst case. Its 2-byte identifiers are sufficient for all tested capacities and give this fixed-width baseline a smaller metadata cost than PostgreSQL's 4-byte item identifiers. The experiment models a chunk layout rather than PostgreSQL's transaction or index machinery.
 
-\section{Redis integration}
+\section{A depth-sensitive cost model}\label{sec:cost}
+The layouts differ in the width and number of relocated items, the metadata they maintain, and how they return ordered ranges. This section connects those mechanisms to measurable work. Logical relocation, elapsed service time and reserved memory are modeled separately.
+
+\subsection{Scope, insertion depth and inversions}
+For a new timestamp inserted into layout $L\in\{P,S,R\}$, let $n_i^L$ be the live count of its destination chunk and $j_i^L\in[0,n_i^L]$ its insertion rank. Define
+\begin{equation}
+ d_i^L=n_i^L-j_i^L.
+\end{equation}
+Here $P$, $S$ and $R$ denote packed, slotted and rotated storage. Duplicate updates are a separate operation. A write can arrive before the series maximum yet append to its historical destination chunk, giving $d_i^L=0$. Lateness relative to the series tail and depth inside the chunk are therefore different quantities.
+
+In one unsplit array of distinct keys, the sum of insertion depths from an initially empty array equals the inversion count: each earlier key larger than the arriving key contributes once. In a collection of chunks, larger keys in other chunks do not belong to the shifted suffix. Chunk-local depth therefore measures the part of this ordering work performed inside the destination chunk.
+
+The common packed-reference depths in Table~\ref{tab:depth} characterize the workload. Actual movement counters must use each layout's own chunk boundaries and occupancy. In particular, substituting $d_i^P$ for $d_i^S$ would ignore differences caused by slot metadata and splitting.
+
+\subsection{Logical relocation within a chunk}
+Let $s=16$ bytes be the sample width and $h=2$ bytes the identifier width. We count destination bytes written while relocating \emph{pre-existing} samples or identifiers to different array positions. The new sample and new identifier stores, pivot updates, temporary register copies, resizing and split copies are accounted for separately. This convention measures logical movement, not reads plus writes or memory-bus traffic.
+
+Without growth or splitting, packed and slotted suffix relocation is
+\begin{equation}\label{eq:packed-slotted-movement}
+ M_i^P=s d_i^P, \qquad M_i^S=h d_i^S.
+\end{equation}
+At equal depth, shifting 2-byte identifiers writes one eighth of the destination bytes of shifting 16-byte samples. This is not an eightfold time guarantee: lookup, the incoming record store, indirection and cache behavior also contribute.
+
+For a non-append insertion into a nonempty rotated chunk, let $b_i$ and $t_i$ be the landing and final block indices before insertion. Let $\mathcal I_i$ contain the intervening full blocks, and $a_i=|\mathcal I_i|=\max(0,t_i-b_i-1)$. Let $e_i$ count endpoint relocations, including separator changes and an old record placed in a newly opened tail. Count the endpoint only once if $b_i=t_i$. At intermediate block $c$, let $r_{ic}$ count writes that relocate existing samples under Algorithm~\ref{alg:rotation-insert}. Then
+\begin{equation}\label{eq:rotation-movement}
+ M_i^R=s\left(e_i+\sum_{c\in\mathcal I_i}r_{ic}\right)
+       \ \le\ s(e_i+2a_i), \qquad r_{ic}\in\{1,2\}.
+\end{equation}
+Each intermediate block writes two payload positions, but the incoming sample can pass unchanged through the landing block and become the next separator. In that case one of those writes installs the new sample rather than relocating an old one. Thus $s(e_i+2a_i)$ is an upper bound under this convention, not an exact count in every case. Concrete helpers may introduce further copy instructions; instrumentation must document whether it counts logical relocations or executed copies.
+
+Equation~\ref{eq:block-count} bounds the number of blocks and both endpoint sizes by $O(\sqrt{n_i^R})$. The linear local exchanges in Algorithm~\ref{alg:rotation-insert} therefore give $M_i^R=O(s\sqrt{n_i^R})$. Actual movement depends on the landing block and local insertion position. The append path has no existing-sample relocation. A resize or split can still move $O(n_i^L)$ samples.
+
+For new timestamps, with a late-write fraction $p$ and non-late writes appending, the packed expectation is
+\begin{equation}\label{eq:mean-depth}
+ \mathbb E[M^P]=s\,p\,\mathbb E[d^P\mid\text{late}].
+\end{equation}
+When $p=0$, movement is zero and the conditional mean need not be defined. The mean and total depth determine this accounting; median and p95 alone do not. A minority of deep insertions can contribute much of the movement. Burst grouping can change cache reuse and chunk state even if aggregate lateness statistics remain similar.
+
+\subsection{Range access}
+All three layouts can locate the range boundaries in $O(\log(n+1))$ time and emit $k$ results in $O(k)$ work. Section~\ref{sec:local-range} explains this for rotation. Their physical access differs: packed storage scans a contiguous span, slotted storage gathers records through identifiers, and rotation emits a separator and at most two list spans per visited block.
+
+For the same logical range, a first-order model of chunk-local read work is
+\begin{align}\label{eq:reads}
+ Q_P(n,k)&=\alpha_P\log(n+1)+\beta_P k+\delta_P,\notag\\
+ Q_S(n,k)&=\alpha_S\log(n+1)+\beta_S k+\delta_S,\\
+ Q_R(n,k,v)&=\alpha_R\log(n+1)+\beta_R k+\gamma_R v+\delta_R,\notag
+\end{align}
+where $v$ is the number of rotated blocks visited. The coefficients represent effective lookup, emission and access-locality costs; no ordering of their values is assumed. The block term accounts for visiting separators and setting up spans. For multi-chunk ranges, sum local costs over the chunks visited and include engine routing and reply costs separately. Equal timestamp windows can return different numbers of records across workloads, so $k$, visited chunk count and range service time must be reported. The Citi Bike range-time result does not by itself identify a locality advantage.
+
+\subsection{Reserved space and occupancy}
+The storage totals below are in bytes. Let $C_L$ count reserved sample slots, $R_{\mathrm{cap}}$ count reserved directory entries, $\omega$ be bytes per directory entry, and $K_L$ be fixed header bytes per chunk. For ideal payload and identifier arrays,
+\begin{align}\label{eq:space}
+ B_P&=sC_P+K_P,\notag\\
+ B_S&=(s+h)C_S+K_S,\\
+ B_R&=sC_R+\omega R_{\mathrm{cap}}+K_R,\notag
+\end{align}
+with $R_{\mathrm{cap}}=O(\sqrt{C_R})$ when the directory is sized for the reserved sample capacity. Slotted payload and identifier reservations are assumed to have the same capacity in this idealized expression; actual reservations should be measured separately. The directory has one pivot entry per reserved block. Equation~\ref{eq:block-count} therefore gives $O(\sqrt C)$ machine words; representing offsets in $O(\log C)$ bits gives an $O(\sqrt C\log C)$-bit bound.
+
+Ignoring headers and rounding, equal byte budgets give an approximate slotted-to-packed capacity ratio of $s/(s+h)=8/9$. This does not fix a series-memory or process-memory ratio. Summing reserved storage over chunks must account for occupancy, spare capacity, allocator rounding and directory reservations. Different chunk histories can produce different split counts during the timed interval; lower nominal capacity alone does not imply more splits in that interval. The reported \command{TS.INFO} estimates are not process-memory measurements.
+
+\subsection{Service cost, crossover conditions and validation}
+For a workload with $q$ range queries per write, consider the mean service work per write-and-query cycle:
+\begin{equation}\label{eq:service}
+ \overline T_L=\overline H_L+\overline S_L
+       +\lambda_L\mathbb E[M^L]+\overline U_L
+       +\overline G_L+\overline F_L+q\mathbb E[Q_L].
+\end{equation}
+Here $H_L$ covers command, routing and reply work for the full write-and-query cycle; $S_L$ covers write lookup; $U_L$ covers incoming-item stores, write metadata and carry-control work; $G_L$ covers growth; and $F_L$ covers splitting. The read term $Q_L$ includes chunk-local query lookup and traversal. These terms exclude relocation already counted in $\lambda_L M^L$ and read traversal counted in $Q_L$. A copy performed as part of a split must not be counted again as a separate growth copy. The effective movement coefficient $\lambda_L$ can differ across layouts and platforms; a constant coefficient is only a first-order approximation to size- and cache-dependent copying costs.
+
+Let $A_L=\overline H_L+\overline S_L+\overline U_L+\overline G_L+\overline F_L$. Rotation has lower modeled service cost than packed storage when
+\begin{equation}\label{eq:crossover}
+ \lambda_P s\mathbb E[d^P]-\lambda_R\mathbb E[M^R]
+ > (A_R-A_P)+q\bigl(\mathbb E[Q_R]-\mathbb E[Q_P]\bigr).
+\end{equation}
+Replacing every $P$-indexed quantity by its $S$ counterpart gives the comparison with slotted storage, whose movement term is $\lambda_S h\mathbb E[d^S]$. These inequalities express the tradeoff; they are not calibrated crossover predictions. Short suffixes offer little movement to save, while range traversal, growth and splits can offset a write advantage. Pipelined client throughput also depends on client execution, transport and scheduling, so its inverse should not be identified directly with Equation~\ref{eq:service}.
+
+\paragraph{Measurements still required.}
+Record logical sample and identifier relocations separately from new-item stores, directory writes, growth and split copies. Collect layout-specific depth and occupancy, rotated block visits, returned sample counts, and separate write and range service times. Report process and allocator memory alongside per-series estimates. Estimate a small set of coefficients on selected controlled workloads and assess layout rankings and prediction errors on held-out cases, with independent calibration on Linux/x86-64 and Apple Silicon. None of this calibration or cross-platform validation is reported as completed in the present draft.
+
+
+\section{Redis integration}\label{sec:integration}
 The prototype extends the existing uncompressed chunk interface in Redis 8.10.1 with RedisTimeSeries v8.10.0~\cite{redispins}. It uses the server's existing routing, \command{TS.ADD}, and \command{TS.RANGE} command paths. The chunk implementation provides an append path, historical upserts, and ordered forward and reverse scans. On a split it normalizes the original buffer and constructs two rotated chunks. A C bridge exposes the C++ sample array and rotation offsets to the engine.
 
 Growth after a full chunk is a separate cost from creating space within a block. The first implementation called \command{reserve} for one extra sample on each full-chunk backfill. This reallocated the sample array and copied its contents. The revised implementation reserves up to 64 slots in a batch and accounts for physical reservation independently from the logical chunk size. Specifically, a reserve request adds $\min(64,\max(1,\lfloor C/32\rfloor))$ slots at logical capacity $C$. Logical size advances one sample at a time for Redis's existing split check. This is a bounded-buffer optimization for the tested chunk sizes. Allocation and split can still produce individual linear-time operations.
 
 \subsection{Worked example across chunks}
-Figure~\ref{fig:chunk-operations} illustrates the two levels of the layout with a nine-sample chunk capacity and a zero-based rank interface. A lookup uses cumulative counts to select a chunk, then resolves the rank within that chunk. The first late insert still fits in B, while the next exceeds the capacity and triggers a split.
+Figure~\ref{fig:chunk-operations} illustrates the chunk collection and the blocks within a chunk, using a nine-sample chunk capacity and a conceptual zero-based rank lookup. The drawn cumulative counts explain how a global rank could be resolved to a local one; the evaluated Redis commands route by timestamp and do not evaluate a global-rank API. The first late insert still fits in B, while the next exceeds the capacity and triggers a split.
 
 \begin{figure}[H]
 \centering
@@ -165,8 +288,7 @@ Figure~\ref{fig:chunk-operations} illustrates the two levels of the layout with 
 
 When 31 is inserted, 34 moves from block 0 to the separator slot of block 1. The old separator, 37, takes the slot vacated by 43. The pivot moves from 43 to 40, making 37 the head of the circular list. When 33 is inserted, B splits into two chunks built from consecutive ranges of the sorted data. The cumulative counts change from $(5,14,19)$ to $(5,10,15,20)$.
 
-\clearpage
-\section{Evaluation methodology}
+\section{Evaluation methodology}\label{sec:method}
 All measurements ran on one Apple Silicon host with macOS 26.7.3. Native C++ chunk tests use Apple Clang with C++20 and \command{-O3 -DNDEBUG}. Redis runs over a private local Unix socket with persistence disabled. Prefill and verification are outside the timed intervals. The experiments use synthetic, recorded-arrival and completion-order replays.
 
 \paragraph{Fixed-budget chunk replay.}
@@ -187,10 +309,7 @@ The matched synthetic sweep spans 64 and 256 KiB, 10\% and 50\% late writes, nea
 \paragraph{Recorded arrivals and trip completions.}
 Ocean I and Ocean II use the first 65,536 observations of two different Ocean Observatories Initiative coastal glider recoveries, G0871 and G1135, with recorded repository ingestion time and measured depth~\cite{ooi}. NOAA MADIS METAR combines stations into one time series and orders reports by receipt minute~\cite{madis}. We replay both archive order and ascending observation time within minute ties. A sensitivity run uses recorded air temperatures and a companion run uses ordinal values on those same observations. The Tardis market profiles use one full day each from Binance Futures, BitMEX and OKX~\cite{tardis}. The Binance replay preserves exchange timestamps, collector receipt order and trade prices. The Citi Bike replay uses 65,536 trips from the June 2026 Jersey City area archive and uses trip completion as an arrival proxy, with trip start as event time and duration as the value~\cite{citi}. These runs use six or twelve paired trials as specified in Appendix~\ref{app:replay-results}. In the mixed schedule, reads span one second for Binance, one minute for NOAA and two minutes for Ocean and Citi Bike. The query starts lie within the prefill interval. Timestamp ties use distinct Redis timestamps while preserving event-time order across buckets.
 
-\paragraph{Write and range diagnostics.}
-For selected 64 and 256 KiB cases, we instrument the three matched layouts in separate builds. The write replays measure suffix length in the actual target chunk after any split, destination occupancy relative to reserved slots, and logical bytes relocated during insertion, growth, and splitting. Timers cover the chunk adapter's growth, new-chunk allocation, and split operations. Process RSS compares the final measurement with the empty server before prefill. For Citi Bike, we replay identical query bounds on the final state with the original chunk partitions and on sorted snapshots with shared partitions. We adjust each layout's byte target to give the snapshots the same slots per chunk, verify boundaries with \command{TS.INFO DEBUG}, and check reply digests in the instrumented passes. The allocation control also tests the original mixed replay with the same initial query scratch capacity for each layout. Sections~\ref{sec:write-diagnostics} and~\ref{sec:range-diagnostics} report the results.
-
-\section{Results}
+\section{Results}\label{sec:results}
 
 \subsection{Growth determines whether the chunk win reaches Redis}
 \begin{table}[H]
@@ -347,25 +466,199 @@ Table~\ref{tab:slotted} and Figure~\ref{fig:slotted-sweep} show the cost of movi
 
 At 256 KiB, rotation beats the slotted layout in all seven write-only trials at every tested rate from 5\% late upward. Median paired throughput gains are 29\% at 10\% late and 24\% at 100\% late. One short read per ten writes delays the consistent lead to 20\% late in this test. With a wider range per write, the slotted layout is faster than rotation at every sampled rate at 256 KiB. At 4 KiB, packed storage provides the best median across the sampled wide-read cases. These results make both the chunk budget and the read schedule important when evaluating rotation against a compact index of offsets.
 
-\paperinput{replay-results.tex}
-\paperinput{diagnostic-results.tex}
+\subsection{Lateness distance and burst grouping inside Redis}\label{sec:matched-depth}
+The matched Redis experiment records the contribution of chunk size and lateness distance under one allocation policy. Figure~\ref{fig:depth-sweep} holds the late fraction at 50\%. At 256 KiB on writes alone, deep arrivals give rotation a 23.5--25.0\% lead over packed storage, while near-tail arrivals give packed storage a lead of about 1\%. At 64 KiB, the corresponding deep-arrival gains are 6.5--8.2\%. Across the tested write-only cases, changing depth has a larger effect than regrouping late writes into 64-write bursts. One range read per ten writes narrows the 256 KiB deep-arrival gains to 7.9--10.0\%. The full 10\% and 50\% sweep appears in Appendix~\ref{app:replay-results}.
 
-\section{Related work and implications}
-Gapped Library Sort distributes free slots to shorten insertion shifts in a randomized batch-sorting setting~\cite{library}. Adaptive packed-memory arrays maintain a dynamic sorted sequence with gaps and rebalance when needed~\cite{pma}. Rotation uses a small block directory to regain logical order over dense sample storage. The original Rotated Library Sort paper supplies the data structure and movement bound~\cite{lamwong}. The engineering contribution here is the chunk integration, ordered traversal, allocation ablation, and measured comparison under incremental backfill.
+\begin{figure}[H]
+\centering
+\pgfplotsset{pattern axis/.style={paper axis,width=.98\linewidth,height=2.17in,
+  xmin=.7,xmax=4.3,ymin=-6,ymax=29,xtick={1,2,3,4},ytick={-5,0,10,20},
+  xticklabels={{\shortstack{Near\\scattered}},{\shortstack{Near\\burst}},
+               {\shortstack{Deep\\scattered}},{\shortstack{Deep\\burst}}},
+  xmajorgrids=false}}
+\begin{minipage}[t]{.49\linewidth}\centering
+\begin{tikzpicture}
+\begin{axis}[pattern axis,title={Writes only},ylabel={Rotation gain vs. packed (\%)}]
+\addplot[black!40,dotted,forget plot] coordinates {(.7,0) (4.3,0)};
+\addplot[packedblue,thick,mark=square*] table[x=x,y=small]{\PatternWrites};
+\addplot[rotation,thick,mark=*] table[x=x,y=large]{\PatternWrites};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{.49\linewidth}\centering
+\begin{tikzpicture}
+\begin{axis}[pattern axis,title={One read per ten writes},
+  legend style={at={(.5,.95)},anchor=north,legend columns=2}]
+\addplot[black!40,dotted,forget plot] coordinates {(.7,0) (4.3,0)};
+\addplot[packedblue,thick,mark=square*] table[x=x,y=small]{\PatternMixed};
+\addlegendentry{64 KiB}
+\addplot[rotation,thick,mark=*] table[x=x,y=large]{\PatternMixed};
+\addlegendentry{256 KiB}
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\caption{Matched Redis replays with 50\% late writes. Near delays span 1--64 nominal sample intervals and deep delays span 4,096--8,192. Each point is the median paired throughput gain over packed storage across six trials.}
+\label{fig:depth-sweep}
+\end{figure}
+
+The slotted control remains competitive with rotation. For 256 KiB deep write-only workloads, its throughput exceeds rotation's by 5--7\% and its reported bytes per series are about 19\% higher. In the scattered case, the median counts are two in-window splits for packed and rotation and zero for slotted, summed across both keys. Counts describe the replay's chunk boundaries. Time spent copying during individual splits and occupancy over time are open measurements.
+
+\subsection{Recorded recovery and completion-order workloads}\label{sec:recorded-results}
+Table~\ref{tab:depth} reports the number of existing samples a late insert would shift inside its target packed chunk. The same fraction of late writes can correspond to very different suffix lengths. Both ocean recoveries exceed 97\% late, while their 256 KiB median suffix lengths differ by more than an order of magnitude. On the completion-order Citi Bike replay, 78.4\% of writes are late and the median late write shifts seven samples. The NOAA nominal-hour replay also has a high late fraction and generally short shifts at 64 KiB. The complete Binance, BitMEX and OKX files contain 229,564, 1,460,963 and 70,079 trades, respectively. Across those days, exchange timestamps never decrease in collector receipt order.
+
+At 256 KiB, rotation improves write throughput over matched packed by 45.1\% on Ocean I and 78.5\% on Ocean II, winning all six paired trials on each. Almost a third of the Ocean I writes and 59\% of the Ocean II writes would shift at least 4,096 samples in the packed baseline. Rotation and packed have similar write throughput on Citi Bike. At 64 KiB, packed has slightly higher write throughput on all three traces. Adding a two-minute range read per ten writes at 256 KiB yields rotation gains of 11.3\% and 13.9\% on the two ocean traces. The 10.7\% mixed-workload gain on Citi Bike comes with shorter server range times (2.83 versus 5.78 $\mu$s) and similar server write times (0.77 versus 0.75 $\mu$s). See Table~\ref{tab:trace-throughput} and Figure~\ref{fig:trace-depth}.
+
+\begin{table}[H]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\caption{Depth of late inserts in the modeled packed layout. Counts and late percentages refer to the timed writes in one series. Suffix lengths are conditional on being late. Dashes denote unavailable or undefined values.}
+\label{tab:depth}
+\begin{tabular}{lrrrrrr}
+\toprule
+& & & \multicolumn{2}{c}{64 KiB} & \multicolumn{2}{c}{256 KiB} \\
+Trace & Timed writes & Late (\%) & Median & p95 & Median & p95 \\
+\midrule
+NOAA & 3,727 & 96.9 & 38 & 1,128 & \textemdash{} & \textemdash{} \\
+Ocean I & 32,768 & 98.6 & 377 & 2,991 & 665 & 10,213 \\
+Ocean II & 32,778 & 97.7 & 489 & 980 & 8,682 & 9,059 \\
+Citi Bike & 32,768 & 78.4 & 7 & 86 & 7 & 87 \\
+Binance & 16,384 & 0.0 & \textemdash{} & \textemdash{} & \textemdash{} & \textemdash{} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\caption{Write-only throughput on the two ocean recoveries and the Citi Bike completion-order replay. Entries are median thousands of writes per second across six trials.}
+\label{tab:trace-throughput}
+\begin{tabular}{lrrrrr}
+\toprule
+& & \multicolumn{4}{c}{Thousands of writes/s (higher is better)} \\
+Trace & KiB & Redis uncompressed & Matched packed & Rotated & Slotted \\
+\midrule
+Ocean I & 64 & 384.2 & 603.0 & 588.3 & 614.4 \\
+Ocean I & 256 & 179.5 & 401.9 & 583.2 & 600.3 \\
+Ocean II & 64 & 368.2 & 603.2 & 587.2 & 613.9 \\
+Ocean II & 256 & 159.7 & 316.8 & 564.6 & 595.1 \\
+Citi Bike & 64 & 469.2 & 638.5 & 631.9 & 635.6 \\
+Citi Bike & 256 & 248.6 & 633.3 & 630.9 & 623.3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\pgfplotsset{field axis/.style={paper axis,width=.98\linewidth,height=2.07in,
+  ymin=.6,ymax=3.4,ytick={1,2,3},y dir=reverse,ymajorgrids=true,
+  legend style={at={(.5,-.33)},anchor=north,legend columns=2}}}
+\begin{minipage}[t]{.49\linewidth}\centering
+\begin{tikzpicture}
+\begin{axis}[field axis,title={Packed insertion depth},xmode=log,xmin=5,xmax=20000,
+  xtick={10,100,1000,10000},xticklabels={10,100,1000,10000},
+  yticklabels={Ocean I,Ocean II,Citi Bike},xlabel={Samples shifted in target chunk}]
+\addplot[only marks,packedblue,mark=square*,mark size=2.1pt] table[x=median,y expr=\thisrow{y}-.07]{\FieldDepthPlotData};
+\addlegendentry{Median}
+\addplot[only marks,readorange,mark=triangle*,mark size=2.3pt] table[x=p95,y expr=\thisrow{y}+.07]{\FieldDepthPlotData};
+\addlegendentry{p95}
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{.49\linewidth}\centering
+\begin{tikzpicture}
+\begin{axis}[field axis,title={Rotation throughput gain},xmin=-10,xmax=90,
+  xtick={0,20,40,60,80},yticklabels={,,},xlabel={Gain vs. matched packed (\%)}]
+\addplot[black!50,dotted,forget plot] coordinates {(0,.6) (0,3.4)};
+\addplot[only marks,rotation,mark=*,mark size=2.5pt] table[x=writes,y=y]{\FieldDepthPlotData};
+\addlegendentry{Writes only}
+\addplot[only marks,readorange,mark=diamond*,mark size=2.6pt] table[x=mixed,y=y]{\FieldDepthPlotData};
+\addlegendentry{With range reads}
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\caption{Insertion depth and throughput at 256 KiB. The left panel shows conditional median and p95 suffix lengths on a logarithmic scale. The right panel shows median paired gains for writes alone and one range read per ten writes.}
+\label{fig:trace-depth}
+\end{figure}
+
+At 256 KiB, slotted writes are about 3\% faster than rotation on Ocean I and 5\% faster on Ocean II. Table~\ref{tab:trace-memory} quantifies the reported memory tradeoff. Rotation uses 20\% more memory than packed on Ocean I and 12\% less on Ocean II. Slotted uses about 28\% more memory than rotation on Ocean II. Final occupancy and spare capacity affect the estimate. On Citi Bike, packed ends with four chunks and the other matched layouts end with five.
+
+\begin{table}[H]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\caption{Reported memory after the 256 KiB write-only replay. Values are median per-series TS.INFO estimates in KiB.}
+\label{tab:trace-memory}
+\begin{tabular}{lrrrr}
+\toprule
+& \multicolumn{4}{c}{KiB per series (lower is better)} \\
+Trace & Redis uncompressed & Matched packed & Rotated & Slotted \\
+\midrule
+Ocean I & 1,089 & 1,059 & 1,276 & 1,333 \\
+Ocean II & 1,233 & 1,218 & 1,077 & 1,377 \\
+Citi Bike & 1,057 & 1,027 & 1,284 & 1,283 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Stock compressed Redis}\label{sec:compression}
+Figure~\ref{fig:compression} compares uncompressed rotation with Redis's default compressed layout at the default 4 KiB chunk target. For NOAA temperatures, the median rates are 628,000 and 60,000 writes per second, respectively. The other uncompressed layouts run at similar rates to rotation. Compression uses about 82\% less reported memory than rotation. The comparison with ordinal values on the same timestamps gives a similar order-of-magnitude throughput gap. With one read per ten writes and recorded temperatures, the median command rates narrow to approximately 40,000 for rotation and 26,000 for compressed Redis.
+
+The in-order Binance replay produces about 667,000 writes per second for each layout in the figure. Compression uses about 48\% less reported memory. Redis's historical insert path decodes and rebuilds the affected compressed chunk \cite{redisBackfill}; the two traces illustrate why the write cost depends on arrival order. Appendix~\ref{app:replay-results} includes the 64 KiB compression tests and the Binance runs at 256 KiB.
+
+\begin{figure}[H]
+\centering
+\pgfplotsset{compression axis/.style={paper axis,width=.98\linewidth,height=2.15in,
+  ybar,bar width=20pt,xmin=.55,xmax=2.45,xtick={1,2},xticklabels={NOAA,Binance},
+  xmajorgrids=false}}
+\begin{minipage}[t]{.49\linewidth}\centering
+\begin{tikzpicture}
+\begin{axis}[compression axis,title={Write throughput},ylabel={Thousands of writes/s},ymin=0,ymax=740,
+  ytick={0,200,400,600}]
+\addplot[fill=original!72,draw=original] table[x=x,y=compressed]{\CompressionPlotData};
+\addplot[fill=rotation!72,draw=rotation] table[x=x,y=rotated]{\CompressionPlotData};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{.49\linewidth}\centering
+\begin{tikzpicture}
+\begin{axis}[compression axis,title={Reported memory},ylabel={Bytes per stored sample},ymin=0,ymax=21,
+  ytick={0,5,10,15,20}]
+\addplot[fill=original!72,draw=original] table[x=x,y=compressedBytes]{\CompressionPlotData};
+\addplot[fill=rotation!72,draw=rotation] table[x=x,y=rotatedBytes]{\CompressionPlotData};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\par\smallskip
+{\footnotesize\textcolor{original!72}{\rule{8pt}{5pt}}\ Redis compressed\qquad
+ \textcolor{rotation!72}{\rule{8pt}{5pt}}\ Rotated\par}
+\caption{Compression tradeoff in the 4 KiB write-only replays. Memory normalizes each layout's final TS.INFO estimate by the number of stored samples. NOAA replay uses observed temperatures and source order for receipt ties.}
+\label{fig:compression}
+\end{figure}
+
+
+\section{Related work and implications}\label{sec:related}
+\paragraph{Mutable ordered layouts.}
+Gapped Library Sort distributes free slots to shorten insertion shifts in a randomized batch-sorting setting~\cite{library}. Adaptive packed-memory arrays maintain a dynamic sorted sequence with gaps and rebalance when needed~\cite{pma}. Rotated Sort~\cite{lamwong} maintains ordered blocks through circular lists and establishes the corresponding insertion, query and space bounds. That work also considers recursive multilevel structures and a distinct gapped Rotated Library Sort variant. This study uses its gap-free, explicit-pivot two-level layout and evaluates it alongside packed and slotted storage within Redis. The database implementation, matched evaluation and cost accounting address allocation, chunk occupancy, local insertion depth and range access. Buffering and gap-based alternatives would additionally require comparison of their query visibility, space and maintenance policies.
 
 Gorilla introduced delta-of-delta timestamp encoding and XOR-based value encoding for an in-memory time-series store~\cite{gorilla}. RedisTimeSeries adopted Gorilla-style compression and evaluated its ingestion and query behavior in its version 1.2 benchmark report~\cite{redis12}. A later Redis benchmark of version 1.4 varied the fraction of out-of-order samples, chunk settings, and compression. It emphasized the extra cost of decoding compressed chunks during historical writes and published the Go benchmark driver~\cite{redisBackfill}. This study examines the uncompressed path, where allocation and in-chunk data movement can be measured directly.
 
-Backward-Sort in Apache IoTDB exploits the delay structure of out-of-order data during in-memory sorting and flushing~\cite{iotdb}. In particular, its reported delay pattern motivates separating the fraction of arrivals that are late from how far those arrivals fall behind. TimescaleDB's Hypercore supports a complementary strategy. The rowstore stages changes to older columnstore data for subsequent compression~\cite{hypercore}. This is an example of preserving query-visible changes while avoiding repeated rewrites to compressed storage. The rotated layout studied here targets the data structure for a mutable uncompressed chunk.
+Backward-Sort in Apache IoTDB exploits the delay structure of out-of-order data during in-memory sorting and flushing~\cite{iotdb}. In particular, its reported delay pattern motivates separating the fraction of arrivals that are late from how far those arrivals fall behind. TimescaleDB's Hypercore supports a complementary strategy. The rowstore stages changes to older columnstore data for subsequent compression~\cite{hypercore}. This is an example of preserving query-visible changes while avoiding repeated rewrites to compressed storage. These techniques address update management at different storage layers. The present comparison holds the mutable chunk interface constant to examine in-chunk movement and scan performance.
 
-\section{Limitations and conclusion}
-The two observed deep-backfill cases are recovery uploads from different coastal gliders in the same observatory. A broader sample would show how common their insertion depths and chunk occupancy are in other deployment settings. NOAA receipt times are quantized to minutes, Citi Bike completion times are an arrival proxy, and mixed replays use generated query schedules. The measurements use one host. The diagnostics estimate logical bytes moved and measure individual growth and split costs on a subset of workloads. Attribution of RSS to individual allocator requests remains open. The benchmarks cover local execution with persistence disabled. Replication, persistence and buffering policies with equivalent query visibility are additional deployment considerations.
 
-Rotation improves incremental backfill when many writes land deep inside large mutable chunks. On the ocean traces it earns a substantial write lead over matched packed at 256 KiB and remains close to slotted throughput. Packed is competitive on short suffixes, and the order in which records arrive can make compressed Redis a good choice for memory-constrained series. The tradeoffs depend on actual suffix lengths, allocation policy and the query mix.
+\subsection{Implications for layout selection}
+The controlled depth sweep and the contrast between the ocean and Citi Bike replays address RQ1. High late-arrival shares can coexist with short local suffixes. Characterizing a workload by both late-arrival share and destination-chunk depth makes these differences visible. Mean movement and occupancy would test the proposed explanation more directly than median depth alone.
 
-The diagnostics quantify those mechanisms. Deep inserts greatly increase the sample movement in packed storage, while slotted offsets and rotated blocks incur different costs per byte moved. The Citi Bike controls isolate temporary buffer resizing as the main source of the observed range-time advantage on this host. Both findings inform which costs a predictive model needs to capture.
+For RQ2, the results favor conditional choices. Packed storage is competitive on shallow inserts. Rotation improves on matched packed storage for the two deep recovery workloads at 256 KiB, while slotted storage is slightly faster there. Shifting compact identifiers is a plausible explanation for the latter result, not a measured decomposition of its running time. Reported memory varies with final occupancy and reservations, so the results do not establish a universal memory advantage for rotation.
+
+For RQ3, the growth ablation shows that allocation can outweigh the local movement advantage, and adding reads reduces several write-only gains. The shorter Citi Bike range times warrant measurement of returned records, visited chunks and scan costs; contiguous access alone cannot explain the observed ordering. The within-chunk complexity bounds remain valid under their storage assumptions, but do not predict end-to-end winners without these implementation costs. Section~\ref{sec:cost} supplies an accounting framework for testing those explanations.
+
+
+\section{Limitations and conclusion}\label{sec:conclusion}
+The two observed deep-backfill cases are recovery uploads from different coastal gliders in the same observatory. A broader sample would show how common their insertion depths and chunk occupancy are in other deployment settings. NOAA receipt times are quantized to minutes, Citi Bike completion times are an arrival proxy, and mixed replays use generated query schedules. The measurements use one Apple Silicon host; Linux/x86-64 validation remains to be done. The coefficients and predictive accuracy of the new cost framework also remain unvalidated. Allocator-level memory, bytes moved by each layout, and the individual costs of growth and splits remain open measurements. The benchmarks cover local execution with persistence disabled. Replication, persistence and buffering policies with equivalent query visibility are additional deployment considerations.
+
+In the two observed ocean recoveries, rotation earns a substantial write lead over matched packed at 256 KiB and remains close to slotted throughput. Packed is competitive on short suffixes, and the order in which records arrive can make compressed Redis a useful option for memory-constrained series. The observed ordering of layouts depends on local suffix lengths, movement width, occupancy and the query mix. These measurements and the accounting framework provide a basis for selecting layouts for a specified workload and identifying the costs that need further measurement.
 
 \paragraph{Artifacts.}
-The accompanying artifact bundle contains this manuscript's source, figure tables, benchmark drivers, all per-trial results, and trace provenance and reproduction instructions. The \href{https://github.com/gnaphos/rotated-sort}{companion repository} documents the rotated array implementation.
+The experimental artifacts comprise benchmark drivers, per-trial results, and trace provenance and reproduction instructions. The \href{https://github.com/gnaphos/rotated-sort}{companion repository} documents the rotated array implementation.
 
 \paragraph{Acknowledgments.}
 We acknowledge the Ocean Observatories Initiative and the Woods Hole Oceanographic Institution OOI Program Management Office. The U.S. National Science Foundation supports the Ocean Observatories Initiative under Cooperative Agreement No. 2244833.
@@ -390,8 +683,9 @@ We acknowledge the Ocean Observatories Initiative and the Woods Hole Oceanograph
 \bibitem{tardis} Tardis.dev. Trade capture CSVs for \href{https://docs.tardis.dev/historical-data-details/binance-futures}{Binance Futures}, \href{https://docs.tardis.dev/historical-data-details/bitmex}{BitMEX}, and \href{https://docs.tardis.dev/historical-data-details/okex}{OKX Spot}. \href{https://docs.tardis.dev/downloadable-csv-files/api}{Timestamp and file conventions}.
 \bibitem{citi} Citi Bike. \href{https://citibikenyc.com/system-data}{Trip histories and data dictionary}. \href{https://s3.amazonaws.com/tripdata/JC-202606-citibike-tripdata.csv.zip}{Jersey City area archive, June 2026}.
 \end{thebibliography}
-\clearpage
-\appendix
-\paperinput{replay-appendix.tex}
-\paperinput{diagnostic-appendix.tex}
+%\end{thebibliography}
+%\clearpage
+%\appendix
+%\paperinput{replay-appendix.tex}
+
 \end{document}

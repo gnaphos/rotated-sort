@@ -4,6 +4,10 @@ The runner launches its own Redis with a private Unix socket and persistence dis
 
 The replay includes late timestamps drawn uniformly from earlier in the series. Read workloads use `TS.RANGE` with windows spanning about 32 or 128 nominal sample intervals. The driver uses batches of up to 128 commands, excludes prefill and verification from its timing, and runs three trials in alternating backend order. It reports mean server time per command from `INFO commandstats`, p99 from `INFO latencystats`, end-to-end command throughput, and the series memory reported by `TS.INFO`. The memory figure uses each implementation's chunk accounting, so it does not measure actual process memory or allocator overhead consistently. The `--verify` mode runs the checks for chunk splits, duplicate replacement, deletion, and ordered range replies.
 
+## Linux validation
+
+The [Linux replay guide](linux/README.md) provides the Ubuntu build and replay commands, pinned Ocean II and Citi Bike inputs, and the archived six-trial results. The [paper build guide](../../paper/README.md) describes table generation and independent result checks.
+
 ## Build and run
 
 Use a scratch directory with Redis 8.10.1 in `redis-core` and RedisTimeSeries v8.10.0 in `redis-timeseries-8`, including the module's submodules. Build Redis to `redis-core/src/redis-server`. Build the stock Time Series module using its platform dependencies and copy `redistimeseries.so` to `timeseries-stock.so` in the scratch directory. [Redis module version pins](https://github.com/redis/redis/blob/8.10.1/modules/modules.yaml) · [RedisTimeSeries v8.10.0](https://github.com/RedisTimeSeries/RedisTimeSeries/tree/v8.10.0)

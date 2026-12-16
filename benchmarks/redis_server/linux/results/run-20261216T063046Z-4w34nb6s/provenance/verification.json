@@ -1,0 +1,57 @@
+{
+  "status": "pass",
+  "private_run_root": "/tmp/rlscheck-wytnsj71",
+  "checks": [
+    {
+      "build": "stock",
+      "status": "pass",
+      "encodings_checked": [
+        "UNCOMPRESSED",
+        "COMPRESSED"
+      ],
+      "module_sha256": "ef77fdc8acde68f5ed45cf8ec32dd01458fa473d82c140dc92823a07cbb0118b"
+    },
+    {
+      "build": "timing",
+      "layout": "packed",
+      "status": "pass",
+      "module_sha256": "470079e7892abeafce57f29e944c0de1693a3893f9500648ceb803918953f0e9",
+      "initial_chunk_samples": [
+        256,
+        44
+      ],
+      "late_writes": 4,
+      "buffer_growths": 2,
+      "chunk_splits": 0,
+      "range_scratch_requested_bytes": null
+    },
+    {
+      "build": "timing",
+      "layout": "rotated",
+      "status": "pass",
+      "module_sha256": "763b100a7f08328a6c80e1ef95c5116ff0fc7770b3fcc95498f68c71aa7f55ae",
+      "initial_chunk_samples": [
+        245,
+        55
+      ],
+      "late_writes": 4,
+      "buffer_growths": 2,
+      "chunk_splits": 0,
+      "range_scratch_requested_bytes": null
+    },
+    {
+      "build": "timing",
+      "layout": "slotted",
+      "status": "pass",
+      "module_sha256": "18a8c3ca27d08142fcabea792ce63ec1efa8f52873936c75c1e0a494c6f0f208",
+      "initial_chunk_samples": [
+        227,
+        73
+      ],
+      "late_writes": 4,
+      "buffer_growths": 2,
+      "chunk_splits": 0,
+      "range_scratch_requested_bytes": null
+    }
+  ]
+}

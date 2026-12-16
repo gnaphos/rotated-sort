@@ -1,0 +1,614 @@
+{
+  "schema_version": 1,
+  "label": "before",
+  "capture_started_utc": "2026-12-16T06:30:48.558848+00:00",
+  "os": {
+    "system": "Linux",
+    "release": "6.8.0-124-generic",
+    "machine": "x86_64",
+    "distribution": {
+      "PRETTY_NAME": "Ubuntu 24.04.4 LTS",
+      "VERSION_ID": "24.04",
+      "VERSION_CODENAME": "noble",
+      "ID": "ubuntu",
+      "ID_LIKE": "debian"
+    }
+  },
+  "cpu": {
+    "logical_count": 8,
+    "cpuinfo": [
+      {
+        "processor": "0",
+        "vendor_id": "GenuineIntel",
+        "cpu family": "6",
+        "model": "86",
+        "model name": "Intel(R) Xeon(R) CPU D-1521 @ 2.40GHz",
+        "stepping": "3",
+        "microcode": "0x700001c",
+        "cpu MHz": "2700.153",
+        "cache size": "6144 KB",
+        "physical id": "0",
+        "siblings": "8",
+        "core id": "0",
+        "cpu cores": "4",
+        "flags": "fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid dca sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb cat_l3 cdp_l3 pti intel_ppin ssbd ibrs ibpb stibp tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm cqm rdt_a rdseed adx smap intel_pt xsaveopt cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local dtherm ida arat pln pts vnmi md_clear flush_l1d ibpb_exit_to_user",
+        "cache_alignment": "64",
+        "address sizes": "46 bits physical, 48 bits virtual"
+      },
+      {
+        "processor": "1",
+        "vendor_id": "GenuineIntel",
+        "cpu family": "6",
+        "model": "86",
+        "model name": "Intel(R) Xeon(R) CPU D-1521 @ 2.40GHz",
+        "stepping": "3",
+        "microcode": "0x700001c",
+        "cpu MHz": "800.000",
+        "cache size": "6144 KB",
+        "physical id": "0",
+        "siblings": "8",
+        "core id": "1",
+        "cpu cores": "4",
+        "flags": "fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid dca sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb cat_l3 cdp_l3 pti intel_ppin ssbd ibrs ibpb stibp tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm cqm rdt_a rdseed adx smap intel_pt xsaveopt cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local dtherm ida arat pln pts vnmi md_clear flush_l1d ibpb_exit_to_user",
+        "cache_alignment": "64",
+        "address sizes": "46 bits physical, 48 bits virtual"
+      },
+      {
+        "processor": "2",
+        "vendor_id": "GenuineIntel",
+        "cpu family": "6",
+        "model": "86",
+        "model name": "Intel(R) Xeon(R) CPU D-1521 @ 2.40GHz",
+        "stepping": "3",
+        "microcode": "0x700001c",
+        "cpu MHz": "800.000",
+        "cache size": "6144 KB",
+        "physical id": "0",
+        "siblings": "8",
+        "core id": "2",
+        "cpu cores": "4",
+        "flags": "fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid dca sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb cat_l3 cdp_l3 pti intel_ppin ssbd ibrs ibpb stibp tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm cqm rdt_a rdseed adx smap intel_pt xsaveopt cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local dtherm ida arat pln pts vnmi md_clear flush_l1d ibpb_exit_to_user",
+        "cache_alignment": "64",
+        "address sizes": "46 bits physical, 48 bits virtual"
+      },
+      {
+        "processor": "3",
+        "vendor_id": "GenuineIntel",
+        "cpu family": "6",
+        "model": "86",
+        "model name": "Intel(R) Xeon(R) CPU D-1521 @ 2.40GHz",
+        "stepping": "3",
+        "microcode": "0x700001c",
+        "cpu MHz": "800.000",
+        "cache size": "6144 KB",
+        "physical id": "0",
+        "siblings": "8",
+        "core id": "3",
+        "cpu cores": "4",
+        "flags": "fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid dca sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb cat_l3 cdp_l3 pti intel_ppin ssbd ibrs ibpb stibp tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm cqm rdt_a rdseed adx smap intel_pt xsaveopt cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local dtherm ida arat pln pts vnmi md_clear flush_l1d ibpb_exit_to_user",
+        "cache_alignment": "64",
+        "address sizes": "46 bits physical, 48 bits virtual"
+      },
+      {
+        "processor": "4",
+        "vendor_id": "GenuineIntel",
+        "cpu family": "6",
+        "model": "86",
+        "model name": "Intel(R) Xeon(R) CPU D-1521 @ 2.40GHz",
+        "stepping": "3",
+        "microcode": "0x700001c",
+        "cpu MHz": "800.000",
+        "cache size": "6144 KB",
+        "physical id": "0",
+        "siblings": "8",
+        "core id": "0",
+        "cpu cores": "4",
+        "flags": "fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid dca sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb cat_l3 cdp_l3 pti intel_ppin ssbd ibrs ibpb stibp tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm cqm rdt_a rdseed adx smap intel_pt xsaveopt cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local dtherm ida arat pln pts vnmi md_clear flush_l1d ibpb_exit_to_user",
+        "cache_alignment": "64",
+        "address sizes": "46 bits physical, 48 bits virtual"
+      },
+      {
+        "processor": "5",
+        "vendor_id": "GenuineIntel",
+        "cpu family": "6",
+        "model": "86",
+        "model name": "Intel(R) Xeon(R) CPU D-1521 @ 2.40GHz",
+        "stepping": "3",
+        "microcode": "0x700001c",
+        "cpu MHz": "800.000",
+        "cache size": "6144 KB",
+        "physical id": "0",
+        "siblings": "8",
+        "core id": "1",
+        "cpu cores": "4",
+        "flags": "fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid dca sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb cat_l3 cdp_l3 pti intel_ppin ssbd ibrs ibpb stibp tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm cqm rdt_a rdseed adx smap intel_pt xsaveopt cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local dtherm ida arat pln pts vnmi md_clear flush_l1d ibpb_exit_to_user",
+        "cache_alignment": "64",
+        "address sizes": "46 bits physical, 48 bits virtual"
+      },
+      {
+        "processor": "6",
+        "vendor_id": "GenuineIntel",
+        "cpu family": "6",
+        "model": "86",
+        "model name": "Intel(R) Xeon(R) CPU D-1521 @ 2.40GHz",
+        "stepping": "3",
+        "microcode": "0x700001c",
+        "cpu MHz": "800.000",
+        "cache size": "6144 KB",
+        "physical id": "0",
+        "siblings": "8",
+        "core id": "2",
+        "cpu cores": "4",
+        "flags": "fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid dca sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb cat_l3 cdp_l3 pti intel_ppin ssbd ibrs ibpb stibp tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm cqm rdt_a rdseed adx smap intel_pt xsaveopt cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local dtherm ida arat pln pts vnmi md_clear flush_l1d ibpb_exit_to_user",
+        "cache_alignment": "64",
+        "address sizes": "46 bits physical, 48 bits virtual"
+      },
+      {
+        "processor": "7",
+        "vendor_id": "GenuineIntel",
+        "cpu family": "6",
+        "model": "86",
+        "model name": "Intel(R) Xeon(R) CPU D-1521 @ 2.40GHz",
+        "stepping": "3",
+        "microcode": "0x700001c",
+        "cpu MHz": "800.000",
+        "cache size": "6144 KB",
+        "physical id": "0",
+        "siblings": "8",
+        "core id": "3",
+        "cpu cores": "4",
+        "flags": "fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid dca sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb cat_l3 cdp_l3 pti intel_ppin ssbd ibrs ibpb stibp tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm cqm rdt_a rdseed adx smap intel_pt xsaveopt cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local dtherm ida arat pln pts vnmi md_clear flush_l1d ibpb_exit_to_user",
+        "cache_alignment": "64",
+        "address sizes": "46 bits physical, 48 bits virtual"
+      }
+    ],
+    "allowed_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "cpu_cgroups": {
+    "scope": "current group through visible mount root; higher limits may be hidden",
+    "hierarchies": [
+      {
+        "version": 2,
+        "controllers": [
+          "cpu",
+          "cpuset"
+        ],
+        "status": "resolved",
+        "levels": [
+          {
+            "depth": 0,
+            "cpu.max": "max 100000",
+            "cpu.stat": "usage_usec 679967482\nuser_usec 627082711\nsystem_usec 52884770\ncore_sched.force_idle_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "cpuset.cpus.effective": {
+              "error": "FileNotFoundError",
+              "errno": 2
+            }
+          },
+          {
+            "depth": 1,
+            "cpu.max": "max 100000",
+            "cpu.stat": "usage_usec 680489113\nuser_usec 627450151\nsystem_usec 53038962\ncore_sched.force_idle_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "cpuset.cpus.effective": {
+              "error": "FileNotFoundError",
+              "errno": 2
+            }
+          },
+          {
+            "depth": 2,
+            "cpu.max": "max 100000",
+            "cpu.stat": "usage_usec 705998848\nuser_usec 645783616\nsystem_usec 60215232\ncore_sched.force_idle_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "cpuset.cpus.effective": {
+              "error": "FileNotFoundError",
+              "errno": 2
+            }
+          },
+          {
+            "depth": 3,
+            "cpu.max": "max 100000",
+            "cpu.stat": "usage_usec 896853911\nuser_usec 748834532\nsystem_usec 148019379\ncore_sched.force_idle_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "cpuset.cpus.effective": "0-7"
+          },
+          {
+            "depth": 4,
+            "cpu.max": {
+              "error": "FileNotFoundError",
+              "errno": 2
+            },
+            "cpu.stat": "usage_usec 308107319000\nuser_usec 201066911000\nsystem_usec 107040408000\ncore_sched.force_idle_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "cpuset.cpus.effective": "0-7"
+          }
+        ]
+      }
+    ],
+    "status": "inspected"
+  },
+  "numa_nodes": {
+    "node0": {
+      "cpulist": "0-7",
+      "distance": "10"
+    }
+  },
+  "virtualization": {
+    "exit_code": 1,
+    "output": "none"
+  },
+  "cpufreq": {
+    "frequency_unit": "kHz",
+    "policies": {
+      "policy0": {
+        "scaling_driver": "intel_cpufreq",
+        "scaling_governor": "schedutil",
+        "affected_cpus": "0",
+        "related_cpus": "0",
+        "cpuinfo_min_freq": "800000",
+        "cpuinfo_max_freq": "2700000",
+        "cpuinfo_cur_freq": {
+          "error": "FileNotFoundError",
+          "errno": 2
+        },
+        "scaling_min_freq": "800000",
+        "scaling_max_freq": "2700000",
+        "scaling_cur_freq": "1171593",
+        "energy_performance_preference": {
+          "error": "FileNotFoundError",
+          "errno": 2
+        }
+      },
+      "policy1": {
+        "scaling_driver": "intel_cpufreq",
+        "scaling_governor": "schedutil",
+        "affected_cpus": "1",
+        "related_cpus": "1",
+        "cpuinfo_min_freq": "800000",
+        "cpuinfo_max_freq": "2700000",
+        "cpuinfo_cur_freq": {
+          "error": "FileNotFoundError",
+          "errno": 2
+        },
+        "scaling_min_freq": "800000",
+        "scaling_max_freq": "2700000",
+        "scaling_cur_freq": "1800407",
+        "energy_performance_preference": {
+          "error": "FileNotFoundError",
+          "errno": 2
+        }
+      },
+      "policy2": {
+        "scaling_driver": "intel_cpufreq",
+        "scaling_governor": "schedutil",
+        "affected_cpus": "2",
+        "related_cpus": "2",
+        "cpuinfo_min_freq": "800000",
+        "cpuinfo_max_freq": "2700000",
+        "cpuinfo_cur_freq": {
+          "error": "FileNotFoundError",
+          "errno": 2
+        },
+        "scaling_min_freq": "800000",
+        "scaling_max_freq": "2700000",
+        "scaling_cur_freq": "800000",
+        "energy_performance_preference": {
+          "error": "FileNotFoundError",
+          "errno": 2
+        }
+      },
+      "policy3": {
+        "scaling_driver": "intel_cpufreq",
+        "scaling_governor": "schedutil",
+        "affected_cpus": "3",
+        "related_cpus": "3",
+        "cpuinfo_min_freq": "800000",
+        "cpuinfo_max_freq": "2700000",
+        "cpuinfo_cur_freq": {
+          "error": "FileNotFoundError",
+          "errno": 2
+        },
+        "scaling_min_freq": "800000",
+        "scaling_max_freq": "2700000",
+        "scaling_cur_freq": "800000",
+        "energy_performance_preference": {
+          "error": "FileNotFoundError",
+          "errno": 2
+        }
+      },
+      "policy4": {
+        "scaling_driver": "intel_cpufreq",
+        "scaling_governor": "schedutil",
+        "affected_cpus": "4",
+        "related_cpus": "4",
+        "cpuinfo_min_freq": "800000",
+        "cpuinfo_max_freq": "2700000",
+        "cpuinfo_cur_freq": {
+          "error": "FileNotFoundError",
+          "errno": 2
+        },
+        "scaling_min_freq": "800000",
+        "scaling_max_freq": "2700000",
+        "scaling_cur_freq": "800000",
+        "energy_performance_preference": {
+          "error": "FileNotFoundError",
+          "errno": 2
+        }
+      },
+      "policy5": {
+        "scaling_driver": "intel_cpufreq",
+        "scaling_governor": "schedutil",
+        "affected_cpus": "5",
+        "related_cpus": "5",
+        "cpuinfo_min_freq": "800000",
+        "cpuinfo_max_freq": "2700000",
+        "cpuinfo_cur_freq": {
+          "error": "FileNotFoundError",
+          "errno": 2
+        },
+        "scaling_min_freq": "800000",
+        "scaling_max_freq": "2700000",
+        "scaling_cur_freq": "800000",
+        "energy_performance_preference": {
+          "error": "FileNotFoundError",
+          "errno": 2
+        }
+      },
+      "policy6": {
+        "scaling_driver": "intel_cpufreq",
+        "scaling_governor": "schedutil",
+        "affected_cpus": "6",
+        "related_cpus": "6",
+        "cpuinfo_min_freq": "800000",
+        "cpuinfo_max_freq": "2700000",
+        "cpuinfo_cur_freq": {
+          "error": "FileNotFoundError",
+          "errno": 2
+        },
+        "scaling_min_freq": "800000",
+        "scaling_max_freq": "2700000",
+        "scaling_cur_freq": "800000",
+        "energy_performance_preference": {
+          "error": "FileNotFoundError",
+          "errno": 2
+        }
+      },
+      "policy7": {
+        "scaling_driver": "intel_cpufreq",
+        "scaling_governor": "schedutil",
+        "affected_cpus": "7",
+        "related_cpus": "7",
+        "cpuinfo_min_freq": "800000",
+        "cpuinfo_max_freq": "2700000",
+        "cpuinfo_cur_freq": {
+          "error": "FileNotFoundError",
+          "errno": 2
+        },
+        "scaling_min_freq": "800000",
+        "scaling_max_freq": "2700000",
+        "scaling_cur_freq": "800000",
+        "energy_performance_preference": {
+          "error": "FileNotFoundError",
+          "errno": 2
+        }
+      }
+    }
+  },
+  "cpu_controls": {
+    "intel_pstate/no_turbo": "0",
+    "intel_pstate/status": "passive",
+    "cpufreq/boost": {
+      "error": "FileNotFoundError",
+      "errno": 2
+    },
+    "amd_pstate/status": {
+      "error": "FileNotFoundError",
+      "errno": 2
+    },
+    "smt/active": "1",
+    "online": "0-7",
+    "isolated": "",
+    "nohz_full": "(null)"
+  },
+  "software": {
+    "python_version": "3.12.3",
+    "python_implementation": "CPython",
+    "libc": [
+      "glibc",
+      "2.39"
+    ],
+    "gcc": {
+      "exit_code": 0,
+      "output": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0"
+    },
+    "g++": {
+      "exit_code": 0,
+      "output": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0"
+    },
+    "make": {
+      "exit_code": 0,
+      "output": "GNU Make 4.3"
+    },
+    "cmake": {
+      "exit_code": 0,
+      "output": "cmake version 3.28.3"
+    },
+    "git": {
+      "exit_code": 0,
+      "output": "git version 2.43.0"
+    },
+    "ldd": {
+      "exit_code": 0,
+      "output": "ldd (Ubuntu GLIBC 2.39-0ubuntu8.13) 2.39"
+    },
+    "openssl": {
+      "exit_code": 0,
+      "output": "OpenSSL 3.0.13 30 Jan 2024 (Library: OpenSSL 3.0.13 30 Jan 2024)"
+    },
+    "redis": {
+      "exit_code": 0,
+      "output": "Redis server v=8.10.1 sha=3399357e:0 malloc=jemalloc-5.3.0 bits=64 build=ee59707b3ff3a35f"
+    },
+    "packages": {
+      "exit_code": 0,
+      "output": "libc6\t2.39-0ubuntu8.13\tamd64\nlibgcc-s1\t14.2.0-4ubuntu2~24.04.2\tamd64\nlibssl-dev\t3.0.13-0ubuntu3.18\tamd64\nlibssl3t64\t3.0.13-0ubuntu3.18\tamd64\nlibstdc++6\t14.2.0-4ubuntu2~24.04.2\tamd64\nzlib1g\t1:1.3.dfsg-3.1ubuntu2.3\tamd64"
+    }
+  },
+  "artifacts": {
+    "redis-core/src/redis-server": {
+      "sha256": "18e2a9805f318c19f779bb4348f8f451746e7b83a77942de7a4403c160295fe6",
+      "size_bytes": 22130072
+    },
+    "timeseries-stock.so": {
+      "sha256": "ef77fdc8acde68f5ed45cf8ec32dd01458fa473d82c140dc92823a07cbb0118b",
+      "size_bytes": 3319360
+    },
+    "modules/timing/timeseries-replay-packed.so": {
+      "sha256": "470079e7892abeafce57f29e944c0de1693a3893f9500648ceb803918953f0e9",
+      "size_bytes": 3369448
+    },
+    "modules/timing/timeseries-replay-rotated.so": {
+      "sha256": "763b100a7f08328a6c80e1ef95c5116ff0fc7770b3fcc95498f68c71aa7f55ae",
+      "size_bytes": 3387040
+    },
+    "modules/timing/timeseries-replay-slotted.so": {
+      "sha256": "18a8c3ca27d08142fcabea792ce63ec1efa8f52873936c75c1e0a494c6f0f208",
+      "size_bytes": 3378368
+    }
+  },
+  "system_snapshot_utc": "2026-12-16T06:30:48.728336+00:00",
+  "memory_bytes": {
+    "MemTotal": 33544744960,
+    "MemFree": 23442784256,
+    "MemAvailable": 32089522176,
+    "Buffers": 1320165376,
+    "Cached": 7271239680,
+    "SwapTotal": 1073733632,
+    "SwapFree": 1073733632
+  },
+  "load_average_1_5_15_minutes": [
+    0.1025390625,
+    0.1513671875,
+    0.287109375
+  ],
+  "proc_stat": {
+    "cpu": {
+      "user": 19961381,
+      "nice": 145323,
+      "system": 10625245,
+      "idle": 11708486012,
+      "iowait": 99698,
+      "irq": 0,
+      "softirq": 78798,
+      "steal": 0,
+      "guest": 0,
+      "guest_nice": 0
+    },
+    "cpu0": {
+      "user": 2603492,
+      "nice": 25070,
+      "system": 1466141,
+      "idle": 1462969740,
+      "iowait": 6559,
+      "irq": 0,
+      "softirq": 33238,
+      "steal": 0,
+      "guest": 0,
+      "guest_nice": 0
+    },
+    "cpu1": {
+      "user": 2542395,
+      "nice": 24237,
+      "system": 1507628,
+      "idle": 1463048130,
+      "iowait": 17573,
+      "irq": 0,
+      "softirq": 6266,
+      "steal": 0,
+      "guest": 0,
+      "guest_nice": 0
+    },
+    "cpu2": {
+      "user": 2488999,
+      "nice": 19440,
+      "system": 1375414,
+      "idle": 1463546917,
+      "iowait": 15517,
+      "irq": 0,
+      "softirq": 6293,
+      "steal": 0,
+      "guest": 0,
+      "guest_nice": 0
+    },
+    "cpu3": {
+      "user": 2530595,
+      "nice": 20088,
+      "system": 1381919,
+      "idle": 1463561765,
+      "iowait": 13292,
+      "irq": 0,
+      "softirq": 6285,
+      "steal": 0,
+      "guest": 0,
+      "guest_nice": 0
+    },
+    "cpu4": {
+      "user": 2441666,
+      "nice": 15043,
+      "system": 1166036,
+      "idle": 1463906307,
+      "iowait": 11532,
+      "irq": 0,
+      "softirq": 7108,
+      "steal": 0,
+      "guest": 0,
+      "guest_nice": 0
+    },
+    "cpu5": {
+      "user": 2465814,
+      "nice": 14369,
+      "system": 1242549,
+      "idle": 1463701568,
+      "iowait": 11145,
+      "irq": 0,
+      "softirq": 7417,
+      "steal": 0,
+      "guest": 0,
+      "guest_nice": 0
+    },
+    "cpu6": {
+      "user": 2434071,
+      "nice": 13605,
+      "system": 1239284,
+      "idle": 1463913112,
+      "iowait": 10965,
+      "irq": 0,
+      "softirq": 6112,
+      "steal": 0,
+      "guest": 0,
+      "guest_nice": 0
+    },
+    "cpu7": {
+      "user": 2454345,
+      "nice": 13470,
+      "system": 1246271,
+      "idle": 1463838470,
+      "iowait": 13111,
+      "irq": 0,
+      "softirq": 6075,
+      "steal": 0,
+      "guest": 0,
+      "guest_nice": 0
+    },
+    "ctxt": 5344676792,
+    "processes": 1049138,
+    "procs_running": 1,
+    "procs_blocked": 0
+  },
+  "proc_stat_clock_ticks_per_second": 100,
+  "capture_finished_utc": "2026-12-16T06:30:48.728670+00:00"
+}

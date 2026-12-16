@@ -1,0 +1,35 @@
+{
+  "sources": [
+    {
+      "file": "JC-202606-citibike-tripdata.csv.zip",
+      "sha256": "db9ef503532e30edfef457553a827d7485e2c9442ec131a538ae75f8d464322d"
+    }
+  ],
+  "valid_in_archive": 109897,
+  "nonpositive_duration": 0,
+  "records": 65536,
+  "prefill": 32768,
+  "first_completion_utc": "2026-06-01T04:01:21.851000+00:00",
+  "last_completion_utc": "2026-06-18T13:49:52.350000+00:00",
+  "timed_start_utc": "2026-06-09T23:21:50.009000+00:00",
+  "packed_64_kib": {
+    "records": 32768,
+    "late_records": 25680,
+    "late_pct": 78.369140625,
+    "shift_p50_if_late": 7.0,
+    "shift_p95_if_late": 86,
+    "shift_max": 3911,
+    "shifts_at_least_4096": 0,
+    "final_chunks": 16
+  },
+  "packed_256_kib": {
+    "records": 32768,
+    "late_records": 25680,
+    "late_pct": 78.369140625,
+    "shift_p50_if_late": 7.0,
+    "shift_p95_if_late": 87,
+    "shift_max": 4443,
+    "shifts_at_least_4096": 7,
+    "final_chunks": 4
+  }
+}

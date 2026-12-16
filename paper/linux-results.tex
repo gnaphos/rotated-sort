@@ -1,0 +1,17 @@
+\subsection{Targeted Linux/x86-64 validation}\label{sec:linux}
+We repeat Ocean II writes and Citi Bike writes/mixed reads at 256 KiB on an Intel Xeon D-1521 (four cores, eight hardware threads, 31.2 GiB OS-visible RAM), with Ubuntu 24.04.4 and kernel 6.8.0-124. The C++20 bridge uses GCC 13.3 with \command{-O3 -DNDEBUG}; Redis 8.10.1 with TimeSeries 8.10.0 reports jemalloc 5.3.0. CPU affinity spans all eight threads; frequency scaling remains enabled. Each layout has six paired repetitions of each case's 65,536-record trace, with Ocean II/Citi Bike prefills of 32,758/32,768 and the original two-minute mixed-read schedule. Seeds vary query windows and execution order, not the recorded writes. Input hashes, commands and all trials are archived.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Linux replay at 256 KiB. Packed is median thousands of commands/s; gains are medians of six within-trial throughput ratios. R: rotated; S: slotted; P: packed. Mixed throughput counts writes and reads.}
+\label{tab:linux}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Case & Packed & R vs.\ P & S vs.\ P \\
+\midrule
+\LinuxHeadline
+\bottomrule
+\end{tabular}
+\end{table}
+
+Rotation gains 41.8\% over packed on Ocean II (36.9--50.9\% across pairs), but has a $-2.1\%$ median change on Citi Bike writes. The mixed gain is 12.5\% (2.3--21.5\%). Rotation beats packed in all six pairs for Ocean II and Citi Bike mixed. Slotted's median Ocean II lead over rotation is 5.4\%, with four wins and two losses. This corroborates the deep-versus-shallow contrast without establishing a consistent ordering of rotated and slotted storage. The Linux mixed run does not repeat the scratch-allocation intervention; its causal conclusion remains specific to the Apple Silicon controls.

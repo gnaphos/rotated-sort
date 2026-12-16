@@ -1,18 +1,67 @@
-# Mutable Chunk Layouts for Time-Series Backfill: An Experimental Study
+# Mutable Chunk Layouts for Time-Series Backfill
 
-Build the manuscript from `paper/` with a LaTeX distribution that includes PGFPlots, `algorithm`, and `algpseudocode`.
+LaTeX sources, figures and data tables for the main paper and supplementary results.
 
-```sh
-latexmk -pdf -halt-on-error rotated-backfill.tex
-```
+## Build
 
-The generated TeX tables ship with the source. To regenerate every table, place the CSV and JSON inputs from the complete experiment bundle in `benchmarks/redis_server/results/` and run the following commands with Python 3.10 or later.
+From the repository root:
 
 ```sh
-python3 prepare_plot_data.py
-python3 prepare_replay_data.py
-python3 prepare_diagnostic_data.py
+cd paper
 latexmk -pdf -halt-on-error rotated-backfill.tex
+latexmk -pdf -halt-on-error rotated-backfill-supplement.tex
 ```
 
-The [Redis benchmark guide](../benchmarks/redis_server/README.md) documents the server and module versions, input projections, source downloads, and command schedules. The [results directory](../benchmarks/redis_server/results/) includes the diagnostic trial CSVs. Run `python3 prepare_diagnostic_data.py` to regenerate the diagnostic tables from those results. The Ocean, Citi Bike and Tardis source links and projection commands in the guide reproduce the inputs used for those replays.
+Without `latexmk`, run the following from `paper/`:
+
+```sh
+pdflatex -halt-on-error rotated-backfill.tex
+bibtex rotated-backfill
+pdflatex -halt-on-error rotated-backfill.tex
+pdflatex -halt-on-error rotated-backfill.tex
+pdflatex -halt-on-error rotated-backfill-supplement.tex
+pdflatex -halt-on-error rotated-backfill-supplement.tex
+```
+
+The sources use pdfLaTeX and standard TeX Live or MiKTeX packages, including PGFPlots, pgfplotstable, algorithm and algpseudocode. The ACM class requires Libertine, Inconsolata and newtx fonts; the supplementary document also uses Latin Modern and longtable. Shell escape is not required.
+
+The main PDF has 12 content pages, including acknowledgements, followed by one reference page. The supplementary PDF has eight pages. Both builds have no undefined references, overfull boxes or pending cross-reference warnings. Pagination can vary with TeX and package versions.
+
+## Files
+
+| Path | Contents |
+|---|---|
+| `rotated-backfill.tex` | Main manuscript in the PVLDB Volume 20 format |
+| `rotated-backfill.pdf` | Compiled main manuscript |
+| `rotated-backfill-supplement.tex` | Supplementary tables, figures and Linux results |
+| `rotated-backfill-supplement.pdf` | Compiled supplementary document |
+| `diagnostic-results.tex`, `diagnostic-appendix.tex` | Movement, allocation, memory and range-query diagnostics |
+| `linux-results.tex`, `linux-appendix.tex` | Linux methods and result tables |
+| `replay-appendix.tex` | Complete replay summaries |
+| `references.bib` | Bibliography |
+| `figures/` | Artwork, plot inputs and generated table data |
+| `PROVENANCE.json` | Source revisions, data hashes and template provenance |
+
+The unmodified template files are `acmart.cls`, `pvldb.sty` and `ACM-Reference-Format.bst`. Their source revision is recorded below and in `PROVENANCE.json`.
+
+## Linux data and table generation
+
+Linux scripts, inputs and measurements are in `benchmarks/redis_server/linux/`. The reported run is `results/run-20261216T063046Z-4w34nb6s/` within that directory.
+
+From the repository root:
+
+```sh
+python3 paper/prepare_linux_data.py
+python3 benchmarks/redis_server/linux/audit/check_results.py
+```
+
+The first command regenerates `paper/figures/linux-data.tex` from all 54 timing rows. The checker uses a separate Decimal calculation to recompute paired statistics from the raw CSVs. It prints a summary by default; `--help` describes the output and external-reference options. Checks requiring a separate source checkout, input reconstruction or original kit are reported as not performed when those references are not supplied.
+
+Each case has six paired repeats of the same write trace. Seeds vary query windows and execution order. Reported gains are medians of within-trial throughput ratios. Mixed command rates include writes and range reads; `TS.INFO` values estimate per-series allocation. All trials are retained. Linux process RSS, movement diagnostics and allocation controls are outside this timing set.
+
+The earlier `prepare_plot_data.py`, `prepare_replay_data.py`, `prepare_diagnostic_data.py` and drawing scripts use the existing research repository layout, including inputs under `benchmarks/redis_server/results/`. Generated figure and table files are included, so these scripts are not required to compile the documents.
+
+## Source revisions
+
+- [Research code and original experimental data](https://github.com/gnaphos/rotated-sort/tree/0dcfe6556e6e26b5e7a175f4f8d7d54af8c72519)
+- [Official PVLDB template](https://github.com/vldbproceedings/VLDB-Template/tree/39c95f5c6fcbe652a83be24e4eff8f2134cd3fbc)

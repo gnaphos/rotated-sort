@@ -1,8 +1,8 @@
 \subsection{Data movement, allocation, and occupancy}
 \label{sec:write-diagnostics}
-Table~\ref{tab:diagnostic-writes} separates insertion movement from buffer growth and splitting. At 256 KiB, rotation reduces ordinary insertion movement by factors of 22 and 31 relative to packed storage on Ocean I and Ocean II, respectively. On Ocean II, 61\% of late inserts in the packed layout shift at least 2,048 samples. On Citi Bike, 84\% shift fewer than 32. At the same 50\% late share, the synthetic deep workload moves about 92 times as many bytes per packed write as the near workload. Figure~\ref{fig:diagnostic-distributions} shows the distribution behind these averages.
+Table~\ref{tab:diagnostic-writes} reports mean packed insertion depth and ordinary movement; growth and split costs are reported separately below. At 256 KiB, rotation reduces ordinary insertion movement by factors of 22 and 31 relative to packed storage on Ocean I and Ocean II, respectively. On Ocean II, 61\% of late inserts in the packed layout shift at least 2,048 samples. On Citi Bike, 84\% shift fewer than 32. At the same 50\% late share, the synthetic deep workload moves about 92 times as many bytes per packed write as the near workload. Figure~\ref{fig:diagnostic-distributions} shows the distribution behind these averages.
 
-\begin{table}[htbp]
+\begin{table}[tbp]
 \centering\small
 \caption{Insertion depth and ordinary movement at 256 KiB. Depth is the mean suffix length for historical writes in packed. Movement counts existing sample or slot bytes relocated per write, including appends in the denominator. Each entry is the median of three trial means.}
 \label{tab:diagnostic-writes}
@@ -17,7 +17,7 @@ Workload & Samples & Packed & Rotated & Slotted \\
 \end{tabular}
 \end{table}
 
-\begin{figure}[htbp]
+\begin{figure*}[t]
 \centering
 \pgfplotsset{diagnostic distribution/.style={paper axis,width=.98\linewidth,height=2.19in,
   ymin=0,legend style={at={(.5,-.38)},anchor=north,legend columns=2}}}
@@ -57,17 +57,18 @@ Workload & Samples & Packed & Rotated & Slotted \\
 \end{minipage}
 \caption{Distributions at 256 KiB. The depth bins mark exact upper bounds through 511, then 2,047, 8,191, 16,383, and all remaining depths. Occupancy is measured before inserting into the destination chunk after any split. The final occupancy bin contains exactly full chunks.}
 \label{fig:diagnostic-distributions}
-\end{figure}
+\Description{A cumulative depth distribution contrasts ocean, Citi Bike and synthetic workloads. An occupancy histogram compares all three layouts on Ocean II.}
+\end{figure*}
 
-Ocean II's mean destination occupancy was 89\% for packed, 76\% for rotation, and 82\% for slotted. All three layouts split four times across the two series. Median trial means were 8.8, 23.4, and 20.4~$\mu$s per split, respectively. Growth adds another 3,221, 2,201, and 2,306 bytes of copying per write, respectively. The corresponding final process RSS increases over the empty server were 4.98, 4.02, and 5.30 MiB. Appendix~\ref{app:diagnostics} reports both chunk sizes and includes new-chunk allocations, growth events, and split counts and costs.
+Ocean II's mean destination occupancy was 89\% for packed, 76\% for rotation, and 82\% for slotted. All three layouts split four times across the two series. Median trial means were 8.8, 23.4, and 20.4~$\mu$s per split, respectively. Growth adds another 3,221, 2,201, and 2,306 bytes of copying per write, respectively. The corresponding final process RSS increases over the empty server were 4.98, 4.02, and 5.30 MiB. Supplementary Tables~S3--S5 report both chunk sizes and include new-chunk allocations, growth events, and split counts and costs.
 
-Slotted wrote 3--5\% faster than rotation in the main 256 KiB ocean replays while moving more bytes during ordinary insertion in both. Slotted shifts contiguous 16-bit identifiers, while rotation relocates full samples across blocks and updates pivots. These measurements motivate separate costs for the two movement paths. A model also needs the frequency and cost of growth, since on Ocean II the rotated layout copies almost as many bytes in growth as it relocates during ordinary insertion.
+On Apple Silicon, slotted writes 3--5\% faster than rotation in the 256 KiB ocean replays despite greater ordinary movement. Its contiguous 16-bit identifier shifts and rotation's inter-block sample moves and pivot updates motivate separate cost terms. Growth frequency and cost also matter: on Ocean II, rotation copies almost as many bytes during growth as during ordinary insertion.
 
 \subsection{Citi Bike range time and temporary buffers}
 \label{sec:range-diagnostics}
-The 256 KiB Citi Bike result in Figure~\ref{fig:field-depth} motivates a controlled range study. With the original mixed schedule, an uninstrumented rerun gives 5.10~$\mu$s per server range call for packed and 2.44~$\mu$s for rotation. The gap persists when we query the final state of the replay with its original chunk boundaries. On sorted snapshots with an identical partition, packed takes 2.19~$\mu$s and rotation takes 2.27~$\mu$s. The 64 KiB mixed replay also shows near parity between the two. Table~\ref{tab:diagnostic-range} includes both controls and the slotted results.
+An uninstrumented rerun of the 256 KiB Citi Bike mixed schedule (Figure~\ref{fig:trace-depth}) gives 5.10 and 2.44~$\mu$s per server range for packed and rotation. The gap persists on the final data with original chunk boundaries, but sorted snapshots with identical boundaries yield 2.19 and 2.27~$\mu$s. The 64 KiB mixed replay also shows near parity. Table~\ref{tab:diagnostic-range} includes both controls and slotted results.
 
-\begin{table}[htbp]
+\begin{table}[tbp]
 \centering\small
 \caption{Citi Bike server range time in $\mu$s per call (lower is better). Each entry is the median of six trial means. The two scratch-allocation rows use the instrumented builds, and the other rows use the original timing builds. Snapshot labels refer to chunk boundaries.}
 \label{tab:diagnostic-range}
@@ -82,7 +83,7 @@ KiB & Setup & Packed & Rotated & Slotted \\
 
 The Redis Time Series iterator grows its temporary timestamp and value arrays to accommodate the full chunk before processing the requested interval. In the 256 KiB instrumented mixed replay, packed and rotation both visit about three chunks per query and return about five rows. Packed spends 2.94~$\mu$s per query growing the scratch arrays, compared with 0.27~$\mu$s for rotation and 0.23~$\mu$s for slotted. Packed's measured timestamp lookup and result materialization are slightly faster than rotation's. Figure~\ref{fig:diagnostic-range} separates these costs from the remainder of server time.
 
-\begin{figure}[htbp]
+\begin{figure*}[t]
 \centering
 \begin{tikzpicture}
 \begin{axis}[paper axis,ybar stacked,bar width=20pt,width=.91\linewidth,height=2.65in,
@@ -103,8 +104,9 @@ The Redis Time Series iterator grows its temporary timestamp and value arrays to
 \node[font=\small] at (axis cs:5,5.86) {Common scratch allocation};
 \end{axis}
 \end{tikzpicture}
-\caption{Range time by phase in the instrumented 256 KiB Citi Bike mixed replay. Each component is a median of trial means. Other server time is total server time less the measured components. The common allocation preserves each layout's original chunk boundaries and query replies.}
+\caption{Range time by phase in the instrumented 256 KiB Citi Bike mixed replay. Measured phases are medians of trial means. Other is the residual after subtracting the displayed phase medians from median total server time. The common allocation preserves each layout's original chunk boundaries and query replies.}
 \label{fig:diagnostic-range}
-\end{figure}
+\Description{Stacked server range times separate scratch allocation, lookup, materialization and residual time before and after a common allocation intervention.}
+\end{figure*}
 
-For an allocation control, we keep the original mixed sequence and chunk boundaries and allocate scratch space for 24,576 samples at the first resize. Each range call then makes one scratch growth request for 384 KiB across the two arrays. Packed falls from 5.28 to 2.44~$\mu$s, and rotation falls from 2.73 to 2.52~$\mu$s. Instrumented runs verify identical replies and chunk boundaries before and after the intervention within each layout. This result identifies the iterator's scratch-allocation path as the source of most of the original range-time gap on this host.
+The instrumented control retains the original mixed sequence; hashes verify unchanged chunk boundaries and replies within each layout. Allocating 24,576 samples (384 KiB across both arrays) at the first resize gives one growth request per range. Packed falls from 5.28 to 2.44~$\mu$s and rotation from 2.73 to 2.52~$\mu$s. Iterator scratch allocation thus explains most of the original range-time gap on the Apple Silicon host.

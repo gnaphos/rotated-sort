@@ -1,0 +1,57 @@
+{
+  "prepared": "2026-12-16",
+  "research_repository": {
+    "url": "https://github.com/gnaphos/rotated-sort",
+    "commit": "0dcfe6556e6e26b5e7a175f4f8d7d54af8c72519"
+  },
+  "official_template": {
+    "url": "https://github.com/vldbproceedings/VLDB-Template",
+    "commit": "39c95f5c6fcbe652a83be24e4eff8f2134cd3fbc",
+    "files_unchanged": {
+      "acmart.cls": "2f949e6e3f2a79f2cdc218b9dcdbaa7dd451adb4ee0be1af6dc7ebe00b318ea7",
+      "pvldb.sty": "52ad3948f3231b31d2ac90f470c1759e7f96add7b577ec4e267dfbdc87fc4eb2",
+      "ACM-Reference-Format.bst": "0590db3b8d255a3af91982ab710f3ace5fcaa52434020c9af8a4f141b00b68f3"
+    }
+  },
+  "generated_data_unchanged": {
+    "figures/benchmark-plot-data.tex": "92f4f034c73f1103b3a507c639208f3256f6d5fb2b38dcf0d87d237ed64f171c",
+    "figures/replay-data.tex": "4a62fc7c308bc8b7fac911c3d339a33960b2dee8588b0b8d6bed7477507a9b2a",
+    "figures/diagnostic-data.tex": "078540c08ec53b5fdd6c5acb2f1984ffa958d2690fe3b3e826e071cb7c7a5837",
+    "figures/chunk-bytes-moved-64.dat": "efc77746e9562ec7ac3235858996afb97962bdeb771602bc7668b9aa4a7ccabf",
+    "figures/chunk-bytes-moved-256.dat": "4b2707581bde942aa3b375308203da9799751d4a6647cef0156078793ab8fe9d"
+  },
+  "note": "Source revisions and checksums for the manuscript and recorded Linux validation.",
+  "linux_validation": {
+    "run_id": "run-20261216T063046Z-4w34nb6s",
+    "source_archive": "run-20261216T063046Z-4w34nb6s-complete.zip",
+    "source_archive_sha256": "45b3492447614a315157d3e1a04c7874898b2ad26f6e4bf42ce509300c055628",
+    "raw_rows": 54,
+    "trials_per_case_layout": 6,
+    "trial_exclusions": [],
+    "raw_trial_csv_sha256": {
+      "ocean-ii-linux-trials.csv": "f6cf62a9e7da16eaf4820ab8fa8757dd4b15ca7abe5ea207f8cd62ada85baae2",
+      "citibike-linux-trials.csv": "fb098a0c3c38e29f193b97eb7c5e3b71b6d966e85ec9956548eb1e251a79a369"
+    },
+    "independent_protocol_checks_passed": 40,
+    "independent_numeric_comparisons_matched": 927,
+    "source_directory": "../benchmarks/redis_server/linux/results/run-20261216T063046Z-4w34nb6s",
+    "audit_directory": "../benchmarks/redis_server/linux/audit",
+    "generated_latex": "figures/linux-data.tex",
+    "generator": "prepare_linux_data.py",
+    "scope": "Three matched 256 KiB timing cases on one Linux/x86-64 host.",
+    "documentation_update": "The archived protocol README and distribution checksums were revised; measurement files and executable snapshots are unchanged."
+  },
+  "verified_build": {
+    "main_content_pages": 12,
+    "main_reference_pages": 1,
+    "main_total_pages": 13,
+    "supporting_pdf_pages": 8,
+    "undefined_references": false,
+    "overfull_boxes": false,
+    "remaining_rerun_warnings": false,
+    "pdf_sha256": {
+      "rotated-backfill.pdf": "303b3a0b2a90dac666e632e4124172dffe66b85e8ed4989c67032a360908e2e2",
+      "rotated-backfill-supplement.pdf": "077a112d5c8082b0711dcc8cc1e580179c3aa7669e0fc684711efde574a2dc7d"
+    }
+  }
+}

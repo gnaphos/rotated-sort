@@ -1,0 +1,136 @@
+% Supplementary results and reproducibility documentation.
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,float,graphicx,longtable}
+\usepackage[colorlinks,allcolors=blue!45!black]{hyperref}
+\usepackage{xcolor}
+\graphicspath{{figures/}}
+\usepackage{pgfplots}
+\usepackage{pgfplotstable}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.18,paper axis/.style={grid=major,grid style={gray!15},
+  tick label style={font=\small},label style={font=\small},title style={font=\small\bfseries},
+  legend style={font=\small,draw=none,fill=white,fill opacity=.95,text opacity=1},legend cell align=left}}
+\input{figures/benchmark-plot-data.tex}
+\input{figures/replay-data.tex}
+\input{figures/diagnostic-data.tex}
+\input{figures/linux-data.tex}
+\definecolor{rotation}{HTML}{007D69}
+\definecolor{packedblue}{HTML}{2D6394}
+\definecolor{original}{HTML}{526174}
+\definecolor{readorange}{HTML}{AB551E}
+\newcommand{\command}[1]{\texttt{#1}}
+
+\newcommand{\plotslotted}[1]{%
+  \addplot[original,thick,dashed,mark=triangle*,mark size=1.15pt] table[x=late,y=small]{#1};
+  \addplot[packedblue,thick,mark=square*,mark size=1pt] table[x=late,y=medium]{#1};
+  \addplot[rotation,very thick,mark=*,mark size=1pt] table[x=late,y=large]{#1};}
+
+\newcommand{\Description}[1]{}
+\title{Supplementary Results for\\Mutable Chunk Layouts for Time-Series Backfill}
+\author{Franky Lam \and Raymond K. Wong}
+\date{Supporting material}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\begin{document}
+\begin{center}
+{\Large Supplementary Results for\\Mutable Chunk Layouts for Time-Series Backfill\par}
+\smallskip
+Franky Lam and Raymond K. Wong\\
+\small Supporting material
+\end{center}
+These supporting tables accompany the main paper in the reproducibility artifact. Sections A--D retain the Apple Silicon results from the pinned research artifact. Section E adds the measured Linux validation, with raw trials and environment records in the source bundle.
+\appendix
+\input{replay-appendix.tex}
+\input{diagnostic-appendix.tex}
+\clearpage
+\section{Worked example across chunks}
+Figure~\ref{fig:chunk-operations} illustrates the chunk collection and the blocks within a chunk, using a nine-sample chunk capacity and a conceptual zero-based rank lookup. The drawn cumulative counts explain how a global rank could be resolved to a local one; the evaluated Redis commands route by timestamp and do not evaluate a global-rank API. The first late insert still fits in B, while the next exceeds the capacity and triggers a split.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.97\linewidth]{chunk-operations.pdf}
+\caption{A rank lookup, a late insert, and a split in the same sequence. The index shows global ranks. The expanded chunks show physical slots, with the selected or inserted value highlighted in each panel.}
+\label{fig:chunk-operations}
+\end{figure}
+
+When 31 is inserted, 34 moves from block 0 to the separator slot of block 1. The old separator, 37, takes the slot vacated by 43. The pivot moves from 43 to 40, making 37 the head of the circular list. When 33 is inserted, B splits into two chunks built from consecutive ranges of the sorted data. The cumulative counts change from $(5,14,19)$ to $(5,10,15,20)$.
+
+
+\clearpage
+\section{Supporting allocation and arrival-share results}
+\begin{figure}[H]
+\centering
+\pgfplotsset{stress axis/.style={paper axis,width=.94\linewidth,height=2.3in,xmajorgrids=false,
+  xmin=.5,xmax=4.5,xtick={1,2,3,4},xticklabels={Stock (Redis),Binary,One-slot,Batched}}}
+\begin{minipage}[t]{.49\textwidth}\centering
+\begin{tikzpicture}
+\begin{axis}[stress axis,title={Write throughput},ylabel={Thousands of writes/s},ymin=0,ymax=350,
+  ytick={0,100,200,300}]
+\addplot[only marks,mark=*,mark size=1.45pt,packedblue!76] table[x=x,y=rate]{\StressTrials};
+\addplot[only marks,mark=-,mark size=5pt,mark options={solid,line width=1.45pt},rotation]
+  table[x=x,y=rate]{\StressMedians};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{.49\textwidth}\centering
+\begin{tikzpicture}
+\begin{axis}[stress axis,title={Write tail latency},ylabel={Client p99 (ms)},ymin=0,ymax=.75,
+  ytick={0,.2,.4,.6}]
+\addplot[only marks,mark=*,mark size=1.45pt,packedblue!76] table[x=x,y=tail]{\StressTrials};
+\addplot[only marks,mark=-,mark size=5pt,mark options={solid,line width=1.45pt},rotation]
+  table[x=x,y=tail]{\StressMedians};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\caption{Individual trials from the 64 KiB multi-chunk stress test. Each dot is one trial and each horizontal bar is the median. The latency panel plots the 99th percentile reported by \command{redis-benchmark} for each trial.}
+\label{fig:growth-trials}
+\end{figure}
+\subsection{Late-arrival share and range reads}
+\begin{figure}[H]
+\centering
+\pgfplotsset{backfill axis/.style={paper axis,width=.94\linewidth,height=2.35in,
+  xlabel={Late writes (\%)},xmin=0,xmax=100,xtick={0,25,50,75,100}}}
+\begin{minipage}[t]{.49\textwidth}\centering
+\begin{tikzpicture}
+\begin{axis}[backfill axis,title={Writes only},ylabel={Gain vs.\ packed control (\%)},ymin=-80,ymax=26,
+  ytick={-75,-50,-25,0,25},legend style={at={(0.97,0.57)},anchor=east}]
+\addplot[black!40,dotted,forget plot] coordinates {(0,0) (100,0)};
+\addplot[original,thick,dashed,mark=*,mark size=.75pt] coordinates {
+ (0,-0.9) (1,-5.0) (2,-8.5) (3,-10.7) (5,-14.4) (7,-21.1) (10,-26.4) (15,-36.2)
+ (20,-42.0) (30,-51.0) (40,-57.0) (50,-62.0) (65,-67.0) (80,-68.8) (100,-73.1)};
+\addlegendentry{One-slot growth}
+\addplot[rotation,very thick,mark=*,mark size=1.1pt] coordinates {
+ (0,-0.8) (1,-0.2) (2,-1.2) (3,2.8) (5,3.1) (7,3.7) (10,3.6) (15,2.1)
+ (20,4.8) (30,1.9) (40,7.2) (50,9.6) (65,13.5) (80,16.7) (100,11.3)};
+\addlegendentry{Batched growth}
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{.49\textwidth}\centering
+\begin{tikzpicture}
+\begin{axis}[backfill axis,title={Batched growth with reads},ymin=-4,ymax=11,
+  ytick={-4,0,4,8},legend pos=north west]
+\addplot[black!40,dotted,forget plot] coordinates {(0,0) (100,0)};
+\addplot[packedblue,thick,mark=*,mark size=1pt] coordinates {
+ (0,-1.2) (1,-0.9) (3,-0.4) (5,0.9) (10,0.7) (20,-1.1) (30,4.7) (50,6.9) (75,2.6) (100,5.0)};
+\addlegendentry{Short read per ten writes}
+\addplot[readorange,thick,dashed,mark=square*,mark size=1pt] coordinates {
+ (0,-0.1) (10,-0.1) (25,0.2) (50,0.0) (75,0.3) (100,0.5)};
+\addlegendentry{Wider read per write}
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\caption{Median paired end-to-end throughput gain over a binary-search control based on Redis's uncompressed packed chunk in the 64 KiB multi-chunk replay. Positive values favor rotation. The panels use different vertical scales. Each point summarizes six paired trials across three traces.}
+\label{fig:sweep}
+\end{figure}
+
+Figure~\ref{fig:sweep} shows the effect of the same allocation change across the arrival sweep. On writes alone at 50\% late arrivals, the one-slot layout delivers 62\% lower throughput than the binary-search control, while the batched layout delivers 9.6\% higher throughput. Batched rotation's median first exceeds the control at 3\% late arrivals, with mixed outcomes across trials at several intermediate rates. It wins all six trials at each tested rate from 40\% through 100\%. This range describes the synthetic distribution and chunk occupancy of the experiment.
+
+Adding one short range per ten writes reduces the gain and increases its variability. At 50\% late arrivals the median gain is 6.9\%. With one wider range per write, batched rotation stays within 0.5 percentage points of the packed throughput across the sampled rates. Wide replies spend more time on the server and client paths outside the chunk update. This result is compatible with a layout-specific read cost inside an isolated chunk.
+
+
+\clearpage
+\input{linux-appendix.tex}
+\end{document}

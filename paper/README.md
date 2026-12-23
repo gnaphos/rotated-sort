@@ -34,7 +34,7 @@ The main PDF has 12 content pages, including acknowledgements, followed by one r
 
 The full version shares the main scientific text and generated data. Its wrapper selects a single-column layout and includes the complete replay, diagnostic and Linux tables as regular numbered sections, together with the worked example and supporting sweeps. It omits the PVLDB publication block. Tables S1--S7 in the separate supporting PDF correspond to Tables 9--15 in the full version.
 
-The full version has not yet been deposited in arXiv. Once its public identifier is available, the PVLDB paper can cite it and use its table and section numbers in place of the current references to supporting material.
+The arXiv deposit is pending. After posting, add the full-version citation and update its table and section references in the PVLDB manuscript.
 
 ## Files
 
@@ -75,7 +75,7 @@ The earlier `prepare_plot_data.py`, `prepare_replay_data.py`, `prepare_diagnosti
 
 A clean checkout of commit `29bb8a6` regenerated the plot, diagnostic and Linux data files byte for byte. The default Linux audit passed 37 checks and matched all 927 numerical comparisons; three comparisons requiring separately supplied sources, the original replay kit and independently obtained traces were not performed.
 
-Full replay-table regeneration still requires the 13 recovered Mac replay inputs to be added to the repository. PDF compilation alone does not establish that the complete reproducibility package is available. After adding those inputs, run `prepare_replay_data.py` from a clean checkout and compare the generated `figures/replay-data.tex` with the archived copy before releasing the submission artifact.
+The 13 Mac replay inputs still need to be added. Then run `prepare_replay_data.py` from a clean checkout and compare `figures/replay-data.tex` byte for byte with the archived copy. Complete replay-table regeneration remains pending until those inputs are available.
 
 ## Source revisions
 

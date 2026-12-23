@@ -203,7 +203,7 @@
       "summarize_late_arrival_sweep.py": true
     },
     "limitations": [
-      "Compiled ELF files and full compiler logs are not included in this ZIP; binary identity is evidenced by the wrapper validation and mutually matching captured hashes.",
+      "The run archive excludes compiled ELF files and full compiler logs. Recorded binary hashes agree across verification, build and run records.",
       "The build-stage timed_experiments_run=false field describes the earlier build step; the later run manifest records actual completed timings."
     ]
   },

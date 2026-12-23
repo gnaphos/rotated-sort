@@ -175,7 +175,7 @@ def audit_results(result_directory, benchmark_source=None, independent_inputs=No
             values.append(vrow['module_sha256'])
         binary_records.append({'path': path, 'sha256': expected, 'records_agree': all(v == expected for v in values)})
     check('binary_hash_records_consistent', all(x['records_agree'] for x in binary_records),
-          'Checks records in build, verification, and before/after snapshots; executable binaries are not included in the returned archive.')
+          'Checks records in build, verification, and before/after snapshots; executable binaries are not included in the run archive.')
     check('four_passed_verification_records', verification['status'] == 'pass' and len(verification['checks']) == 4
           and all(r['status'] == 'pass' for r in verification['checks']))
     check('complete_success_manifest', manifest['status'] == 'complete' and manifest['exit_code'] == 0)

@@ -93,7 +93,7 @@
       "check": "binary_hash_records_consistent",
       "pass": true,
       "status": "pass",
-      "detail": "Checks records in build, verification, and before/after snapshots; executable binaries are not included in the returned archive."
+      "detail": "Checks records in build, verification, and before/after snapshots; executable binaries are not included in the run archive."
     },
     {
       "check": "four_passed_verification_records",

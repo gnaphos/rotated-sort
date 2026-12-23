@@ -1,6 +1,6 @@
 \section{Complete matched replay summaries}
 \label{app:replay-results}
-These tables summarize every matched synthetic and recorded-data replay. The artifact retains individual-trial throughput, latency, memory and chunk counters, together with the earlier allocation, late-share and native-chunk results.
+These tables summarize every matched synthetic and recorded-data replay. Each trial records throughput, latency, memory and chunk counters.
 
 \subsection{Synthetic arrival patterns}
 W denotes writes only. R10 adds one short range read per ten writes. Near delays span 1--64 nominal sample intervals, deep delays span 4,096--8,192, and burst workloads group late writes into runs of 64. Each case has six paired trials. The final column reports the median trial-by-trial percentage gain of rotation over matched packed.

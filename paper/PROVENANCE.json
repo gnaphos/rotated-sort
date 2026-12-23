@@ -50,9 +50,9 @@
     "overfull_boxes": false,
     "remaining_rerun_warnings": false,
     "pdf_sha256": {
-      "rotated-backfill.pdf": "b8925eddf2ba2cf7978e363d2cecae2b7bab8984860ecb1a562aa37d3ce8b685",
-      "rotated-backfill-supplement.pdf": "d4cec893a906a7f50e092a4321c2e20ec6a4941929ed8edcc0b98d86ef7a138d",
-      "rotated-backfill-full.pdf": "eaacc409451e72e3930f81e193756d2d13fa6570e50b8d0f8ad76f2024e34569"
+      "rotated-backfill.pdf": "c624ca1fb4521dc48ee913cd284dfa9075ef03f81463ee35d4f757e25eebcd44",
+      "rotated-backfill-supplement.pdf": "6ab7ef726255e4c32298d84f8e689332f20c26cb13f525112a6a73aee5fd0c1d",
+      "rotated-backfill-full.pdf": "726b4562d23fd901593a631ac82b6cca0f15979eb9eadcf375a4608519364377"
     },
     "verified_on": "2026-12-23",
     "full_pdf_pages": 26,

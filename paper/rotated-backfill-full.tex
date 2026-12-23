@@ -1,3 +1,14 @@
 % Standalone full version; scientific text and data are shared with the PVLDB paper.
 \def\extendedversion{1}
+% Keep acknowledgments and references together in the full version.
+\AddToHook{env/acks/before}{\clearpage}
+\AddToHook{env/acks/end}{%
+  \par
+  ChatGPT assisted with drafting and polishing the manuscript, preparing Linux replay scripts, and consistency checks. The authors are responsible for the ideas, research, methods, analysis and results.
+  \par
+}
+\AddToHook{env/acks/after}{%
+  \let\arxivSavedClearpage\clearpage
+  \def\clearpage{\let\clearpage\arxivSavedClearpage}%
+}
 \input{rotated-backfill.tex}

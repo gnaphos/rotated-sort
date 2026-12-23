@@ -1,11 +1,13 @@
 \section{Targeted Linux validation}
-These tables summarize all 54 measurements from the targeted Linux run reported in the main paper. Six paired repetitions compare the three matched layouts at 256 KiB. Ocean II uses writes alone; Citi Bike uses writes alone and its original two-minute range schedule. The same recorded write trace is repeated, while seeds vary query windows and execution order. The raw CSVs, projected input bytes, per-pair ratios, exact commands, binary hashes and environment records are in the artifact's Linux results directory.
+\label{sec:linux-complete}
+These tables summarize all 54 measurements from the targeted Linux run. Six paired repetitions compare the three matched layouts at 256 KiB. Ocean II uses writes alone; Citi Bike uses writes alone and its original two-minute range schedule. The same recorded write trace is repeated, while seeds vary query windows and execution order. The raw CSVs, projected input bytes, per-pair ratios, exact commands, binary hashes and environment records are in the artifact's Linux results directory.
 
 The host reports an Intel Xeon D-1521 with four physical cores and eight hardware threads, 31.24 GiB OS-visible memory, Ubuntu 24.04.4, kernel 6.8.0-124, GCC 13.3 and glibc 2.39. Redis 8.10.1 reports jemalloc 5.3.0; TimeSeries is v8.10.0. Affinity allows all eight threads; the \command{schedutil} governor and turbo remain enabled. The visible cgroup hierarchy records no CPU quota or throttling, and no virtualization or CPU steal time is detected. These environment records do not prove constant frequency or exclude short scheduling disturbances.
 
 \begin{table}[H]
 \centering\small
 \caption{Linux absolute medians across six trials. Commands include scheduled reads; writes/s uses the protocol's write count. Server cost includes add and range execution time per write. TS.INFO memory is a per-series estimate, not process RSS.}
+\label{tab:linux-absolute}
 \begin{tabular}{@{}llrrrr@{}}
 \toprule
 Case & Layout & kcmd/s & kwrites/s & Server $\mu$s/write & KiB/series \\
@@ -18,6 +20,7 @@ Case & Layout & kcmd/s & kwrites/s & Server $\mu$s/write & KiB/series \\
 \begin{table}[H]
 \centering\small
 \caption{Linux paired comparisons. Positive gains favor the first layout. Range gives minimum and maximum percentage gains over six pairs; W/T/L counts wins, ties and losses. Server gains invert total server cost per write, including reads. No trial is excluded.}
+\label{tab:linux-paired}
 \begin{tabular}{@{}llrrrr@{}}
 \toprule
 Case & Comparison & Median gain & Range (\%) & W/T/L & Server gain \\

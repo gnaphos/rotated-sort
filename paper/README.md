@@ -1,6 +1,6 @@
 # Mutable Chunk Layouts for Time-Series Backfill
 
-LaTeX sources, figures and data tables for the main paper and supplementary results.
+LaTeX sources, figures and data tables for the PVLDB paper, a standalone full version, and supplementary results.
 
 ## Build
 
@@ -9,6 +9,7 @@ From the repository root:
 ```sh
 cd paper
 latexmk -pdf -halt-on-error rotated-backfill.tex
+latexmk -pdf -halt-on-error rotated-backfill-full.tex
 latexmk -pdf -halt-on-error rotated-backfill-supplement.tex
 ```
 
@@ -19,13 +20,21 @@ pdflatex -halt-on-error rotated-backfill.tex
 bibtex rotated-backfill
 pdflatex -halt-on-error rotated-backfill.tex
 pdflatex -halt-on-error rotated-backfill.tex
+pdflatex -halt-on-error rotated-backfill-full.tex
+bibtex rotated-backfill-full
+pdflatex -halt-on-error rotated-backfill-full.tex
+pdflatex -halt-on-error rotated-backfill-full.tex
 pdflatex -halt-on-error rotated-backfill-supplement.tex
 pdflatex -halt-on-error rotated-backfill-supplement.tex
 ```
 
 The sources use pdfLaTeX and standard TeX Live or MiKTeX packages, including PGFPlots, pgfplotstable, algorithm and algpseudocode. The ACM class requires Libertine, Inconsolata and newtx fonts; the supplementary document also uses Latin Modern and longtable. Shell escape is not required.
 
-The main PDF has 12 content pages, including acknowledgements, followed by one reference page. The supplementary PDF has eight pages. Both builds have no undefined references, overfull boxes or pending cross-reference warnings. Pagination can vary with TeX and package versions.
+The main PDF has 12 content pages, including acknowledgements, followed by one reference page. The full version has 26 pages and the supplementary PDF has eight. All three builds have no undefined references, overfull boxes or pending cross-reference warnings. Pagination can vary with TeX and package versions.
+
+The full version shares the main scientific text and generated data. Its wrapper selects a single-column layout and includes the complete replay, diagnostic and Linux tables as regular numbered sections, together with the worked example and supporting sweeps. It omits the PVLDB publication block. Tables S1--S7 in the separate supporting PDF correspond to Tables 9--15 in the full version.
+
+The full version has not yet been deposited in arXiv. Once its public identifier is available, the PVLDB paper can cite it and use its table and section numbers in place of the current references to supporting material.
 
 ## Files
 
@@ -33,11 +42,14 @@ The main PDF has 12 content pages, including acknowledgements, followed by one r
 |---|---|
 | `rotated-backfill.tex` | Main manuscript in the PVLDB Volume 20 format |
 | `rotated-backfill.pdf` | Compiled main manuscript |
+| `rotated-backfill-full.tex` | Full-version wrapper using the shared manuscript sources |
+| `rotated-backfill-full.pdf` | Standalone full paper with complete result tables |
 | `rotated-backfill-supplement.tex` | Supplementary tables, figures and Linux results |
 | `rotated-backfill-supplement.pdf` | Compiled supplementary document |
 | `diagnostic-results.tex`, `diagnostic-appendix.tex` | Movement, allocation, memory and range-query diagnostics |
 | `linux-results.tex`, `linux-appendix.tex` | Linux methods and result tables |
 | `replay-appendix.tex` | Complete replay summaries |
+| `chunk-worked-example.tex`, `allocation-supporting-results.tex` | Shared worked example and supporting sweeps |
 | `references.bib` | Bibliography |
 | `figures/` | Artwork, plot inputs and generated table data |
 | `PROVENANCE.json` | Source revisions, data hashes and template provenance |
@@ -60,6 +72,8 @@ The first command regenerates `paper/figures/linux-data.tex` from all 54 timing 
 Each case has six paired repeats of the same write trace. Seeds vary query windows and execution order. Reported gains are medians of within-trial throughput ratios. Mixed command rates include writes and range reads; `TS.INFO` values estimate per-series allocation. All trials are retained. Linux process RSS, movement diagnostics and allocation controls are outside this timing set.
 
 The earlier `prepare_plot_data.py`, `prepare_replay_data.py`, `prepare_diagnostic_data.py` and drawing scripts use the existing research repository layout, including inputs under `benchmarks/redis_server/results/`. Generated figure and table files are included, so these scripts are not required to compile the documents.
+
+Full replay-table regeneration still requires the 13 recovered Mac replay inputs to be added to the repository. PDF compilation alone does not establish that the complete reproducibility package is available. After adding those inputs, run `prepare_replay_data.py` from a clean checkout and compare the generated `figures/replay-data.tex` with the archived copy before releasing the submission artifact.
 
 ## Source revisions
 

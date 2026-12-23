@@ -1,6 +1,6 @@
 \subsection{Data movement, allocation, and occupancy}
 \label{sec:write-diagnostics}
-Table~\ref{tab:diagnostic-writes} reports mean packed insertion depth and ordinary movement; growth and split costs are reported separately below. At 256 KiB, rotation reduces ordinary insertion movement by factors of 22 and 31 relative to packed storage on Ocean I and Ocean II, respectively. On Ocean II, 61\% of late inserts in the packed layout shift at least 2,048 samples. On Citi Bike, 84\% shift fewer than 32. At the same 50\% late share, the synthetic deep workload moves about 92 times as many bytes per packed write as the near workload. Figure~\ref{fig:diagnostic-distributions} shows the distribution behind these averages.
+Table~\ref{tab:diagnostic-writes} reports mean packed insertion depth and ordinary movement; growth and split costs are reported separately below. At 256 KiB, rotation reduces ordinary insertion movement by factors of 22 and 31 relative to packed storage on Ocean I and Ocean II, respectively. Including growth and split copies, the reductions in counted copying are 12.6-fold and 17.6-fold. On Ocean II, 61\% of late inserts in the packed layout shift at least 2,048 samples. On Citi Bike, 84\% shift fewer than 32. At the same 50\% late share, the synthetic deep workload moves about 92 times as many bytes per packed write as the near workload. Figure~\ref{fig:diagnostic-distributions} shows the distribution behind these averages.
 
 \begin{table}[tbp]
 \centering\small
@@ -60,7 +60,7 @@ Workload & Samples & Packed & Rotated & Slotted \\
 \Description{A cumulative depth distribution contrasts ocean, Citi Bike and synthetic workloads. An occupancy histogram compares all three layouts on Ocean II.}
 \end{figure*}
 
-Ocean II's mean destination occupancy was 89\% for packed, 76\% for rotation, and 82\% for slotted. All three layouts split four times across the two series. Median trial means were 8.8, 23.4, and 20.4~$\mu$s per split, respectively. Growth adds another 3,221, 2,201, and 2,306 bytes of copying per write, respectively. The corresponding final process RSS increases over the empty server were 4.98, 4.02, and 5.30 MiB. Supplementary Tables~S3--S5 report both chunk sizes and include new-chunk allocations, growth events, and split counts and costs.
+Ocean II's mean destination occupancy was 89\% for packed, 76\% for rotation, and 82\% for slotted. All three layouts split four times across the two series. Median trial means were 8.8, 23.4, and 20.4~$\mu$s per split, respectively. Growth adds another 3,221, 2,201, and 2,306 bytes of copying per write, respectively. The corresponding final process RSS increases over the empty server were 4.98, 4.02, and 5.30 MiB. \diagnosticresults{} report both chunk sizes and include new-chunk allocations, growth events, and split counts and costs.
 
 On Apple Silicon, slotted writes 3--5\% faster than rotation in the 256 KiB ocean replays despite greater ordinary movement. Its contiguous 16-bit identifier shifts and rotation's inter-block sample moves and pivot updates motivate separate cost terms. Growth frequency and cost also matter: on Ocean II, rotation copies almost as many bytes during growth as during ordinary insertion.
 

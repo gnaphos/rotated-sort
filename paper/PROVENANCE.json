@@ -50,8 +50,45 @@
     "overfull_boxes": false,
     "remaining_rerun_warnings": false,
     "pdf_sha256": {
-      "rotated-backfill.pdf": "303b3a0b2a90dac666e632e4124172dffe66b85e8ed4989c67032a360908e2e2",
-      "rotated-backfill-supplement.pdf": "077a112d5c8082b0711dcc8cc1e580179c3aa7669e0fc684711efde574a2dc7d"
+      "rotated-backfill.pdf": "b8925eddf2ba2cf7978e363d2cecae2b7bab8984860ecb1a562aa37d3ce8b685",
+      "rotated-backfill-supplement.pdf": "35a7bb17e18cc4dad1c61f3523a6718eb43c3b53ef334e83f5be6a0c78ebef3a",
+      "rotated-backfill-full.pdf": "eaacc409451e72e3930f81e193756d2d13fa6570e50b8d0f8ad76f2024e34569"
+    },
+    "verified_on": "2026-12-23",
+    "full_pdf_pages": 26,
+    "full_version_tables": "Tables 9--15 contain the complete replay, diagnostic and Linux summaries."
+  },
+  "manuscript_updated": "2026-12-23",
+  "apple_environment": {
+    "source": "Hardware and software configuration supplied by Franky Lam for the recorded Mac experiments",
+    "computer": "14-inch MacBook Pro (2023)",
+    "model": "Mac14,9",
+    "processor": "Apple M2 Pro",
+    "architecture": "arm64",
+    "cpu_cores": 10,
+    "performance_cores": 6,
+    "efficiency_cores": 4,
+    "unified_memory_GB": 32,
+    "os": "macOS 26.7.3",
+    "os_build": "25G342",
+    "compiler": "Apple Clang 21.0.0",
+    "compiler_build": "clang-2100.3.34.2"
+  },
+  "copying_comparison": {
+    "source": "../benchmarks/redis_server/results/redis-write-costs-arm64-trials.csv",
+    "chunk_bytes": 262144,
+    "numerator": "insert_record_bytes + insert_slot_bytes + growth_copy_bytes + split_copy_bytes",
+    "scope": "Logical copying counters per timed write across both series; not hardware memory traffic",
+    "packed_to_rotated_ratio": {
+      "ocean_i": 12.61931699,
+      "ocean_ii": 17.56662388
     }
+  },
+  "replay_input_status": {
+    "checked_on": "2026-12-23",
+    "missing_files": 13,
+    "repository_branch_checked": "origin/main",
+    "repository_commit_checked": "0dcfe6556e6e26b5e7a175f4f8d7d54af8c72519",
+    "status": "Recovered Mac replay inputs have been reported by the experiment author but have not yet been added to the checked repository. Full replay-table regeneration has not been independently verified."
   }
 }

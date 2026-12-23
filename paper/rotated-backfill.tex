@@ -1,6 +1,12 @@
 % PVLDB Vol. 20 manuscript. Build with latexmk -pdf rotated-backfill.tex.
 % Upstream manuscript/data: gnaphos/rotated-sort, commit 0dcfe6556e6e26b5e7a175f4f8d7d54af8c72519.
 % Official template: vldbproceedings/VLDB-Template, commit 39c95f5c6fcbe652a83be24e4eff8f2134cd3fbc.
+\ifdefined\extendedversion
+\documentclass[manuscript,nonacm,10pt]{acmart}
+\geometry{letterpaper,margin=0.8in}
+\settopmatter{printacmref=false}
+\usepackage{longtable,float}
+\else
 \documentclass[sigconf,nonacm]{acmart}
 %%% do not modify the following VLDB block %%
 \usepackage{pvldb}
@@ -8,6 +14,7 @@
 \renewcommand\vldbdoi{XX.XX/XXX.XX}
 \renewcommand\vldbpages{XXX-XXX}
 \renewcommand\vldbavailabilityurl{https://github.com/gnaphos/rotated-sort}
+\fi
 \usepackage{amsmath,booktabs,graphicx}
 \usepackage{algorithm,algpseudocode}
 \usepackage{balance}
@@ -28,6 +35,15 @@
 \definecolor{original}{HTML}{526174}
 \definecolor{readorange}{HTML}{AB551E}
 \newcommand{\command}[1]{\texttt{#1}}
+\ifdefined\extendedversion
+\newcommand{\patternresults}{Table~\ref{tab:all-patterns}}
+\newcommand{\recordedresults}{Table~\ref{tab:all-observed}}
+\newcommand{\diagnosticresults}{Tables~\ref{tab:all-write-depth-memory}--\ref{tab:all-range-phases}}
+\else
+\newcommand{\patternresults}{Supplementary Table~S1}
+\newcommand{\recordedresults}{Supplementary Table~S2}
+\newcommand{\diagnosticresults}{Supplementary Tables~S3--S5}
+\fi
 
 \newcommand{\plotslotted}[1]{%
   \addplot[original,thick,dashed,mark=triangle*,mark size=1.15pt] table[x=late,y=small]{#1};
@@ -36,7 +52,12 @@
 
 \hypersetup{pdftitle={Mutable Chunk Layouts for Time-Series Backfill: An Experimental Study},pdfauthor={Franky Lam, Raymond K. Wong}}
 \begin{document}
+\ifdefined\extendedversion
+\title[Mutable Chunk Layouts for Time-Series Backfill: An Experimental Study]{Mutable Chunk Layouts for Time-Series Backfill: An Experimental Study}
+\subtitle{Extended version}
+\else
 \title[Mutable Chunk Layouts for Time-Series Backfill: An Experimental Study]{Mutable Chunk Layouts for Time-Series Backfill: An Experimental Study [Experiment, Analysis \& Benchmark]}
+\fi
 \author{Franky Lam}
 \affiliation{\institution{Oracle}\city{Seattle}\state{WA}\country{USA}}
 \email{franky.lam@oracle.com}
@@ -47,9 +68,11 @@
 We compare three mutable chunk layouts for out-of-order writes in Redis Time Series: packed arrays that shift samples, slotted arrays that shift compact identifiers, and rotated blocks that propagate displaced samples through circular lists. Under matched allocation policies and chunk budgets, rotation on Apple Silicon improves write throughput over packed storage by 45\% and 78\% on two ocean glider recoveries at 256 KiB; slotted storage is slightly faster. Diagnostics show 22-fold and 31-fold reductions in rotation's ordinary insertion movement, alongside additional copying during buffer growth. In a Citi Bike completion-order replay, 78\% of writes arrive late but the median late insertion shifts only seven packed samples, and write throughput is similar across layouts. A targeted Linux/x86-64 replay preserves this contrast, with a 42\% rotation gain on the second ocean recovery and comparable Citi Bike write rates. An Apple Silicon intervention attributes most of an apparent range-read advantage to iterator scratch allocation. Weather and market traces provide references against stock compressed Redis. A cost framework separates logical movement, metadata, growth, splitting and range access. The results show why late-arrival percentage alone is insufficient and how insertion depth and engine maintenance costs affect layout choice.
 \end{abstract}
 \maketitle
+\ifdefined\extendedversion\else
 %%% do not modify the following VLDB block %%
 \vldbtopmatter
 %%% VLDB block end %%%
+\fi
 
 \section{Introduction}\label{sec:intro}
 Consider a telemetry series that has live samples through noon. A repair job later inserts observations from the preceding morning while dashboards continue to query the series. Each write targets the historical chunk that owns its timestamp and must become visible to subsequent queries when the write completes. A packed chunk keeps range reads simple by arranging samples in timestamp order, but an insertion shifts the suffix after its sorted position. Binary search reduces lookup cost without reducing this movement. Redis documents historical ingestion as a distinct performance workload~\cite{redisBackfill}.
@@ -249,10 +272,15 @@ The prototype extends the existing uncompressed chunk interface in Redis 8.10.1 
 
 Growth after a full chunk is a separate cost from creating space within a block. The first implementation called \command{reserve} for one extra sample on each full-chunk backfill. This reallocated the sample array and copied its contents. The revised implementation reserves up to 64 slots in a batch and accounts for physical reservation independently from the logical chunk size. Specifically, a reserve request adds $\min(64,\max(1,\lfloor C/32\rfloor))$ slots at logical capacity $C$. Logical size advances one sample at a time for Redis's existing split check. This is a bounded-buffer optimization for the tested chunk sizes. Allocation and split can still produce individual linear-time operations.
 
+\ifdefined\extendedversion
+\subsection{Worked example across chunks}
+\input{chunk-worked-example.tex}
+\else
 A conceptual example of rank lookup, insertion and splitting is retained in Supplementary Section~C. The evaluated Redis commands route by timestamp; they do not implement a global-rank API.
+\fi
 
 \section{Evaluation methodology}\label{sec:method}
-Except for the Linux validation in Section~\ref{sec:linux}, measurements use one Apple Silicon host with macOS 26.7.3. Native C++ tests use Apple Clang, C++20 and \command{-O3 -DNDEBUG}. Redis runs over a private local Unix socket with persistence disabled. Prefill and verification are outside timing. Workloads comprise synthetic arrivals, recorded arrivals and trip completion replays.
+Except for the Linux validation in Section~\ref{sec:linux}, measurements use a 14-inch MacBook Pro (2023, Mac14,9) with an Apple M2 Pro (arm64; six performance and four efficiency cores), 32 GB unified memory, and macOS 26.7.3 (25G342). Native C++ tests use Apple Clang 21.0.0 (clang-2100.3.34.2), C++20 and \command{-O3 -DNDEBUG}. Redis uses a private local Unix socket with persistence disabled. Prefill and verification are outside timing.
 
 \paragraph{Fixed-budget chunk replay.}
 We compare binary-search packed, slotted, and rotated chunks at 4, 64, and 256 KiB of payload plus layout metadata. These budgets exclude fixed container headers, allocator rounding, and the caller's query output buffers. The slotted layout reserves 18 bytes per possible sample. For each size, all layouts start at half of the packed slot capacity and end at 95\% of the slotted capacity, rounded down, so every replay fits every layout. At 64 KiB the trace grows from 2,048 to 3,458 samples. A randomly selected count of writes receives distinct historical timestamps drawn uniformly from before the current tail. The benchmark tests 0--100\% historical writes, selectively interleaved with range reads of 32 or 128 nominal sample intervals. Query starts are sampled from the end-of-trace timestamp interval. Each point has seven trials. Each trial repeats the trace to time at least 131,072 writes per layout. The benchmark checks the exact final contents and range checksums on every trial and compares each returned range with the packed reference in a separate correctness replay.
@@ -270,7 +298,7 @@ Packed, rotated and slotted chunks use the same Redis adapter and batched growth
 The matched synthetic sweep spans 64 and 256 KiB, 10\% and 50\% late writes, near delays of 1--64 nominal sample intervals, deep delays of 4,096--8,192 intervals, and scattered late writes or 64-write bursts. The two schedules are writes alone and one short range read per ten writes. The recorded-trace analysis measures the suffix that packed storage would shift inside the destination chunk, accounting for routing and the split threshold. It reports the median and p95 across late writes. The same percentage of late writes can hide substantially different suffix lengths.
 
 \paragraph{Recorded arrivals and trip completions.}
-Ocean I and Ocean II use the first 65,536 observations of two different Ocean Observatories Initiative coastal glider recoveries, G0871 and G1135, with recorded repository ingestion time and measured depth~\cite{ooi}. NOAA MADIS METAR combines stations into one time series and orders reports by receipt minute~\cite{madis}. We replay both archive order and ascending observation time within minute ties. A sensitivity run uses recorded air temperatures and a companion run uses ordinal values on those same observations. The Tardis market profiles use one full day each from Binance Futures, BitMEX and OKX~\cite{tardis}. The Binance replay preserves exchange timestamps, collector receipt order and trade prices. The Citi Bike replay uses 65,536 trips from the June 2026 Jersey City area archive and uses trip completion as an arrival proxy, with trip start as event time and duration as the value~\cite{citi}. These runs use six or twelve paired trials as specified in Supplementary Tables~S1--S2. In the mixed schedule, reads span one second for Binance, one minute for NOAA and two minutes for Ocean and Citi Bike. The query starts lie within the prefill interval. Timestamp ties use distinct Redis timestamps while preserving event-time order across buckets.
+Ocean I and Ocean II use the first 65,536 observations of two different Ocean Observatories Initiative coastal glider recoveries, G0871 and G1135, with recorded repository ingestion time and measured depth~\cite{ooi}. NOAA MADIS METAR combines stations into one time series and orders reports by receipt minute~\cite{madis}. We replay both archive order and ascending observation time within minute ties. A sensitivity run uses recorded air temperatures and a companion run uses ordinal values on those same observations. The Tardis market profiles use one full day each from Binance Futures, BitMEX and OKX~\cite{tardis}. The Binance replay preserves exchange timestamps, collector receipt order and trade prices. The Citi Bike replay uses 65,536 trips from the June 2026 Jersey City area archive and uses trip completion as an arrival proxy, with trip start as event time and duration as the value~\cite{citi}. These runs use six or twelve paired trials as specified in \recordedresults. In the mixed schedule, reads span one second for Binance, one minute for NOAA and two minutes for Ocean and Citi Bike. The query starts lie within the prefill interval. Timestamp ties use distinct Redis timestamps while preserving event-time order across buckets.
 
 \paragraph{Write diagnostics.}
 Separate instrumented builds replay the two ocean recoveries, Citi Bike, and synthetic near and deep arrivals at 50\% late, using 64 and 256 KiB targets and three paired trials per case. Each run starts a fresh Redis process; counters cover the timed writes to both series. Ordinary movement counts relocated existing sample or slot bytes, excluding new-item stores. Growth and split copies are recorded separately, including logical normalization writes during rotated splits. Depth is measured in the actual destination chunk after any split; occupancy is live samples divided by reserved slots immediately before insertion. Depth summaries condition on historical writes, whereas movement and occupancy average all writes. We report medians of trial-level means or counts. Process memory is final RSS minus the empty-server reading before prefill; it covers both series and is distinct from the per-series \command{TS.INFO} estimate.
@@ -304,7 +332,13 @@ Table~\ref{tab:growth} shows that batched rotation delivers 16\% more throughput
 
 The same stress test also reports lower tail latency. The median p99 across runs was 0.231 ms for batched rotation, compared with 0.567 ms for one-slot growth and 0.471 ms for the binary-search packed array.
 
-Supplementary Section~D retains the individual stress trials and the earlier late-arrival-share sweep, including its range-read schedules. The following matched comparisons vary insertion depth and layout under a common allocation policy.
+\ifdefined\extendedversion
+\subsection{Individual stress trials and arrival-share sensitivity}
+\input{allocation-supporting-results.tex}
+\else
+Supplementary Section~D retains the individual stress trials and the earlier late-arrival-share sweep, including its range-read schedules.
+\fi
+The following matched comparisons vary insertion depth and layout under a common allocation policy.
 
 \subsection{Small offsets are a stronger control}
 \begin{table*}[t]
@@ -379,7 +413,7 @@ Figure~\ref{fig:bytes-moved} shows how logical relocation changes as the inserti
 With deeper inserts, rotation propagates displaced samples across blocks. The changes at block boundaries reflect the dependence on landing position and endpoint work in Equation~\ref{eq:rotation-movement}. In the 256 KiB chunk at depth 8,192, rotation moves 4,192 bytes, compared with 16,384 bytes for slotted and 131,072 bytes for packed. These correspond to 74.4\% and 96.8\% less relocation, respectively. At depth 512, rotation moves 2,352 bytes at 64 KiB and 848 bytes at 256 KiB, while slotted storage moves 1,024 bytes in both. The two prefill histories produce identical relocation counts at every tested depth. Lookup, pivot updates, growth, splits and read costs enter the service model separately.
 
 \subsection{Lateness distance and burst grouping inside Redis}\label{sec:matched-depth}
-The matched Redis experiment records the contribution of chunk size and lateness distance under one allocation policy. Figure~\ref{fig:depth-sweep} holds the late fraction at 50\%. At 256 KiB on writes alone, deep arrivals give rotation a 23.5--25.0\% lead over packed storage, while near-tail arrivals give packed storage a lead of about 1\%. At 64 KiB, the corresponding deep-arrival gains are 6.5--8.2\%. Across the tested write-only cases, changing depth has a larger effect than regrouping late writes into 64-write bursts. One range read per ten writes narrows the 256 KiB deep-arrival gains to 7.9--10.0\%. The full 10\% and 50\% sweep appears in Supplementary Tables~S1--S2.
+The matched Redis experiment records the contribution of chunk size and lateness distance under one allocation policy. Figure~\ref{fig:depth-sweep} holds the late fraction at 50\%. At 256 KiB on writes alone, deep arrivals give rotation a 23.5--25.0\% lead over packed storage, while near-tail arrivals give packed storage a lead of about 1\%. At 64 KiB, the corresponding deep-arrival gains are 6.5--8.2\%. Across the tested write-only cases, changing depth has a larger effect than regrouping late writes into 64-write bursts. One range read per ten writes narrows the 256 KiB deep-arrival gains to 7.9--10.0\%. The full 10\% and 50\% sweep appears in \patternresults.
 
 \begin{figure*}[t]
 \centering
@@ -516,7 +550,7 @@ Citi Bike & 1,057 & 1,027 & 1,284 & 1,283 \\
 \subsection{Stock compressed Redis}\label{sec:compression}
 Figure~\ref{fig:compression} compares uncompressed rotation with Redis's default compressed layout at the default 4 KiB chunk target. For NOAA temperatures, the median rates are 628,000 and 60,000 writes per second, respectively. The other uncompressed layouts run at similar rates to rotation. Compression uses about 82\% less reported memory than rotation. The comparison with ordinal values on the same timestamps gives a similar order-of-magnitude throughput gap. With one read per ten writes and recorded temperatures, the median command rates narrow to approximately 40,000 for rotation and 26,000 for compressed Redis.
 
-The in-order Binance replay produces about 667,000 writes per second for each layout in the figure. Compression uses about 48\% less reported memory. Redis's historical insert path decodes and rebuilds the affected compressed chunk \cite{redisBackfill}; the two traces illustrate why the write cost depends on arrival order. Supplementary Tables~S1--S2 include the 64 KiB compression tests and the Binance runs at 256 KiB.
+The in-order Binance replay produces about 667,000 writes per second for each layout in the figure. Compression uses about 48\% less reported memory. Redis's historical insert path decodes and rebuilds the affected compressed chunk \cite{redisBackfill}; the two traces illustrate why the write cost depends on arrival order. \recordedresults{} includes the 64 KiB compression tests and the Binance runs at 256 KiB.
 
 \begin{figure*}[t]
 \centering
@@ -553,6 +587,16 @@ The in-order Binance replay produces about 667,000 writes per second for each la
 \input{diagnostic-results.tex}
 \input{linux-results.tex}
 
+\ifdefined\extendedversion
+\clearpage
+\input{replay-appendix.tex}
+\clearpage
+\input{diagnostic-appendix.tex}
+\clearpage
+\input{linux-appendix.tex}
+\clearpage
+\fi
+
 \section{Related work and implications}\label{sec:related}
 \paragraph{Mutable ordered layouts.}
 Gapped Library Sort shortens insertion shifts using free slots in randomized batch sorting~\cite{library}; adaptive packed-memory arrays maintain dynamic sorted sequences through gaps and rebalancing~\cite{pma}. Rotated Sort~\cite{lamwong} establishes insertion, query and space bounds for circular-list blocks and also studies recursive structures and a distinct gapped Rotated Library Sort. We compare its gap-free, explicit-pivot two-level layout with packed and slotted Redis chunks, accounting for allocation, occupancy, insertion depth and range access. Buffering and gap-based alternatives also require comparison of query visibility, space and maintenance policies.
@@ -582,7 +626,9 @@ We acknowledge the Ocean Observatories Initiative and the Woods Hole Oceanograph
 \end{acks}
 
 \clearpage
+\ifdefined\extendedversion\else
 \balance
+\fi
 \bibliographystyle{ACM-Reference-Format}
 \bibliography{references}
 \end{document}

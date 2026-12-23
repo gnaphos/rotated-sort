@@ -90,5 +90,22 @@
     "repository_branch_checked": "origin/main",
     "repository_commit_checked": "0dcfe6556e6e26b5e7a175f4f8d7d54af8c72519",
     "status": "Recovered Mac replay inputs have been reported by the experiment author but have not yet been added to the checked repository. Full replay-table regeneration has not been independently verified."
+  },
+  "clean_checkout_validation": {
+    "date": "2026-12-23",
+    "checked_commit": "29bb8a65e76bfa5b18d5e5def4f9197b802a08ac",
+    "byte_identical_regeneration": [
+      "figures/benchmark-plot-data.tex",
+      "figures/diagnostic-data.tex",
+      "figures/linux-data.tex"
+    ],
+    "linux_audit_checks_passed": 37,
+    "linux_audit_checks_failed": 0,
+    "linux_audit_external_checks_not_performed": 3,
+    "linux_numeric_comparisons": 927,
+    "linux_numeric_mismatches": 0,
+    "linux_raw_rows": 54,
+    "mac_complete_replay_regeneration": "Not performed: 13 required inputs are absent.",
+    "checked_tree": "f394f2c509da8065de85db4c21e3ce6a3c63f02b"
   }
 }

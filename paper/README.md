@@ -73,6 +73,8 @@ Each case has six paired repeats of the same write trace. Seeds vary query windo
 
 The earlier `prepare_plot_data.py`, `prepare_replay_data.py`, `prepare_diagnostic_data.py` and drawing scripts use the existing research repository layout, including inputs under `benchmarks/redis_server/results/`. Generated figure and table files are included, so these scripts are not required to compile the documents.
 
+A clean checkout of commit `29bb8a6` regenerated the plot, diagnostic and Linux data files byte for byte. The default Linux audit passed 37 checks and matched all 927 numerical comparisons; three comparisons requiring separately supplied sources, the original replay kit and independently obtained traces were not performed.
+
 Full replay-table regeneration still requires the 13 recovered Mac replay inputs to be added to the repository. PDF compilation alone does not establish that the complete reproducibility package is available. After adding those inputs, run `prepare_replay_data.py` from a clean checkout and compare the generated `figures/replay-data.tex` with the archived copy before releasing the submission artifact.
 
 ## Source revisions

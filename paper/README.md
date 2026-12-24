@@ -73,9 +73,20 @@ Each case has six paired repeats of the same write trace. Seeds vary query windo
 
 The earlier `prepare_plot_data.py`, `prepare_replay_data.py`, `prepare_diagnostic_data.py` and drawing scripts use the existing research repository layout, including inputs under `benchmarks/redis_server/results/`. Generated figure and table files are included, so these scripts are not required to compile the documents.
 
-A clean checkout of commit `29bb8a6` regenerated the plot, diagnostic and Linux data files byte for byte. The default Linux audit passed 37 checks and matched all 927 numerical comparisons; three comparisons requiring separately supplied sources, the original replay kit and independently obtained traces were not performed.
+The 13 Mac replay inputs are in `benchmarks/redis_server/results/`. A clean checkout of commit `620459c` on 24 December 2026 regenerated all five replay table definitions and four plot datasets byte for byte. The other plot, diagnostic and Linux data generators also reproduced their tracked outputs exactly. These checks use archived measurements; they do not rerun the timed experiments.
 
-The 13 Mac replay inputs are in `benchmarks/redis_server/results/`. From the root of a clean checkout, run `python3 paper/prepare_replay_data.py` to regenerate the replay tables and plot data. Run `git diff --exit-code -- paper/figures/replay-data.tex` to check that the output matches the tracked TeX file.
+To repeat the data-generation checks from the repository root:
+
+```sh
+python3 paper/prepare_replay_data.py
+python3 paper/prepare_plot_data.py
+python3 paper/prepare_diagnostic_data.py
+python3 paper/prepare_linux_data.py
+git diff --exit-code -- paper/figures/replay-data.tex paper/figures/benchmark-plot-data.tex paper/figures/diagnostic-data.tex paper/figures/linux-data.tex
+python3 benchmarks/redis_server/linux/audit/check_results.py
+```
+
+The default Linux audit passed 37 checks and matched all 927 numerical comparisons across 54 timing rows. Three comparisons requiring separately supplied sources, the original replay kit and independently obtained traces were not performed. The checked revision and scope are recorded in `PROVENANCE.json`.
 
 ## Source revisions
 

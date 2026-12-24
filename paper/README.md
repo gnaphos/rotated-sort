@@ -75,7 +75,7 @@ The earlier `prepare_plot_data.py`, `prepare_replay_data.py`, `prepare_diagnosti
 
 A clean checkout of commit `29bb8a6` regenerated the plot, diagnostic and Linux data files byte for byte. The default Linux audit passed 37 checks and matched all 927 numerical comparisons; three comparisons requiring separately supplied sources, the original replay kit and independently obtained traces were not performed.
 
-The 13 Mac replay inputs still need to be added. Then run `prepare_replay_data.py` from a clean checkout and compare `figures/replay-data.tex` byte for byte with the archived copy. Complete replay-table regeneration remains pending until those inputs are available.
+The 13 Mac replay inputs are in `benchmarks/redis_server/results/`. From the root of a clean checkout, run `python3 paper/prepare_replay_data.py` to regenerate the replay tables and plot data. Run `git diff --exit-code -- paper/figures/replay-data.tex` to check that the output matches the tracked TeX file.
 
 ## Source revisions
 

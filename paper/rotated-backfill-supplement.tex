@@ -1,0 +1,59 @@
+% Supplementary results and reproducibility documentation.
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,float,graphicx,longtable}
+\usepackage[colorlinks,allcolors=blue!45!black]{hyperref}
+\usepackage{xcolor}
+\graphicspath{{figures/}}
+\usepackage{pgfplots}
+\usepackage{pgfplotstable}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.18,paper axis/.style={grid=major,grid style={gray!15},
+  tick label style={font=\small},label style={font=\small},title style={font=\small\bfseries},
+  legend style={font=\small,draw=none,fill=white,fill opacity=.95,text opacity=1},legend cell align=left}}
+\input{figures/benchmark-plot-data.tex}
+\input{figures/replay-data.tex}
+\input{figures/diagnostic-data.tex}
+\input{figures/linux-data.tex}
+\definecolor{rotation}{HTML}{007D69}
+\definecolor{packedblue}{HTML}{2D6394}
+\definecolor{original}{HTML}{526174}
+\definecolor{readorange}{HTML}{AB551E}
+\newcommand{\command}[1]{\texttt{#1}}
+
+\newcommand{\plotslotted}[1]{%
+  \addplot[original,thick,dashed,mark=triangle*,mark size=1.15pt] table[x=late,y=small]{#1};
+  \addplot[packedblue,thick,mark=square*,mark size=1pt] table[x=late,y=medium]{#1};
+  \addplot[rotation,very thick,mark=*,mark size=1pt] table[x=late,y=large]{#1};}
+
+\newcommand{\Description}[1]{}
+\title{Supplementary Results for\\Mutable Chunk Layouts for Time-Series Backfill}
+\author{Franky Lam \and Raymond K. Wong}
+\date{Supporting material}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\begin{document}
+\begin{center}
+{\Large Supplementary Results for\\Mutable Chunk Layouts for Time-Series Backfill\par}
+\smallskip
+Franky Lam and Raymond K. Wong\\
+\small Supporting material
+\end{center}
+Sections A--D give the Apple Silicon results, a worked chunk example and the allocation sweeps. Section E reports the Linux validation, with its raw trials and environment records in the companion repository.
+\appendix
+\input{replay-appendix.tex}
+\input{diagnostic-appendix.tex}
+\clearpage
+\section{Worked example across chunks}
+\input{chunk-worked-example.tex}
+
+
+\clearpage
+\section{Supporting allocation and arrival-share results}
+\input{allocation-supporting-results.tex}
+
+
+\clearpage
+\input{linux-appendix.tex}
+\end{document}

@@ -1,0 +1,11 @@
+Figure~\ref{fig:chunk-operations} illustrates the chunk collection and the blocks within a chunk, using a nine-sample chunk capacity and a conceptual zero-based rank lookup. The drawn cumulative counts explain how a global rank could be resolved to a local one; the evaluated Redis commands route by timestamp and do not evaluate a global-rank API. The first late insert still fits in B, while the next exceeds the capacity and triggers a split.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.97\linewidth]{chunk-operations.pdf}
+\caption{A rank lookup, a late insert, and a split in the same sequence. The index shows global ranks. The expanded chunks show physical slots, with the selected or inserted value highlighted in each panel.}
+\label{fig:chunk-operations}
+\Description{A conceptual rank lookup, historical insertion and split across a collection of chunks. Expanded physical slots show displaced samples, circular-list pivots and the two successor chunks.}
+\end{figure}
+
+When 31 is inserted, 34 moves from block 0 to the separator slot of block 1. The old separator, 37, takes the slot vacated by 43. The pivot moves from 43 to 40, making 37 the head of the circular list. When 33 is inserted, B splits into two chunks built from consecutive ranges of the sorted data. The cumulative counts change from $(5,14,19)$ to $(5,10,15,20)$.

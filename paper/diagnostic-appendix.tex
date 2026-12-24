@@ -9,7 +9,7 @@ The write experiments have three paired trials per case, with both recorded ocea
 \small
 \setlength{\tabcolsep}{5pt}
 \begin{longtable}{@{}lrlrrrrr@{}}
-\caption{Insertion depth, occupancy, and memory by layout and chunk size. RSS increase is final process RSS minus the empty-server baseline.}
+\caption{Insertion depth, occupancy, and memory by layout and chunk size. RSS increase is final process RSS minus the empty-server baseline; it covers both series and their prefill.}
 \label{tab:all-write-depth-memory}\\
 \toprule
 Workload & KiB & Layout & \shortstack{Mean depth\\(samples)} & \shortstack{Occupancy\\(\%)} &
@@ -35,7 +35,7 @@ The counters record new-chunk allocations, buffer growths, and splits during rep
 \footnotesize
 \setlength{\tabcolsep}{4.5pt}
 \begin{longtable}{@{}lrlrrrrrrrr@{}}
-\caption{Allocation and split costs by phase. Times are mean microseconds per event. The last two columns give logical bytes copied per write in each phase. A dash indicates no events in the median trial count.}
+\caption{Allocation and split costs by phase. Times are medians of per-trial mean microseconds per event. The last two columns give logical bytes copied per write in each phase. A dash indicates no events in the median trial count.}
 \label{tab:all-write-allocations}\\
 \toprule
 & & & \multicolumn{2}{c}{New chunks} & \multicolumn{2}{c}{Buffer growth} &

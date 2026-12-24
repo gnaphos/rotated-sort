@@ -1,0 +1,369 @@
+{
+  "run": "run-20261216T063046Z-4w34nb6s",
+  "scope": "Environment, build-record and Redis-log checks for the recorded Linux run.",
+  "platform": {
+    "cpu": "Intel Xeon D-1521 @ 2.40 GHz",
+    "sockets": 1,
+    "physical_cores": 4,
+    "logical_cpus": 8,
+    "smt_active": true,
+    "numa_nodes": 1,
+    "last_level_cache_MiB": 6,
+    "os_visible_memory_bytes": 33544744960,
+    "os_visible_memory_GiB": 31.240978240966797,
+    "os": {
+      "system": "Linux",
+      "release": "6.8.0-124-generic",
+      "machine": "x86_64",
+      "distribution": {
+        "PRETTY_NAME": "Ubuntu 24.04.4 LTS",
+        "VERSION_ID": "24.04",
+        "VERSION_CODENAME": "noble",
+        "ID": "ubuntu",
+        "ID_LIKE": "debian"
+      }
+    },
+    "virtualization_detection": {
+      "exit_code": 1,
+      "output": "none"
+    },
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "affinity_policy": "inherited; wrapper does not pin CPUs",
+    "governor": "schedutil",
+    "frequency_driver": "intel_cpufreq (intel_pstate passive)",
+    "frequency_range_GHz": [
+      0.8,
+      2.7
+    ],
+    "turbo_enabled": true,
+    "isolated_cpu_list": "",
+    "software": {
+      "python_version": "3.12.3",
+      "python_implementation": "CPython",
+      "libc": [
+        "glibc",
+        "2.39"
+      ],
+      "gcc": {
+        "exit_code": 0,
+        "output": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0"
+      },
+      "g++": {
+        "exit_code": 0,
+        "output": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0"
+      },
+      "make": {
+        "exit_code": 0,
+        "output": "GNU Make 4.3"
+      },
+      "cmake": {
+        "exit_code": 0,
+        "output": "cmake version 3.28.3"
+      },
+      "git": {
+        "exit_code": 0,
+        "output": "git version 2.43.0"
+      },
+      "ldd": {
+        "exit_code": 0,
+        "output": "ldd (Ubuntu GLIBC 2.39-0ubuntu8.13) 2.39"
+      },
+      "openssl": {
+        "exit_code": 0,
+        "output": "OpenSSL 3.0.13 30 Jan 2024 (Library: OpenSSL 3.0.13 30 Jan 2024)"
+      },
+      "redis": {
+        "exit_code": 0,
+        "output": "Redis server v=8.10.1 sha=3399357e:0 malloc=jemalloc-5.3.0 bits=64 build=ee59707b3ff3a35f"
+      },
+      "packages": {
+        "exit_code": 0,
+        "output": "libc6\t2.39-0ubuntu8.13\tamd64\nlibgcc-s1\t14.2.0-4ubuntu2~24.04.2\tamd64\nlibssl-dev\t3.0.13-0ubuntu3.18\tamd64\nlibssl3t64\t3.0.13-0ubuntu3.18\tamd64\nlibstdc++6\t14.2.0-4ubuntu2~24.04.2\tamd64\nzlib1g\t1:1.3.dfsg-3.1ubuntu2.3\tamd64"
+      }
+    },
+    "bridge_flags": "-std=gnu++20 -O3 -DNDEBUG -fPIC"
+  },
+  "build_checks": {
+    "pins": {
+      "research": "0dcfe6556e6e26b5e7a175f4f8d7d54af8c72519",
+      "redis": "3399357e7c17b668289386b8a15a3037bc4527b1",
+      "timeseries": "66f6f219913c1fdc6a6669ca839ea06313fb9ba1"
+    },
+    "patches": [
+      "redis-experimental.patch",
+      "redis-replay-metrics.patch"
+    ],
+    "layout_macros": {
+      "packed": "RLS_BENCH_PACKED",
+      "rotated": null,
+      "slotted": "RLS_BENCH_SLOTTED"
+    },
+    "verification_status": "pass",
+    "verification_checks": [
+      {
+        "build": "stock",
+        "status": "pass",
+        "encodings_checked": [
+          "UNCOMPRESSED",
+          "COMPRESSED"
+        ],
+        "module_sha256": "ef77fdc8acde68f5ed45cf8ec32dd01458fa473d82c140dc92823a07cbb0118b"
+      },
+      {
+        "build": "timing",
+        "layout": "packed",
+        "status": "pass",
+        "module_sha256": "470079e7892abeafce57f29e944c0de1693a3893f9500648ceb803918953f0e9",
+        "initial_chunk_samples": [
+          256,
+          44
+        ],
+        "late_writes": 4,
+        "buffer_growths": 2,
+        "chunk_splits": 0,
+        "range_scratch_requested_bytes": null
+      },
+      {
+        "build": "timing",
+        "layout": "rotated",
+        "status": "pass",
+        "module_sha256": "763b100a7f08328a6c80e1ef95c5116ff0fc7770b3fcc95498f68c71aa7f55ae",
+        "initial_chunk_samples": [
+          245,
+          55
+        ],
+        "late_writes": 4,
+        "buffer_growths": 2,
+        "chunk_splits": 0,
+        "range_scratch_requested_bytes": null
+      },
+      {
+        "build": "timing",
+        "layout": "slotted",
+        "status": "pass",
+        "module_sha256": "18a8c3ca27d08142fcabea792ce63ec1efa8f52873936c75c1e0a494c6f0f208",
+        "initial_chunk_samples": [
+          227,
+          73
+        ],
+        "late_writes": 4,
+        "buffer_growths": 2,
+        "chunk_splits": 0,
+        "range_scratch_requested_bytes": null
+      }
+    ],
+    "binary_hash_consistency": {
+      "redis-core/src/redis-server": {
+        "consistent_across_records": true,
+        "sha256": "18e2a9805f318c19f779bb4348f8f451746e7b83a77942de7a4403c160295fe6",
+        "record_count": 4
+      },
+      "timeseries-stock.so": {
+        "consistent_across_records": true,
+        "sha256": "ef77fdc8acde68f5ed45cf8ec32dd01458fa473d82c140dc92823a07cbb0118b",
+        "record_count": 5
+      },
+      "modules/timing/timeseries-replay-packed.so": {
+        "consistent_across_records": true,
+        "sha256": "470079e7892abeafce57f29e944c0de1693a3893f9500648ceb803918953f0e9",
+        "record_count": 5
+      },
+      "modules/timing/timeseries-replay-rotated.so": {
+        "consistent_across_records": true,
+        "sha256": "763b100a7f08328a6c80e1ef95c5116ff0fc7770b3fcc95498f68c71aa7f55ae",
+        "record_count": 5
+      },
+      "modules/timing/timeseries-replay-slotted.so": {
+        "consistent_across_records": true,
+        "sha256": "18a8c3ca27d08142fcabea792ce63ec1efa8f52873936c75c1e0a494c6f0f208",
+        "record_count": 5
+      }
+    },
+    "upstream_python_hashes_match_local_pinned_copy": {
+      "apply_redis_changes.py": true,
+      "compare_backfill_patterns.py": true,
+      "compare_growth_sweep.py": true,
+      "compare_redis_benchmark.py": true,
+      "compare_redis_server.py": true,
+      "diagnose_backfill.py": true,
+      "packed_trace_profile.py": true,
+      "project_citibike_trace.py": true,
+      "project_madis_trace.py": true,
+      "project_ooi_trace.py": true,
+      "project_tardis_trade_trace.py": true,
+      "summarize_late_arrival_sweep.py": true
+    },
+    "limitations": [
+      "The run archive excludes compiled ELF files and full compiler logs. Recorded binary hashes agree across verification, build and run records.",
+      "The build-stage timed_experiments_run=false field describes the earlier build step; the later run manifest records actual completed timings."
+    ]
+  },
+  "runtime": {
+    "started_at_utc": "2026-12-16T06:30:46.083095+00:00",
+    "finished_at_utc": "2026-12-16T06:33:09.051999+00:00",
+    "exit_code": 0,
+    "invocations": [
+      {
+        "dataset": "ocean-ii",
+        "started_at_utc": "2026-12-16T06:30:48.735679+00:00",
+        "result_csv": "ocean-ii-linux-trials.csv",
+        "finished_at_utc": "2026-12-16T06:31:37.876264+00:00",
+        "status": "completed"
+      },
+      {
+        "dataset": "citi-bike",
+        "started_at_utc": "2026-12-16T06:31:37.879840+00:00",
+        "result_csv": "citibike-linux-trials.csv",
+        "finished_at_utc": "2026-12-16T06:33:08.724699+00:00",
+        "status": "completed"
+      }
+    ],
+    "log_checks": {
+      "redis-citi-bike-rotated.log": {
+        "startups": 18,
+        "ready": 18,
+        "normal_exits": 18,
+        "modules_loaded": {
+          "timeseries-replay-packed.so": 6,
+          "timeseries-replay-rotated.so": 6,
+          "timeseries-replay-slotted.so": 6
+        },
+        "notices": {
+          "WARNING Memory overcommit must be enabled! Without it, a background save or replication may fail under low memory condition. Being disabled, it can also cause failures without low memory condition, see https://github.com/jemalloc/jemalloc/issues/1328. To fix this issue add 'vm.overcommit_memory = 1' to /etc/sysctl.conf and then reboot or run the command 'sysctl vm.overcommit_memory=1' for this to take effect.": 18,
+          "WARNING: Redis does not require authentication. Redis will accept connections from any local client.": 18
+        }
+      },
+      "redis-ocean-ii-rotated.log": {
+        "startups": 18,
+        "ready": 18,
+        "normal_exits": 18,
+        "modules_loaded": {
+          "timeseries-replay-packed.so": 6,
+          "timeseries-replay-rotated.so": 6,
+          "timeseries-replay-slotted.so": 6
+        },
+        "notices": {
+          "WARNING Memory overcommit must be enabled! Without it, a background save or replication may fail under low memory condition. Being disabled, it can also cause failures without low memory condition, see https://github.com/jemalloc/jemalloc/issues/1328. To fix this issue add 'vm.overcommit_memory = 1' to /etc/sysctl.conf and then reboot or run the command 'sysctl vm.overcommit_memory=1' for this to take effect.": 18,
+          "WARNING: Redis does not require authentication. Redis will accept connections from any local client.": 18
+        }
+      }
+    }
+  },
+  "aggregate_environment": {
+    "snapshot_wall_seconds": 140.321451,
+    "proc_stat_clock_ticks_per_second": 100,
+    "proc_stat_delta_ticks": {
+      "user": 12618,
+      "nice": 0,
+      "system": 920,
+      "idle": 98101,
+      "iowait": 4,
+      "irq": 0,
+      "softirq": 2,
+      "steal": 0,
+      "guest": 0,
+      "guest_nice": 0
+    },
+    "cpu_busy_seconds": 135.4,
+    "cpu_idle_seconds": 981.01,
+    "cpu_iowait_seconds": 0.04,
+    "cpu_steal_seconds": 0.0,
+    "cgroup_deltas": [
+      {
+        "depth": 0,
+        "cpu_max_before": "max 100000",
+        "cpu_max_after": "max 100000",
+        "usage_cpu_seconds": 133.891661,
+        "nr_throttled_delta": 0,
+        "throttled_usec_delta": 0
+      },
+      {
+        "depth": 1,
+        "cpu_max_before": "max 100000",
+        "cpu_max_after": "max 100000",
+        "usage_cpu_seconds": 133.89795,
+        "nr_throttled_delta": 0,
+        "throttled_usec_delta": 0
+      },
+      {
+        "depth": 2,
+        "cpu_max_before": "max 100000",
+        "cpu_max_after": "max 100000",
+        "usage_cpu_seconds": 133.923321,
+        "nr_throttled_delta": 0,
+        "throttled_usec_delta": 0
+      },
+      {
+        "depth": 3,
+        "cpu_max_before": "max 100000",
+        "cpu_max_after": "max 100000",
+        "usage_cpu_seconds": 133.923322,
+        "nr_throttled_delta": 0,
+        "throttled_usec_delta": 0
+      },
+      {
+        "depth": 4,
+        "cpu_max_before": {
+          "error": "FileNotFoundError",
+          "errno": 2
+        },
+        "cpu_max_after": {
+          "error": "FileNotFoundError",
+          "errno": 2
+        },
+        "usage_cpu_seconds": 135.384,
+        "nr_throttled_delta": 0,
+        "throttled_usec_delta": 0
+      }
+    ],
+    "load_average_before": [
+      0.1025390625,
+      0.1513671875,
+      0.287109375
+    ],
+    "load_average_after": [
+      0.8388671875,
+      0.4140625,
+      0.3671875
+    ],
+    "swap_used_before": 0,
+    "swap_used_after": 0,
+    "available_memory_before": 32089522176,
+    "available_memory_after": 32086249472,
+    "interpretation": "No evidence of quota throttling, steal, swapping or substantial CPU use outside the current cgroup. These are aggregate observations, not per-trial interference or frequency measurements."
+  },
+  "material_caveats": [
+    "Frequency scaling and turbo were enabled; client and Redis inherited CPUs 0-7 without separate pinning or CPU isolation. Exact per-trial placement, frequency and thermal state were not captured.",
+    "Two slotted observations have visibly different speeds: Ocean II trial 2 is faster, and Citi Bike trial 5 is slower. Server means change too; these are not exclusively client-throughput anomalies. No captured cause justifies removing them.",
+    "Citi Bike paired mixed-query differences can reflect query-window seeds, allocation and chunk history. This run does not reproduce the common-scratch intervention on Linux.",
+    "Only the named 256 KiB cases are validated on this additional configuration. This does not isolate CPU architecture from OS/compiler/allocator effects."
+  ],
+  "outlier_examples": [
+    {
+      "case": "Ocean II writes",
+      "layout": "slotted",
+      "trial": 2,
+      "commands_per_second_approx": 109500,
+      "mean_server_us_per_write_approx": 4.803,
+      "comment": "Other slotted trials are about 80.3-84.0 thousand commands/s and 5.71-6.07 us/write."
+    },
+    {
+      "case": "Citi Bike writes and R10",
+      "layout": "slotted",
+      "trial": 5,
+      "write_only_commands_per_second_approx": 88260,
+      "write_only_add_us_approx": 4.76,
+      "mixed_add_us_approx": 5.14,
+      "comment": "Included in the six-trial summary; the cause was not measured."
+    }
+  ]
+}

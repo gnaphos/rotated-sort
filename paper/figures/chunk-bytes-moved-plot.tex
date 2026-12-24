@@ -1,4 +1,4 @@
-\begin{figure}[H]
+\begin{figure*}[t]
 \centering
 \begin{tikzpicture}
 \begin{groupplot}[
@@ -28,4 +28,5 @@
 \pgfplotslegendfromname{bytesMovedLegend}
 \caption{Logical bytes moved by one historical insert into a preallocated chunk. Both axes use logarithmic scales. Each curve represents both prefill histories, which produced the same counts. Depth zero is the append control, which relocates zero bytes.}
 \label{fig:bytes-moved}
-\end{figure}
+\Description{Logarithmic plots compare logical bytes relocated at each insertion depth. Packed and slotted movement grows linearly with depth; rotation has changes at block boundaries.}
+\end{figure*}

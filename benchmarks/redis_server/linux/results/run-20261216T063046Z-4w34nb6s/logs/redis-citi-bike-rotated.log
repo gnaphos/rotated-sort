@@ -1,0 +1,594 @@
+1049245:C 16 Dec 2026 06:31:39.067 # WARNING Memory overcommit must be enabled! Without it, a background save or replication may fail under low memory condition. Being disabled, it can also cause failures without low memory condition, see https://github.com/jemalloc/jemalloc/issues/1328. To fix this issue add 'vm.overcommit_memory = 1' to /etc/sysctl.conf and then reboot or run the command 'sysctl vm.overcommit_memory=1' for this to take effect.
+1049245:C 16 Dec 2026 06:31:39.067 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+1049245:C 16 Dec 2026 06:31:39.067 * Redis version=8.10.1, bits=64, commit=3399357e, modified=0, pid=1049245, just started
+1049245:C 16 Dec 2026 06:31:39.067 * Configuration loaded
+1049245:M 16 Dec 2026 06:31:39.067 * Increased maximum number of open files to 10032 (it was originally set to 1024).
+1049245:M 16 Dec 2026 06:31:39.067 * monotonic clock: POSIX clock_gettime
+1049245:M 16 Dec 2026 06:31:39.069 * Running mode=standalone, port=0.
+1049245:M 16 Dec 2026 06:31:39.072 * <timeseries> RedisTimeSeries version 81000, git_sha=66f6f219913c1fdc6a6669ca839ea06313fb9ba1
+1049245:M 16 Dec 2026 06:31:39.073 * <timeseries> Redis version found by RedisTimeSeries : 8.10.1 - oss
+1049245:M 16 Dec 2026 06:31:39.073 * <timeseries> Registering configuration options: [
+1049245:M 16 Dec 2026 06:31:39.073 * <timeseries> 	{ ts-compaction-policy   :              }
+1049245:M 16 Dec 2026 06:31:39.073 * <timeseries> 	{ ts-num-threads         :            3 }
+1049245:M 16 Dec 2026 06:31:39.073 * <timeseries> 	{ ts-libmr-protocol      :     INTERNAL }
+1049245:M 16 Dec 2026 06:31:39.073 * <timeseries> 	{ ts-retention-policy    :            0 }
+1049245:M 16 Dec 2026 06:31:39.073 * <timeseries> 	{ ts-duplicate-policy    :        block }
+1049245:M 16 Dec 2026 06:31:39.073 * <timeseries> 	{ ts-chunk-size-bytes    :         4096 }
+1049245:M 16 Dec 2026 06:31:39.073 * <timeseries> 	{ ts-encoding            :   compressed }
+1049245:M 16 Dec 2026 06:31:39.073 * <timeseries> 	{ ts-ignore-max-time-diff:            0 }
+1049245:M 16 Dec 2026 06:31:39.073 * <timeseries> 	{ ts-ignore-max-val-diff :     0.000000 }
+1049245:M 16 Dec 2026 06:31:39.073 * <timeseries> 	{ ts-topology-events     :         true }
+1049245:M 16 Dec 2026 06:31:39.073 * <timeseries> ]
+1049245:M 16 Dec 2026 06:31:39.073 * <timeseries> Detected redis oss (cluster-enabled=no)
+1049245:M 16 Dec 2026 06:31:39.073 * <timeseries> Subscribe to ASM events
+1049245:M 16 Dec 2026 06:31:39.073 * <timeseries> Subscribe to topology changes events
+1049245:M 16 Dec 2026 06:31:39.073 * <timeseries> Enabled diskless replication
+1049245:M 16 Dec 2026 06:31:39.073 * Module 'timeseries' loaded from /home/rwong2020/rls-linux/modules/timing/timeseries-replay-packed.so
+1049245:M 16 Dec 2026 06:31:39.073 * Server initialized
+1049245:M 16 Dec 2026 06:31:39.073 * Ready to accept connections unix
+1049245:M 16 Dec 2026 06:31:39.073 # WARNING: Redis does not require authentication. Redis will accept connections from any local client.
+1049245:signal-handler (1797402703) Received SIGTERM scheduling shutdown...
+1049245:M 16 Dec 2026 06:31:43.567 * User requested shutdown...
+1049245:M 16 Dec 2026 06:31:43.567 * Removing the unix socket file.
+1049245:M 16 Dec 2026 06:31:43.567 # Redis is now ready to exit, bye bye...
+1049251:C 16 Dec 2026 06:31:43.616 # WARNING Memory overcommit must be enabled! Without it, a background save or replication may fail under low memory condition. Being disabled, it can also cause failures without low memory condition, see https://github.com/jemalloc/jemalloc/issues/1328. To fix this issue add 'vm.overcommit_memory = 1' to /etc/sysctl.conf and then reboot or run the command 'sysctl vm.overcommit_memory=1' for this to take effect.
+1049251:C 16 Dec 2026 06:31:43.616 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+1049251:C 16 Dec 2026 06:31:43.616 * Redis version=8.10.1, bits=64, commit=3399357e, modified=0, pid=1049251, just started
+1049251:C 16 Dec 2026 06:31:43.616 * Configuration loaded
+1049251:M 16 Dec 2026 06:31:43.617 * Increased maximum number of open files to 10032 (it was originally set to 1024).
+1049251:M 16 Dec 2026 06:31:43.617 * monotonic clock: POSIX clock_gettime
+1049251:M 16 Dec 2026 06:31:43.618 * Running mode=standalone, port=0.
+1049251:M 16 Dec 2026 06:31:43.621 * <timeseries> RedisTimeSeries version 81000, git_sha=66f6f219913c1fdc6a6669ca839ea06313fb9ba1
+1049251:M 16 Dec 2026 06:31:43.622 * <timeseries> Redis version found by RedisTimeSeries : 8.10.1 - oss
+1049251:M 16 Dec 2026 06:31:43.622 * <timeseries> Registering configuration options: [
+1049251:M 16 Dec 2026 06:31:43.622 * <timeseries> 	{ ts-compaction-policy   :              }
+1049251:M 16 Dec 2026 06:31:43.622 * <timeseries> 	{ ts-num-threads         :            3 }
+1049251:M 16 Dec 2026 06:31:43.622 * <timeseries> 	{ ts-libmr-protocol      :     INTERNAL }
+1049251:M 16 Dec 2026 06:31:43.622 * <timeseries> 	{ ts-retention-policy    :            0 }
+1049251:M 16 Dec 2026 06:31:43.622 * <timeseries> 	{ ts-duplicate-policy    :        block }
+1049251:M 16 Dec 2026 06:31:43.622 * <timeseries> 	{ ts-chunk-size-bytes    :         4096 }
+1049251:M 16 Dec 2026 06:31:43.622 * <timeseries> 	{ ts-encoding            :   compressed }
+1049251:M 16 Dec 2026 06:31:43.622 * <timeseries> 	{ ts-ignore-max-time-diff:            0 }
+1049251:M 16 Dec 2026 06:31:43.622 * <timeseries> 	{ ts-ignore-max-val-diff :     0.000000 }
+1049251:M 16 Dec 2026 06:31:43.622 * <timeseries> 	{ ts-topology-events     :         true }
+1049251:M 16 Dec 2026 06:31:43.622 * <timeseries> ]
+1049251:M 16 Dec 2026 06:31:43.622 * <timeseries> Detected redis oss (cluster-enabled=no)
+1049251:M 16 Dec 2026 06:31:43.622 * <timeseries> Subscribe to ASM events
+1049251:M 16 Dec 2026 06:31:43.622 * <timeseries> Subscribe to topology changes events
+1049251:M 16 Dec 2026 06:31:43.622 * <timeseries> Enabled diskless replication
+1049251:M 16 Dec 2026 06:31:43.622 * Module 'timeseries' loaded from /home/rwong2020/rls-linux/modules/timing/timeseries-replay-rotated.so
+1049251:M 16 Dec 2026 06:31:43.622 * Server initialized
+1049251:M 16 Dec 2026 06:31:43.622 * Ready to accept connections unix
+1049251:M 16 Dec 2026 06:31:43.622 # WARNING: Redis does not require authentication. Redis will accept connections from any local client.
+1049251:signal-handler (1797402708) Received SIGTERM scheduling shutdown...
+1049251:M 16 Dec 2026 06:31:48.325 * User requested shutdown...
+1049251:M 16 Dec 2026 06:31:48.326 * Removing the unix socket file.
+1049251:M 16 Dec 2026 06:31:48.326 # Redis is now ready to exit, bye bye...
+1049257:C 16 Dec 2026 06:31:48.359 # WARNING Memory overcommit must be enabled! Without it, a background save or replication may fail under low memory condition. Being disabled, it can also cause failures without low memory condition, see https://github.com/jemalloc/jemalloc/issues/1328. To fix this issue add 'vm.overcommit_memory = 1' to /etc/sysctl.conf and then reboot or run the command 'sysctl vm.overcommit_memory=1' for this to take effect.
+1049257:C 16 Dec 2026 06:31:48.359 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+1049257:C 16 Dec 2026 06:31:48.359 * Redis version=8.10.1, bits=64, commit=3399357e, modified=0, pid=1049257, just started
+1049257:C 16 Dec 2026 06:31:48.359 * Configuration loaded
+1049257:M 16 Dec 2026 06:31:48.359 * Increased maximum number of open files to 10032 (it was originally set to 1024).
+1049257:M 16 Dec 2026 06:31:48.359 * monotonic clock: POSIX clock_gettime
+1049257:M 16 Dec 2026 06:31:48.361 * Running mode=standalone, port=0.
+1049257:M 16 Dec 2026 06:31:48.365 * <timeseries> RedisTimeSeries version 81000, git_sha=66f6f219913c1fdc6a6669ca839ea06313fb9ba1
+1049257:M 16 Dec 2026 06:31:48.365 * <timeseries> Redis version found by RedisTimeSeries : 8.10.1 - oss
+1049257:M 16 Dec 2026 06:31:48.365 * <timeseries> Registering configuration options: [
+1049257:M 16 Dec 2026 06:31:48.365 * <timeseries> 	{ ts-compaction-policy   :              }
+1049257:M 16 Dec 2026 06:31:48.365 * <timeseries> 	{ ts-num-threads         :            3 }
+1049257:M 16 Dec 2026 06:31:48.365 * <timeseries> 	{ ts-libmr-protocol      :     INTERNAL }
+1049257:M 16 Dec 2026 06:31:48.365 * <timeseries> 	{ ts-retention-policy    :            0 }
+1049257:M 16 Dec 2026 06:31:48.365 * <timeseries> 	{ ts-duplicate-policy    :        block }
+1049257:M 16 Dec 2026 06:31:48.365 * <timeseries> 	{ ts-chunk-size-bytes    :         4096 }
+1049257:M 16 Dec 2026 06:31:48.365 * <timeseries> 	{ ts-encoding            :   compressed }
+1049257:M 16 Dec 2026 06:31:48.365 * <timeseries> 	{ ts-ignore-max-time-diff:            0 }
+1049257:M 16 Dec 2026 06:31:48.365 * <timeseries> 	{ ts-ignore-max-val-diff :     0.000000 }
+1049257:M 16 Dec 2026 06:31:48.365 * <timeseries> 	{ ts-topology-events     :         true }
+1049257:M 16 Dec 2026 06:31:48.365 * <timeseries> ]
+1049257:M 16 Dec 2026 06:31:48.365 * <timeseries> Detected redis oss (cluster-enabled=no)
+1049257:M 16 Dec 2026 06:31:48.365 * <timeseries> Subscribe to ASM events
+1049257:M 16 Dec 2026 06:31:48.365 * <timeseries> Subscribe to topology changes events
+1049257:M 16 Dec 2026 06:31:48.365 * <timeseries> Enabled diskless replication
+1049257:M 16 Dec 2026 06:31:48.365 * Module 'timeseries' loaded from /home/rwong2020/rls-linux/modules/timing/timeseries-replay-slotted.so
+1049257:M 16 Dec 2026 06:31:48.366 * Server initialized
+1049257:M 16 Dec 2026 06:31:48.366 * Ready to accept connections unix
+1049257:M 16 Dec 2026 06:31:48.366 # WARNING: Redis does not require authentication. Redis will accept connections from any local client.
+1049257:signal-handler (1797402712) Received SIGTERM scheduling shutdown...
+1049257:M 16 Dec 2026 06:31:52.969 * User requested shutdown...
+1049257:M 16 Dec 2026 06:31:52.969 * Removing the unix socket file.
+1049257:M 16 Dec 2026 06:31:52.969 # Redis is now ready to exit, bye bye...
+1049263:C 16 Dec 2026 06:31:54.198 # WARNING Memory overcommit must be enabled! Without it, a background save or replication may fail under low memory condition. Being disabled, it can also cause failures without low memory condition, see https://github.com/jemalloc/jemalloc/issues/1328. To fix this issue add 'vm.overcommit_memory = 1' to /etc/sysctl.conf and then reboot or run the command 'sysctl vm.overcommit_memory=1' for this to take effect.
+1049263:C 16 Dec 2026 06:31:54.198 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+1049263:C 16 Dec 2026 06:31:54.198 * Redis version=8.10.1, bits=64, commit=3399357e, modified=0, pid=1049263, just started
+1049263:C 16 Dec 2026 06:31:54.198 * Configuration loaded
+1049263:M 16 Dec 2026 06:31:54.199 * Increased maximum number of open files to 10032 (it was originally set to 1024).
+1049263:M 16 Dec 2026 06:31:54.199 * monotonic clock: POSIX clock_gettime
+1049263:M 16 Dec 2026 06:31:54.200 * Running mode=standalone, port=0.
+1049263:M 16 Dec 2026 06:31:54.204 * <timeseries> RedisTimeSeries version 81000, git_sha=66f6f219913c1fdc6a6669ca839ea06313fb9ba1
+1049263:M 16 Dec 2026 06:31:54.204 * <timeseries> Redis version found by RedisTimeSeries : 8.10.1 - oss
+1049263:M 16 Dec 2026 06:31:54.204 * <timeseries> Registering configuration options: [
+1049263:M 16 Dec 2026 06:31:54.204 * <timeseries> 	{ ts-compaction-policy   :              }
+1049263:M 16 Dec 2026 06:31:54.204 * <timeseries> 	{ ts-num-threads         :            3 }
+1049263:M 16 Dec 2026 06:31:54.204 * <timeseries> 	{ ts-libmr-protocol      :     INTERNAL }
+1049263:M 16 Dec 2026 06:31:54.204 * <timeseries> 	{ ts-retention-policy    :            0 }
+1049263:M 16 Dec 2026 06:31:54.204 * <timeseries> 	{ ts-duplicate-policy    :        block }
+1049263:M 16 Dec 2026 06:31:54.204 * <timeseries> 	{ ts-chunk-size-bytes    :         4096 }
+1049263:M 16 Dec 2026 06:31:54.204 * <timeseries> 	{ ts-encoding            :   compressed }
+1049263:M 16 Dec 2026 06:31:54.204 * <timeseries> 	{ ts-ignore-max-time-diff:            0 }
+1049263:M 16 Dec 2026 06:31:54.204 * <timeseries> 	{ ts-ignore-max-val-diff :     0.000000 }
+1049263:M 16 Dec 2026 06:31:54.204 * <timeseries> 	{ ts-topology-events     :         true }
+1049263:M 16 Dec 2026 06:31:54.204 * <timeseries> ]
+1049263:M 16 Dec 2026 06:31:54.204 * <timeseries> Detected redis oss (cluster-enabled=no)
+1049263:M 16 Dec 2026 06:31:54.205 * <timeseries> Subscribe to ASM events
+1049263:M 16 Dec 2026 06:31:54.205 * <timeseries> Subscribe to topology changes events
+1049263:M 16 Dec 2026 06:31:54.205 * <timeseries> Enabled diskless replication
+1049263:M 16 Dec 2026 06:31:54.205 * Module 'timeseries' loaded from /home/rwong2020/rls-linux/modules/timing/timeseries-replay-rotated.so
+1049263:M 16 Dec 2026 06:31:54.205 * Server initialized
+1049263:M 16 Dec 2026 06:31:54.205 * Ready to accept connections unix
+1049263:M 16 Dec 2026 06:31:54.205 # WARNING: Redis does not require authentication. Redis will accept connections from any local client.
+1049263:signal-handler (1797402718) Received SIGTERM scheduling shutdown...
+1049263:M 16 Dec 2026 06:31:58.686 * User requested shutdown...
+1049263:M 16 Dec 2026 06:31:58.686 * Removing the unix socket file.
+1049263:M 16 Dec 2026 06:31:58.686 # Redis is now ready to exit, bye bye...
+1049269:C 16 Dec 2026 06:31:58.734 # WARNING Memory overcommit must be enabled! Without it, a background save or replication may fail under low memory condition. Being disabled, it can also cause failures without low memory condition, see https://github.com/jemalloc/jemalloc/issues/1328. To fix this issue add 'vm.overcommit_memory = 1' to /etc/sysctl.conf and then reboot or run the command 'sysctl vm.overcommit_memory=1' for this to take effect.
+1049269:C 16 Dec 2026 06:31:58.734 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+1049269:C 16 Dec 2026 06:31:58.734 * Redis version=8.10.1, bits=64, commit=3399357e, modified=0, pid=1049269, just started
+1049269:C 16 Dec 2026 06:31:58.734 * Configuration loaded
+1049269:M 16 Dec 2026 06:31:58.735 * Increased maximum number of open files to 10032 (it was originally set to 1024).
+1049269:M 16 Dec 2026 06:31:58.735 * monotonic clock: POSIX clock_gettime
+1049269:M 16 Dec 2026 06:31:58.736 * Running mode=standalone, port=0.
+1049269:M 16 Dec 2026 06:31:58.740 * <timeseries> RedisTimeSeries version 81000, git_sha=66f6f219913c1fdc6a6669ca839ea06313fb9ba1
+1049269:M 16 Dec 2026 06:31:58.740 * <timeseries> Redis version found by RedisTimeSeries : 8.10.1 - oss
+1049269:M 16 Dec 2026 06:31:58.740 * <timeseries> Registering configuration options: [
+1049269:M 16 Dec 2026 06:31:58.740 * <timeseries> 	{ ts-compaction-policy   :              }
+1049269:M 16 Dec 2026 06:31:58.740 * <timeseries> 	{ ts-num-threads         :            3 }
+1049269:M 16 Dec 2026 06:31:58.740 * <timeseries> 	{ ts-libmr-protocol      :     INTERNAL }
+1049269:M 16 Dec 2026 06:31:58.740 * <timeseries> 	{ ts-retention-policy    :            0 }
+1049269:M 16 Dec 2026 06:31:58.740 * <timeseries> 	{ ts-duplicate-policy    :        block }
+1049269:M 16 Dec 2026 06:31:58.740 * <timeseries> 	{ ts-chunk-size-bytes    :         4096 }
+1049269:M 16 Dec 2026 06:31:58.740 * <timeseries> 	{ ts-encoding            :   compressed }
+1049269:M 16 Dec 2026 06:31:58.740 * <timeseries> 	{ ts-ignore-max-time-diff:            0 }
+1049269:M 16 Dec 2026 06:31:58.740 * <timeseries> 	{ ts-ignore-max-val-diff :     0.000000 }
+1049269:M 16 Dec 2026 06:31:58.740 * <timeseries> 	{ ts-topology-events     :         true }
+1049269:M 16 Dec 2026 06:31:58.740 * <timeseries> ]
+1049269:M 16 Dec 2026 06:31:58.741 * <timeseries> Detected redis oss (cluster-enabled=no)
+1049269:M 16 Dec 2026 06:31:58.741 * <timeseries> Subscribe to ASM events
+1049269:M 16 Dec 2026 06:31:58.741 * <timeseries> Subscribe to topology changes events
+1049269:M 16 Dec 2026 06:31:58.741 * <timeseries> Enabled diskless replication
+1049269:M 16 Dec 2026 06:31:58.741 * Module 'timeseries' loaded from /home/rwong2020/rls-linux/modules/timing/timeseries-replay-slotted.so
+1049269:M 16 Dec 2026 06:31:58.741 * Server initialized
+1049269:M 16 Dec 2026 06:31:58.741 * Ready to accept connections unix
+1049269:M 16 Dec 2026 06:31:58.741 # WARNING: Redis does not require authentication. Redis will accept connections from any local client.
+1049269:signal-handler (1797402723) Received SIGTERM scheduling shutdown...
+1049269:M 16 Dec 2026 06:32:03.405 * User requested shutdown...
+1049269:M 16 Dec 2026 06:32:03.406 * Removing the unix socket file.
+1049269:M 16 Dec 2026 06:32:03.406 # Redis is now ready to exit, bye bye...
+1049275:C 16 Dec 2026 06:32:03.432 # WARNING Memory overcommit must be enabled! Without it, a background save or replication may fail under low memory condition. Being disabled, it can also cause failures without low memory condition, see https://github.com/jemalloc/jemalloc/issues/1328. To fix this issue add 'vm.overcommit_memory = 1' to /etc/sysctl.conf and then reboot or run the command 'sysctl vm.overcommit_memory=1' for this to take effect.
+1049275:C 16 Dec 2026 06:32:03.432 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+1049275:C 16 Dec 2026 06:32:03.432 * Redis version=8.10.1, bits=64, commit=3399357e, modified=0, pid=1049275, just started
+1049275:C 16 Dec 2026 06:32:03.432 * Configuration loaded
+1049275:M 16 Dec 2026 06:32:03.432 * Increased maximum number of open files to 10032 (it was originally set to 1024).
+1049275:M 16 Dec 2026 06:32:03.432 * monotonic clock: POSIX clock_gettime
+1049275:M 16 Dec 2026 06:32:03.434 * Running mode=standalone, port=0.
+1049275:M 16 Dec 2026 06:32:03.438 * <timeseries> RedisTimeSeries version 81000, git_sha=66f6f219913c1fdc6a6669ca839ea06313fb9ba1
+1049275:M 16 Dec 2026 06:32:03.438 * <timeseries> Redis version found by RedisTimeSeries : 8.10.1 - oss
+1049275:M 16 Dec 2026 06:32:03.438 * <timeseries> Registering configuration options: [
+1049275:M 16 Dec 2026 06:32:03.438 * <timeseries> 	{ ts-compaction-policy   :              }
+1049275:M 16 Dec 2026 06:32:03.438 * <timeseries> 	{ ts-num-threads         :            3 }
+1049275:M 16 Dec 2026 06:32:03.438 * <timeseries> 	{ ts-libmr-protocol      :     INTERNAL }
+1049275:M 16 Dec 2026 06:32:03.438 * <timeseries> 	{ ts-retention-policy    :            0 }
+1049275:M 16 Dec 2026 06:32:03.438 * <timeseries> 	{ ts-duplicate-policy    :        block }
+1049275:M 16 Dec 2026 06:32:03.438 * <timeseries> 	{ ts-chunk-size-bytes    :         4096 }
+1049275:M 16 Dec 2026 06:32:03.438 * <timeseries> 	{ ts-encoding            :   compressed }
+1049275:M 16 Dec 2026 06:32:03.438 * <timeseries> 	{ ts-ignore-max-time-diff:            0 }
+1049275:M 16 Dec 2026 06:32:03.438 * <timeseries> 	{ ts-ignore-max-val-diff :     0.000000 }
+1049275:M 16 Dec 2026 06:32:03.438 * <timeseries> 	{ ts-topology-events     :         true }
+1049275:M 16 Dec 2026 06:32:03.438 * <timeseries> ]
+1049275:M 16 Dec 2026 06:32:03.438 * <timeseries> Detected redis oss (cluster-enabled=no)
+1049275:M 16 Dec 2026 06:32:03.438 * <timeseries> Subscribe to ASM events
+1049275:M 16 Dec 2026 06:32:03.438 * <timeseries> Subscribe to topology changes events
+1049275:M 16 Dec 2026 06:32:03.438 * <timeseries> Enabled diskless replication
+1049275:M 16 Dec 2026 06:32:03.438 * Module 'timeseries' loaded from /home/rwong2020/rls-linux/modules/timing/timeseries-replay-packed.so
+1049275:M 16 Dec 2026 06:32:03.439 * Server initialized
+1049275:M 16 Dec 2026 06:32:03.439 * Ready to accept connections unix
+1049275:M 16 Dec 2026 06:32:03.439 # WARNING: Redis does not require authentication. Redis will accept connections from any local client.
+1049275:signal-handler (1797402728) Received SIGTERM scheduling shutdown...
+1049275:M 16 Dec 2026 06:32:08.225 * User requested shutdown...
+1049275:M 16 Dec 2026 06:32:08.225 * Removing the unix socket file.
+1049275:M 16 Dec 2026 06:32:08.225 # Redis is now ready to exit, bye bye...
+1049281:C 16 Dec 2026 06:32:09.480 # WARNING Memory overcommit must be enabled! Without it, a background save or replication may fail under low memory condition. Being disabled, it can also cause failures without low memory condition, see https://github.com/jemalloc/jemalloc/issues/1328. To fix this issue add 'vm.overcommit_memory = 1' to /etc/sysctl.conf and then reboot or run the command 'sysctl vm.overcommit_memory=1' for this to take effect.
+1049281:C 16 Dec 2026 06:32:09.481 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+1049281:C 16 Dec 2026 06:32:09.481 * Redis version=8.10.1, bits=64, commit=3399357e, modified=0, pid=1049281, just started
+1049281:C 16 Dec 2026 06:32:09.481 * Configuration loaded
+1049281:M 16 Dec 2026 06:32:09.481 * Increased maximum number of open files to 10032 (it was originally set to 1024).
+1049281:M 16 Dec 2026 06:32:09.481 * monotonic clock: POSIX clock_gettime
+1049281:M 16 Dec 2026 06:32:09.483 * Running mode=standalone, port=0.
+1049281:M 16 Dec 2026 06:32:09.486 * <timeseries> RedisTimeSeries version 81000, git_sha=66f6f219913c1fdc6a6669ca839ea06313fb9ba1
+1049281:M 16 Dec 2026 06:32:09.486 * <timeseries> Redis version found by RedisTimeSeries : 8.10.1 - oss
+1049281:M 16 Dec 2026 06:32:09.486 * <timeseries> Registering configuration options: [
+1049281:M 16 Dec 2026 06:32:09.486 * <timeseries> 	{ ts-compaction-policy   :              }
+1049281:M 16 Dec 2026 06:32:09.486 * <timeseries> 	{ ts-num-threads         :            3 }
+1049281:M 16 Dec 2026 06:32:09.486 * <timeseries> 	{ ts-libmr-protocol      :     INTERNAL }
+1049281:M 16 Dec 2026 06:32:09.486 * <timeseries> 	{ ts-retention-policy    :            0 }
+1049281:M 16 Dec 2026 06:32:09.486 * <timeseries> 	{ ts-duplicate-policy    :        block }
+1049281:M 16 Dec 2026 06:32:09.486 * <timeseries> 	{ ts-chunk-size-bytes    :         4096 }
+1049281:M 16 Dec 2026 06:32:09.486 * <timeseries> 	{ ts-encoding            :   compressed }
+1049281:M 16 Dec 2026 06:32:09.486 * <timeseries> 	{ ts-ignore-max-time-diff:            0 }
+1049281:M 16 Dec 2026 06:32:09.486 * <timeseries> 	{ ts-ignore-max-val-diff :     0.000000 }
+1049281:M 16 Dec 2026 06:32:09.486 * <timeseries> 	{ ts-topology-events     :         true }
+1049281:M 16 Dec 2026 06:32:09.486 * <timeseries> ]
+1049281:M 16 Dec 2026 06:32:09.487 * <timeseries> Detected redis oss (cluster-enabled=no)
+1049281:M 16 Dec 2026 06:32:09.487 * <timeseries> Subscribe to ASM events
+1049281:M 16 Dec 2026 06:32:09.487 * <timeseries> Subscribe to topology changes events
+1049281:M 16 Dec 2026 06:32:09.487 * <timeseries> Enabled diskless replication
+1049281:M 16 Dec 2026 06:32:09.487 * Module 'timeseries' loaded from /home/rwong2020/rls-linux/modules/timing/timeseries-replay-slotted.so
+1049281:M 16 Dec 2026 06:32:09.487 * Server initialized
+1049281:M 16 Dec 2026 06:32:09.487 * Ready to accept connections unix
+1049281:M 16 Dec 2026 06:32:09.487 # WARNING: Redis does not require authentication. Redis will accept connections from any local client.
+1049281:signal-handler (1797402733) Received SIGTERM scheduling shutdown...
+1049281:M 16 Dec 2026 06:32:13.980 * User requested shutdown...
+1049281:M 16 Dec 2026 06:32:13.980 * Removing the unix socket file.
+1049281:M 16 Dec 2026 06:32:13.980 # Redis is now ready to exit, bye bye...
+1049287:C 16 Dec 2026 06:32:14.024 # WARNING Memory overcommit must be enabled! Without it, a background save or replication may fail under low memory condition. Being disabled, it can also cause failures without low memory condition, see https://github.com/jemalloc/jemalloc/issues/1328. To fix this issue add 'vm.overcommit_memory = 1' to /etc/sysctl.conf and then reboot or run the command 'sysctl vm.overcommit_memory=1' for this to take effect.
+1049287:C 16 Dec 2026 06:32:14.024 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+1049287:C 16 Dec 2026 06:32:14.024 * Redis version=8.10.1, bits=64, commit=3399357e, modified=0, pid=1049287, just started
+1049287:C 16 Dec 2026 06:32:14.024 * Configuration loaded
+1049287:M 16 Dec 2026 06:32:14.025 * Increased maximum number of open files to 10032 (it was originally set to 1024).
+1049287:M 16 Dec 2026 06:32:14.025 * monotonic clock: POSIX clock_gettime
+1049287:M 16 Dec 2026 06:32:14.027 * Running mode=standalone, port=0.
+1049287:M 16 Dec 2026 06:32:14.030 * <timeseries> RedisTimeSeries version 81000, git_sha=66f6f219913c1fdc6a6669ca839ea06313fb9ba1
+1049287:M 16 Dec 2026 06:32:14.030 * <timeseries> Redis version found by RedisTimeSeries : 8.10.1 - oss
+1049287:M 16 Dec 2026 06:32:14.030 * <timeseries> Registering configuration options: [
+1049287:M 16 Dec 2026 06:32:14.030 * <timeseries> 	{ ts-compaction-policy   :              }
+1049287:M 16 Dec 2026 06:32:14.030 * <timeseries> 	{ ts-num-threads         :            3 }
+1049287:M 16 Dec 2026 06:32:14.030 * <timeseries> 	{ ts-libmr-protocol      :     INTERNAL }
+1049287:M 16 Dec 2026 06:32:14.030 * <timeseries> 	{ ts-retention-policy    :            0 }
+1049287:M 16 Dec 2026 06:32:14.030 * <timeseries> 	{ ts-duplicate-policy    :        block }
+1049287:M 16 Dec 2026 06:32:14.030 * <timeseries> 	{ ts-chunk-size-bytes    :         4096 }
+1049287:M 16 Dec 2026 06:32:14.030 * <timeseries> 	{ ts-encoding            :   compressed }
+1049287:M 16 Dec 2026 06:32:14.030 * <timeseries> 	{ ts-ignore-max-time-diff:            0 }
+1049287:M 16 Dec 2026 06:32:14.030 * <timeseries> 	{ ts-ignore-max-val-diff :     0.000000 }
+1049287:M 16 Dec 2026 06:32:14.030 * <timeseries> 	{ ts-topology-events     :         true }
+1049287:M 16 Dec 2026 06:32:14.030 * <timeseries> ]
+1049287:M 16 Dec 2026 06:32:14.030 * <timeseries> Detected redis oss (cluster-enabled=no)
+1049287:M 16 Dec 2026 06:32:14.031 * <timeseries> Subscribe to ASM events
+1049287:M 16 Dec 2026 06:32:14.031 * <timeseries> Subscribe to topology changes events
+1049287:M 16 Dec 2026 06:32:14.031 * <timeseries> Enabled diskless replication
+1049287:M 16 Dec 2026 06:32:14.031 * Module 'timeseries' loaded from /home/rwong2020/rls-linux/modules/timing/timeseries-replay-packed.so
+1049287:M 16 Dec 2026 06:32:14.031 * Server initialized
+1049287:M 16 Dec 2026 06:32:14.031 * Ready to accept connections unix
+1049287:M 16 Dec 2026 06:32:14.031 # WARNING: Redis does not require authentication. Redis will accept connections from any local client.
+1049287:signal-handler (1797402738) Received SIGTERM scheduling shutdown...
+1049287:M 16 Dec 2026 06:32:18.598 * User requested shutdown...
+1049287:M 16 Dec 2026 06:32:18.598 * Removing the unix socket file.
+1049287:M 16 Dec 2026 06:32:18.598 # Redis is now ready to exit, bye bye...
+1049293:C 16 Dec 2026 06:32:18.615 # WARNING Memory overcommit must be enabled! Without it, a background save or replication may fail under low memory condition. Being disabled, it can also cause failures without low memory condition, see https://github.com/jemalloc/jemalloc/issues/1328. To fix this issue add 'vm.overcommit_memory = 1' to /etc/sysctl.conf and then reboot or run the command 'sysctl vm.overcommit_memory=1' for this to take effect.
+1049293:C 16 Dec 2026 06:32:18.615 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+1049293:C 16 Dec 2026 06:32:18.615 * Redis version=8.10.1, bits=64, commit=3399357e, modified=0, pid=1049293, just started
+1049293:C 16 Dec 2026 06:32:18.615 * Configuration loaded
+1049293:M 16 Dec 2026 06:32:18.616 * Increased maximum number of open files to 10032 (it was originally set to 1024).
+1049293:M 16 Dec 2026 06:32:18.616 * monotonic clock: POSIX clock_gettime
+1049293:M 16 Dec 2026 06:32:18.617 * Running mode=standalone, port=0.
+1049293:M 16 Dec 2026 06:32:18.621 * <timeseries> RedisTimeSeries version 81000, git_sha=66f6f219913c1fdc6a6669ca839ea06313fb9ba1
+1049293:M 16 Dec 2026 06:32:18.621 * <timeseries> Redis version found by RedisTimeSeries : 8.10.1 - oss
+1049293:M 16 Dec 2026 06:32:18.621 * <timeseries> Registering configuration options: [
+1049293:M 16 Dec 2026 06:32:18.621 * <timeseries> 	{ ts-compaction-policy   :              }
+1049293:M 16 Dec 2026 06:32:18.621 * <timeseries> 	{ ts-num-threads         :            3 }
+1049293:M 16 Dec 2026 06:32:18.621 * <timeseries> 	{ ts-libmr-protocol      :     INTERNAL }
+1049293:M 16 Dec 2026 06:32:18.621 * <timeseries> 	{ ts-retention-policy    :            0 }
+1049293:M 16 Dec 2026 06:32:18.621 * <timeseries> 	{ ts-duplicate-policy    :        block }
+1049293:M 16 Dec 2026 06:32:18.621 * <timeseries> 	{ ts-chunk-size-bytes    :         4096 }
+1049293:M 16 Dec 2026 06:32:18.621 * <timeseries> 	{ ts-encoding            :   compressed }
+1049293:M 16 Dec 2026 06:32:18.621 * <timeseries> 	{ ts-ignore-max-time-diff:            0 }
+1049293:M 16 Dec 2026 06:32:18.621 * <timeseries> 	{ ts-ignore-max-val-diff :     0.000000 }
+1049293:M 16 Dec 2026 06:32:18.621 * <timeseries> 	{ ts-topology-events     :         true }
+1049293:M 16 Dec 2026 06:32:18.621 * <timeseries> ]
+1049293:M 16 Dec 2026 06:32:18.621 * <timeseries> Detected redis oss (cluster-enabled=no)
+1049293:M 16 Dec 2026 06:32:18.621 * <timeseries> Subscribe to ASM events
+1049293:M 16 Dec 2026 06:32:18.621 * <timeseries> Subscribe to topology changes events
+1049293:M 16 Dec 2026 06:32:18.621 * <timeseries> Enabled diskless replication
+1049293:M 16 Dec 2026 06:32:18.621 * Module 'timeseries' loaded from /home/rwong2020/rls-linux/modules/timing/timeseries-replay-rotated.so
+1049293:M 16 Dec 2026 06:32:18.621 * Server initialized
+1049293:M 16 Dec 2026 06:32:18.622 * Ready to accept connections unix
+1049293:M 16 Dec 2026 06:32:18.622 # WARNING: Redis does not require authentication. Redis will accept connections from any local client.
+1049293:signal-handler (1797402743) Received SIGTERM scheduling shutdown...
+1049293:M 16 Dec 2026 06:32:23.239 * User requested shutdown...
+1049293:M 16 Dec 2026 06:32:23.239 * Removing the unix socket file.
+1049293:M 16 Dec 2026 06:32:23.240 # Redis is now ready to exit, bye bye...
+1049299:C 16 Dec 2026 06:32:24.495 # WARNING Memory overcommit must be enabled! Without it, a background save or replication may fail under low memory condition. Being disabled, it can also cause failures without low memory condition, see https://github.com/jemalloc/jemalloc/issues/1328. To fix this issue add 'vm.overcommit_memory = 1' to /etc/sysctl.conf and then reboot or run the command 'sysctl vm.overcommit_memory=1' for this to take effect.
+1049299:C 16 Dec 2026 06:32:24.495 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+1049299:C 16 Dec 2026 06:32:24.495 * Redis version=8.10.1, bits=64, commit=3399357e, modified=0, pid=1049299, just started
+1049299:C 16 Dec 2026 06:32:24.495 * Configuration loaded
+1049299:M 16 Dec 2026 06:32:24.496 * Increased maximum number of open files to 10032 (it was originally set to 1024).
+1049299:M 16 Dec 2026 06:32:24.496 * monotonic clock: POSIX clock_gettime
+1049299:M 16 Dec 2026 06:32:24.497 * Running mode=standalone, port=0.
+1049299:M 16 Dec 2026 06:32:24.501 * <timeseries> RedisTimeSeries version 81000, git_sha=66f6f219913c1fdc6a6669ca839ea06313fb9ba1
+1049299:M 16 Dec 2026 06:32:24.501 * <timeseries> Redis version found by RedisTimeSeries : 8.10.1 - oss
+1049299:M 16 Dec 2026 06:32:24.501 * <timeseries> Registering configuration options: [
+1049299:M 16 Dec 2026 06:32:24.501 * <timeseries> 	{ ts-compaction-policy   :              }
+1049299:M 16 Dec 2026 06:32:24.501 * <timeseries> 	{ ts-num-threads         :            3 }
+1049299:M 16 Dec 2026 06:32:24.501 * <timeseries> 	{ ts-libmr-protocol      :     INTERNAL }
+1049299:M 16 Dec 2026 06:32:24.501 * <timeseries> 	{ ts-retention-policy    :            0 }
+1049299:M 16 Dec 2026 06:32:24.501 * <timeseries> 	{ ts-duplicate-policy    :        block }
+1049299:M 16 Dec 2026 06:32:24.501 * <timeseries> 	{ ts-chunk-size-bytes    :         4096 }
+1049299:M 16 Dec 2026 06:32:24.501 * <timeseries> 	{ ts-encoding            :   compressed }
+1049299:M 16 Dec 2026 06:32:24.501 * <timeseries> 	{ ts-ignore-max-time-diff:            0 }
+1049299:M 16 Dec 2026 06:32:24.501 * <timeseries> 	{ ts-ignore-max-val-diff :     0.000000 }
+1049299:M 16 Dec 2026 06:32:24.501 * <timeseries> 	{ ts-topology-events     :         true }
+1049299:M 16 Dec 2026 06:32:24.501 * <timeseries> ]
+1049299:M 16 Dec 2026 06:32:24.501 * <timeseries> Detected redis oss (cluster-enabled=no)
+1049299:M 16 Dec 2026 06:32:24.502 * <timeseries> Subscribe to ASM events
+1049299:M 16 Dec 2026 06:32:24.502 * <timeseries> Subscribe to topology changes events
+1049299:M 16 Dec 2026 06:32:24.502 * <timeseries> Enabled diskless replication
+1049299:M 16 Dec 2026 06:32:24.502 * Module 'timeseries' loaded from /home/rwong2020/rls-linux/modules/timing/timeseries-replay-packed.so
+1049299:M 16 Dec 2026 06:32:24.502 * Server initialized
+1049299:M 16 Dec 2026 06:32:24.502 * Ready to accept connections unix
+1049299:M 16 Dec 2026 06:32:24.502 # WARNING: Redis does not require authentication. Redis will accept connections from any local client.
+1049299:signal-handler (1797402749) Received SIGTERM scheduling shutdown...
+1049299:M 16 Dec 2026 06:32:29.046 * User requested shutdown...
+1049299:M 16 Dec 2026 06:32:29.046 * Removing the unix socket file.
+1049299:M 16 Dec 2026 06:32:29.046 # Redis is now ready to exit, bye bye...
+1049305:C 16 Dec 2026 06:32:29.058 # WARNING Memory overcommit must be enabled! Without it, a background save or replication may fail under low memory condition. Being disabled, it can also cause failures without low memory condition, see https://github.com/jemalloc/jemalloc/issues/1328. To fix this issue add 'vm.overcommit_memory = 1' to /etc/sysctl.conf and then reboot or run the command 'sysctl vm.overcommit_memory=1' for this to take effect.
+1049305:C 16 Dec 2026 06:32:29.058 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+1049305:C 16 Dec 2026 06:32:29.058 * Redis version=8.10.1, bits=64, commit=3399357e, modified=0, pid=1049305, just started
+1049305:C 16 Dec 2026 06:32:29.058 * Configuration loaded
+1049305:M 16 Dec 2026 06:32:29.058 * Increased maximum number of open files to 10032 (it was originally set to 1024).
+1049305:M 16 Dec 2026 06:32:29.058 * monotonic clock: POSIX clock_gettime
+1049305:M 16 Dec 2026 06:32:29.060 * Running mode=standalone, port=0.
+1049305:M 16 Dec 2026 06:32:29.063 * <timeseries> RedisTimeSeries version 81000, git_sha=66f6f219913c1fdc6a6669ca839ea06313fb9ba1
+1049305:M 16 Dec 2026 06:32:29.063 * <timeseries> Redis version found by RedisTimeSeries : 8.10.1 - oss
+1049305:M 16 Dec 2026 06:32:29.063 * <timeseries> Registering configuration options: [
+1049305:M 16 Dec 2026 06:32:29.063 * <timeseries> 	{ ts-compaction-policy   :              }
+1049305:M 16 Dec 2026 06:32:29.063 * <timeseries> 	{ ts-num-threads         :            3 }
+1049305:M 16 Dec 2026 06:32:29.063 * <timeseries> 	{ ts-libmr-protocol      :     INTERNAL }
+1049305:M 16 Dec 2026 06:32:29.063 * <timeseries> 	{ ts-retention-policy    :            0 }
+1049305:M 16 Dec 2026 06:32:29.063 * <timeseries> 	{ ts-duplicate-policy    :        block }
+1049305:M 16 Dec 2026 06:32:29.063 * <timeseries> 	{ ts-chunk-size-bytes    :         4096 }
+1049305:M 16 Dec 2026 06:32:29.063 * <timeseries> 	{ ts-encoding            :   compressed }
+1049305:M 16 Dec 2026 06:32:29.063 * <timeseries> 	{ ts-ignore-max-time-diff:            0 }
+1049305:M 16 Dec 2026 06:32:29.063 * <timeseries> 	{ ts-ignore-max-val-diff :     0.000000 }
+1049305:M 16 Dec 2026 06:32:29.063 * <timeseries> 	{ ts-topology-events     :         true }
+1049305:M 16 Dec 2026 06:32:29.063 * <timeseries> ]
+1049305:M 16 Dec 2026 06:32:29.063 * <timeseries> Detected redis oss (cluster-enabled=no)
+1049305:M 16 Dec 2026 06:32:29.064 * <timeseries> Subscribe to ASM events
+1049305:M 16 Dec 2026 06:32:29.064 * <timeseries> Subscribe to topology changes events
+1049305:M 16 Dec 2026 06:32:29.064 * <timeseries> Enabled diskless replication
+1049305:M 16 Dec 2026 06:32:29.064 * Module 'timeseries' loaded from /home/rwong2020/rls-linux/modules/timing/timeseries-replay-rotated.so
+1049305:M 16 Dec 2026 06:32:29.064 * Server initialized
+1049305:M 16 Dec 2026 06:32:29.064 * Ready to accept connections unix
+1049305:M 16 Dec 2026 06:32:29.064 # WARNING: Redis does not require authentication. Redis will accept connections from any local client.
+1049305:signal-handler (1797402753) Received SIGTERM scheduling shutdown...
+1049305:M 16 Dec 2026 06:32:33.439 * User requested shutdown...
+1049305:M 16 Dec 2026 06:32:33.439 * Removing the unix socket file.
+1049305:M 16 Dec 2026 06:32:33.439 # Redis is now ready to exit, bye bye...
+1049311:C 16 Dec 2026 06:32:33.458 # WARNING Memory overcommit must be enabled! Without it, a background save or replication may fail under low memory condition. Being disabled, it can also cause failures without low memory condition, see https://github.com/jemalloc/jemalloc/issues/1328. To fix this issue add 'vm.overcommit_memory = 1' to /etc/sysctl.conf and then reboot or run the command 'sysctl vm.overcommit_memory=1' for this to take effect.
+1049311:C 16 Dec 2026 06:32:33.458 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+1049311:C 16 Dec 2026 06:32:33.458 * Redis version=8.10.1, bits=64, commit=3399357e, modified=0, pid=1049311, just started
+1049311:C 16 Dec 2026 06:32:33.458 * Configuration loaded
+1049311:M 16 Dec 2026 06:32:33.459 * Increased maximum number of open files to 10032 (it was originally set to 1024).
+1049311:M 16 Dec 2026 06:32:33.459 * monotonic clock: POSIX clock_gettime
+1049311:M 16 Dec 2026 06:32:33.460 * Running mode=standalone, port=0.
+1049311:M 16 Dec 2026 06:32:33.464 * <timeseries> RedisTimeSeries version 81000, git_sha=66f6f219913c1fdc6a6669ca839ea06313fb9ba1
+1049311:M 16 Dec 2026 06:32:33.464 * <timeseries> Redis version found by RedisTimeSeries : 8.10.1 - oss
+1049311:M 16 Dec 2026 06:32:33.464 * <timeseries> Registering configuration options: [
+1049311:M 16 Dec 2026 06:32:33.464 * <timeseries> 	{ ts-compaction-policy   :              }
+1049311:M 16 Dec 2026 06:32:33.464 * <timeseries> 	{ ts-num-threads         :            3 }
+1049311:M 16 Dec 2026 06:32:33.464 * <timeseries> 	{ ts-libmr-protocol      :     INTERNAL }
+1049311:M 16 Dec 2026 06:32:33.464 * <timeseries> 	{ ts-retention-policy    :            0 }
+1049311:M 16 Dec 2026 06:32:33.464 * <timeseries> 	{ ts-duplicate-policy    :        block }
+1049311:M 16 Dec 2026 06:32:33.464 * <timeseries> 	{ ts-chunk-size-bytes    :         4096 }
+1049311:M 16 Dec 2026 06:32:33.464 * <timeseries> 	{ ts-encoding            :   compressed }
+1049311:M 16 Dec 2026 06:32:33.464 * <timeseries> 	{ ts-ignore-max-time-diff:            0 }
+1049311:M 16 Dec 2026 06:32:33.464 * <timeseries> 	{ ts-ignore-max-val-diff :     0.000000 }
+1049311:M 16 Dec 2026 06:32:33.464 * <timeseries> 	{ ts-topology-events     :         true }
+1049311:M 16 Dec 2026 06:32:33.464 * <timeseries> ]
+1049311:M 16 Dec 2026 06:32:33.464 * <timeseries> Detected redis oss (cluster-enabled=no)
+1049311:M 16 Dec 2026 06:32:33.464 * <timeseries> Subscribe to ASM events
+1049311:M 16 Dec 2026 06:32:33.464 * <timeseries> Subscribe to topology changes events
+1049311:M 16 Dec 2026 06:32:33.464 * <timeseries> Enabled diskless replication
+1049311:M 16 Dec 2026 06:32:33.464 * Module 'timeseries' loaded from /home/rwong2020/rls-linux/modules/timing/timeseries-replay-slotted.so
+1049311:M 16 Dec 2026 06:32:33.465 * Server initialized
+1049311:M 16 Dec 2026 06:32:33.465 * Ready to accept connections unix
+1049311:M 16 Dec 2026 06:32:33.465 # WARNING: Redis does not require authentication. Redis will accept connections from any local client.
+1049311:signal-handler (1797402758) Received SIGTERM scheduling shutdown...
+1049311:M 16 Dec 2026 06:32:38.122 * User requested shutdown...
+1049311:M 16 Dec 2026 06:32:38.122 * Removing the unix socket file.
+1049311:M 16 Dec 2026 06:32:38.122 # Redis is now ready to exit, bye bye...
+1049319:C 16 Dec 2026 06:32:39.378 # WARNING Memory overcommit must be enabled! Without it, a background save or replication may fail under low memory condition. Being disabled, it can also cause failures without low memory condition, see https://github.com/jemalloc/jemalloc/issues/1328. To fix this issue add 'vm.overcommit_memory = 1' to /etc/sysctl.conf and then reboot or run the command 'sysctl vm.overcommit_memory=1' for this to take effect.
+1049319:C 16 Dec 2026 06:32:39.378 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+1049319:C 16 Dec 2026 06:32:39.378 * Redis version=8.10.1, bits=64, commit=3399357e, modified=0, pid=1049319, just started
+1049319:C 16 Dec 2026 06:32:39.378 * Configuration loaded
+1049319:M 16 Dec 2026 06:32:39.379 * Increased maximum number of open files to 10032 (it was originally set to 1024).
+1049319:M 16 Dec 2026 06:32:39.379 * monotonic clock: POSIX clock_gettime
+1049319:M 16 Dec 2026 06:32:39.380 * Running mode=standalone, port=0.
+1049319:M 16 Dec 2026 06:32:39.384 * <timeseries> RedisTimeSeries version 81000, git_sha=66f6f219913c1fdc6a6669ca839ea06313fb9ba1
+1049319:M 16 Dec 2026 06:32:39.384 * <timeseries> Redis version found by RedisTimeSeries : 8.10.1 - oss
+1049319:M 16 Dec 2026 06:32:39.384 * <timeseries> Registering configuration options: [
+1049319:M 16 Dec 2026 06:32:39.384 * <timeseries> 	{ ts-compaction-policy   :              }
+1049319:M 16 Dec 2026 06:32:39.384 * <timeseries> 	{ ts-num-threads         :            3 }
+1049319:M 16 Dec 2026 06:32:39.384 * <timeseries> 	{ ts-libmr-protocol      :     INTERNAL }
+1049319:M 16 Dec 2026 06:32:39.384 * <timeseries> 	{ ts-retention-policy    :            0 }
+1049319:M 16 Dec 2026 06:32:39.384 * <timeseries> 	{ ts-duplicate-policy    :        block }
+1049319:M 16 Dec 2026 06:32:39.384 * <timeseries> 	{ ts-chunk-size-bytes    :         4096 }
+1049319:M 16 Dec 2026 06:32:39.384 * <timeseries> 	{ ts-encoding            :   compressed }
+1049319:M 16 Dec 2026 06:32:39.384 * <timeseries> 	{ ts-ignore-max-time-diff:            0 }
+1049319:M 16 Dec 2026 06:32:39.384 * <timeseries> 	{ ts-ignore-max-val-diff :     0.000000 }
+1049319:M 16 Dec 2026 06:32:39.384 * <timeseries> 	{ ts-topology-events     :         true }
+1049319:M 16 Dec 2026 06:32:39.384 * <timeseries> ]
+1049319:M 16 Dec 2026 06:32:39.384 * <timeseries> Detected redis oss (cluster-enabled=no)
+1049319:M 16 Dec 2026 06:32:39.384 * <timeseries> Subscribe to ASM events
+1049319:M 16 Dec 2026 06:32:39.384 * <timeseries> Subscribe to topology changes events
+1049319:M 16 Dec 2026 06:32:39.384 * <timeseries> Enabled diskless replication
+1049319:M 16 Dec 2026 06:32:39.384 * Module 'timeseries' loaded from /home/rwong2020/rls-linux/modules/timing/timeseries-replay-rotated.so
+1049319:M 16 Dec 2026 06:32:39.385 * Server initialized
+1049319:M 16 Dec 2026 06:32:39.385 * Ready to accept connections unix
+1049319:M 16 Dec 2026 06:32:39.385 # WARNING: Redis does not require authentication. Redis will accept connections from any local client.
+1049319:signal-handler (1797402763) Received SIGTERM scheduling shutdown...
+1049319:M 16 Dec 2026 06:32:43.867 * User requested shutdown...
+1049319:M 16 Dec 2026 06:32:43.867 * Removing the unix socket file.
+1049319:M 16 Dec 2026 06:32:43.867 # Redis is now ready to exit, bye bye...
+1049325:C 16 Dec 2026 06:32:43.914 # WARNING Memory overcommit must be enabled! Without it, a background save or replication may fail under low memory condition. Being disabled, it can also cause failures without low memory condition, see https://github.com/jemalloc/jemalloc/issues/1328. To fix this issue add 'vm.overcommit_memory = 1' to /etc/sysctl.conf and then reboot or run the command 'sysctl vm.overcommit_memory=1' for this to take effect.
+1049325:C 16 Dec 2026 06:32:43.914 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+1049325:C 16 Dec 2026 06:32:43.914 * Redis version=8.10.1, bits=64, commit=3399357e, modified=0, pid=1049325, just started
+1049325:C 16 Dec 2026 06:32:43.914 * Configuration loaded
+1049325:M 16 Dec 2026 06:32:43.914 * Increased maximum number of open files to 10032 (it was originally set to 1024).
+1049325:M 16 Dec 2026 06:32:43.914 * monotonic clock: POSIX clock_gettime
+1049325:M 16 Dec 2026 06:32:43.916 * Running mode=standalone, port=0.
+1049325:M 16 Dec 2026 06:32:43.919 * <timeseries> RedisTimeSeries version 81000, git_sha=66f6f219913c1fdc6a6669ca839ea06313fb9ba1
+1049325:M 16 Dec 2026 06:32:43.919 * <timeseries> Redis version found by RedisTimeSeries : 8.10.1 - oss
+1049325:M 16 Dec 2026 06:32:43.919 * <timeseries> Registering configuration options: [
+1049325:M 16 Dec 2026 06:32:43.919 * <timeseries> 	{ ts-compaction-policy   :              }
+1049325:M 16 Dec 2026 06:32:43.919 * <timeseries> 	{ ts-num-threads         :            3 }
+1049325:M 16 Dec 2026 06:32:43.919 * <timeseries> 	{ ts-libmr-protocol      :     INTERNAL }
+1049325:M 16 Dec 2026 06:32:43.919 * <timeseries> 	{ ts-retention-policy    :            0 }
+1049325:M 16 Dec 2026 06:32:43.919 * <timeseries> 	{ ts-duplicate-policy    :        block }
+1049325:M 16 Dec 2026 06:32:43.919 * <timeseries> 	{ ts-chunk-size-bytes    :         4096 }
+1049325:M 16 Dec 2026 06:32:43.919 * <timeseries> 	{ ts-encoding            :   compressed }
+1049325:M 16 Dec 2026 06:32:43.920 * <timeseries> 	{ ts-ignore-max-time-diff:            0 }
+1049325:M 16 Dec 2026 06:32:43.920 * <timeseries> 	{ ts-ignore-max-val-diff :     0.000000 }
+1049325:M 16 Dec 2026 06:32:43.920 * <timeseries> 	{ ts-topology-events     :         true }
+1049325:M 16 Dec 2026 06:32:43.920 * <timeseries> ]
+1049325:M 16 Dec 2026 06:32:43.920 * <timeseries> Detected redis oss (cluster-enabled=no)
+1049325:M 16 Dec 2026 06:32:43.920 * <timeseries> Subscribe to ASM events
+1049325:M 16 Dec 2026 06:32:43.920 * <timeseries> Subscribe to topology changes events
+1049325:M 16 Dec 2026 06:32:43.920 * <timeseries> Enabled diskless replication
+1049325:M 16 Dec 2026 06:32:43.920 * Module 'timeseries' loaded from /home/rwong2020/rls-linux/modules/timing/timeseries-replay-slotted.so
+1049325:M 16 Dec 2026 06:32:43.920 * Server initialized
+1049325:M 16 Dec 2026 06:32:43.920 * Ready to accept connections unix
+1049325:M 16 Dec 2026 06:32:43.920 # WARNING: Redis does not require authentication. Redis will accept connections from any local client.
+1049325:signal-handler (1797402768) Received SIGTERM scheduling shutdown...
+1049325:M 16 Dec 2026 06:32:48.746 * User requested shutdown...
+1049325:M 16 Dec 2026 06:32:48.746 * Removing the unix socket file.
+1049325:M 16 Dec 2026 06:32:48.746 # Redis is now ready to exit, bye bye...
+1049332:C 16 Dec 2026 06:32:48.777 # WARNING Memory overcommit must be enabled! Without it, a background save or replication may fail under low memory condition. Being disabled, it can also cause failures without low memory condition, see https://github.com/jemalloc/jemalloc/issues/1328. To fix this issue add 'vm.overcommit_memory = 1' to /etc/sysctl.conf and then reboot or run the command 'sysctl vm.overcommit_memory=1' for this to take effect.
+1049332:C 16 Dec 2026 06:32:48.777 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+1049332:C 16 Dec 2026 06:32:48.777 * Redis version=8.10.1, bits=64, commit=3399357e, modified=0, pid=1049332, just started
+1049332:C 16 Dec 2026 06:32:48.777 * Configuration loaded
+1049332:M 16 Dec 2026 06:32:48.778 * Increased maximum number of open files to 10032 (it was originally set to 1024).
+1049332:M 16 Dec 2026 06:32:48.778 * monotonic clock: POSIX clock_gettime
+1049332:M 16 Dec 2026 06:32:48.780 * Running mode=standalone, port=0.
+1049332:M 16 Dec 2026 06:32:48.783 * <timeseries> RedisTimeSeries version 81000, git_sha=66f6f219913c1fdc6a6669ca839ea06313fb9ba1
+1049332:M 16 Dec 2026 06:32:48.783 * <timeseries> Redis version found by RedisTimeSeries : 8.10.1 - oss
+1049332:M 16 Dec 2026 06:32:48.783 * <timeseries> Registering configuration options: [
+1049332:M 16 Dec 2026 06:32:48.783 * <timeseries> 	{ ts-compaction-policy   :              }
+1049332:M 16 Dec 2026 06:32:48.783 * <timeseries> 	{ ts-num-threads         :            3 }
+1049332:M 16 Dec 2026 06:32:48.783 * <timeseries> 	{ ts-libmr-protocol      :     INTERNAL }
+1049332:M 16 Dec 2026 06:32:48.783 * <timeseries> 	{ ts-retention-policy    :            0 }
+1049332:M 16 Dec 2026 06:32:48.783 * <timeseries> 	{ ts-duplicate-policy    :        block }
+1049332:M 16 Dec 2026 06:32:48.783 * <timeseries> 	{ ts-chunk-size-bytes    :         4096 }
+1049332:M 16 Dec 2026 06:32:48.783 * <timeseries> 	{ ts-encoding            :   compressed }
+1049332:M 16 Dec 2026 06:32:48.783 * <timeseries> 	{ ts-ignore-max-time-diff:            0 }
+1049332:M 16 Dec 2026 06:32:48.783 * <timeseries> 	{ ts-ignore-max-val-diff :     0.000000 }
+1049332:M 16 Dec 2026 06:32:48.783 * <timeseries> 	{ ts-topology-events     :         true }
+1049332:M 16 Dec 2026 06:32:48.783 * <timeseries> ]
+1049332:M 16 Dec 2026 06:32:48.784 * <timeseries> Detected redis oss (cluster-enabled=no)
+1049332:M 16 Dec 2026 06:32:48.784 * <timeseries> Subscribe to ASM events
+1049332:M 16 Dec 2026 06:32:48.784 * <timeseries> Subscribe to topology changes events
+1049332:M 16 Dec 2026 06:32:48.784 * <timeseries> Enabled diskless replication
+1049332:M 16 Dec 2026 06:32:48.784 * Module 'timeseries' loaded from /home/rwong2020/rls-linux/modules/timing/timeseries-replay-packed.so
+1049332:M 16 Dec 2026 06:32:48.784 * Server initialized
+1049332:M 16 Dec 2026 06:32:48.784 * Ready to accept connections unix
+1049332:M 16 Dec 2026 06:32:48.784 # WARNING: Redis does not require authentication. Redis will accept connections from any local client.
+1049332:signal-handler (1797402773) Received SIGTERM scheduling shutdown...
+1049332:M 16 Dec 2026 06:32:53.531 * User requested shutdown...
+1049332:M 16 Dec 2026 06:32:53.531 * Removing the unix socket file.
+1049332:M 16 Dec 2026 06:32:53.531 # Redis is now ready to exit, bye bye...
+1049338:C 16 Dec 2026 06:32:54.774 # WARNING Memory overcommit must be enabled! Without it, a background save or replication may fail under low memory condition. Being disabled, it can also cause failures without low memory condition, see https://github.com/jemalloc/jemalloc/issues/1328. To fix this issue add 'vm.overcommit_memory = 1' to /etc/sysctl.conf and then reboot or run the command 'sysctl vm.overcommit_memory=1' for this to take effect.
+1049338:C 16 Dec 2026 06:32:54.775 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+1049338:C 16 Dec 2026 06:32:54.775 * Redis version=8.10.1, bits=64, commit=3399357e, modified=0, pid=1049338, just started
+1049338:C 16 Dec 2026 06:32:54.775 * Configuration loaded
+1049338:M 16 Dec 2026 06:32:54.775 * Increased maximum number of open files to 10032 (it was originally set to 1024).
+1049338:M 16 Dec 2026 06:32:54.775 * monotonic clock: POSIX clock_gettime
+1049338:M 16 Dec 2026 06:32:54.777 * Running mode=standalone, port=0.
+1049338:M 16 Dec 2026 06:32:54.780 * <timeseries> RedisTimeSeries version 81000, git_sha=66f6f219913c1fdc6a6669ca839ea06313fb9ba1
+1049338:M 16 Dec 2026 06:32:54.780 * <timeseries> Redis version found by RedisTimeSeries : 8.10.1 - oss
+1049338:M 16 Dec 2026 06:32:54.780 * <timeseries> Registering configuration options: [
+1049338:M 16 Dec 2026 06:32:54.780 * <timeseries> 	{ ts-compaction-policy   :              }
+1049338:M 16 Dec 2026 06:32:54.780 * <timeseries> 	{ ts-num-threads         :            3 }
+1049338:M 16 Dec 2026 06:32:54.780 * <timeseries> 	{ ts-libmr-protocol      :     INTERNAL }
+1049338:M 16 Dec 2026 06:32:54.780 * <timeseries> 	{ ts-retention-policy    :            0 }
+1049338:M 16 Dec 2026 06:32:54.780 * <timeseries> 	{ ts-duplicate-policy    :        block }
+1049338:M 16 Dec 2026 06:32:54.780 * <timeseries> 	{ ts-chunk-size-bytes    :         4096 }
+1049338:M 16 Dec 2026 06:32:54.780 * <timeseries> 	{ ts-encoding            :   compressed }
+1049338:M 16 Dec 2026 06:32:54.780 * <timeseries> 	{ ts-ignore-max-time-diff:            0 }
+1049338:M 16 Dec 2026 06:32:54.780 * <timeseries> 	{ ts-ignore-max-val-diff :     0.000000 }
+1049338:M 16 Dec 2026 06:32:54.780 * <timeseries> 	{ ts-topology-events     :         true }
+1049338:M 16 Dec 2026 06:32:54.780 * <timeseries> ]
+1049338:M 16 Dec 2026 06:32:54.780 * <timeseries> Detected redis oss (cluster-enabled=no)
+1049338:M 16 Dec 2026 06:32:54.781 * <timeseries> Subscribe to ASM events
+1049338:M 16 Dec 2026 06:32:54.781 * <timeseries> Subscribe to topology changes events
+1049338:M 16 Dec 2026 06:32:54.781 * <timeseries> Enabled diskless replication
+1049338:M 16 Dec 2026 06:32:54.781 * Module 'timeseries' loaded from /home/rwong2020/rls-linux/modules/timing/timeseries-replay-slotted.so
+1049338:M 16 Dec 2026 06:32:54.781 * Server initialized
+1049338:M 16 Dec 2026 06:32:54.781 * Ready to accept connections unix
+1049338:M 16 Dec 2026 06:32:54.781 # WARNING: Redis does not require authentication. Redis will accept connections from any local client.
+1049338:signal-handler (1797402779) Received SIGTERM scheduling shutdown...
+1049338:M 16 Dec 2026 06:32:59.261 * User requested shutdown...
+1049338:M 16 Dec 2026 06:32:59.261 * Removing the unix socket file.
+1049338:M 16 Dec 2026 06:32:59.261 # Redis is now ready to exit, bye bye...
+1049344:C 16 Dec 2026 06:32:59.304 # WARNING Memory overcommit must be enabled! Without it, a background save or replication may fail under low memory condition. Being disabled, it can also cause failures without low memory condition, see https://github.com/jemalloc/jemalloc/issues/1328. To fix this issue add 'vm.overcommit_memory = 1' to /etc/sysctl.conf and then reboot or run the command 'sysctl vm.overcommit_memory=1' for this to take effect.
+1049344:C 16 Dec 2026 06:32:59.304 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+1049344:C 16 Dec 2026 06:32:59.304 * Redis version=8.10.1, bits=64, commit=3399357e, modified=0, pid=1049344, just started
+1049344:C 16 Dec 2026 06:32:59.304 * Configuration loaded
+1049344:M 16 Dec 2026 06:32:59.304 * Increased maximum number of open files to 10032 (it was originally set to 1024).
+1049344:M 16 Dec 2026 06:32:59.304 * monotonic clock: POSIX clock_gettime
+1049344:M 16 Dec 2026 06:32:59.306 * Running mode=standalone, port=0.
+1049344:M 16 Dec 2026 06:32:59.309 * <timeseries> RedisTimeSeries version 81000, git_sha=66f6f219913c1fdc6a6669ca839ea06313fb9ba1
+1049344:M 16 Dec 2026 06:32:59.309 * <timeseries> Redis version found by RedisTimeSeries : 8.10.1 - oss
+1049344:M 16 Dec 2026 06:32:59.310 * <timeseries> Registering configuration options: [
+1049344:M 16 Dec 2026 06:32:59.310 * <timeseries> 	{ ts-compaction-policy   :              }
+1049344:M 16 Dec 2026 06:32:59.310 * <timeseries> 	{ ts-num-threads         :            3 }
+1049344:M 16 Dec 2026 06:32:59.310 * <timeseries> 	{ ts-libmr-protocol      :     INTERNAL }
+1049344:M 16 Dec 2026 06:32:59.310 * <timeseries> 	{ ts-retention-policy    :            0 }
+1049344:M 16 Dec 2026 06:32:59.310 * <timeseries> 	{ ts-duplicate-policy    :        block }
+1049344:M 16 Dec 2026 06:32:59.310 * <timeseries> 	{ ts-chunk-size-bytes    :         4096 }
+1049344:M 16 Dec 2026 06:32:59.310 * <timeseries> 	{ ts-encoding            :   compressed }
+1049344:M 16 Dec 2026 06:32:59.310 * <timeseries> 	{ ts-ignore-max-time-diff:            0 }
+1049344:M 16 Dec 2026 06:32:59.310 * <timeseries> 	{ ts-ignore-max-val-diff :     0.000000 }
+1049344:M 16 Dec 2026 06:32:59.310 * <timeseries> 	{ ts-topology-events     :         true }
+1049344:M 16 Dec 2026 06:32:59.310 * <timeseries> ]
+1049344:M 16 Dec 2026 06:32:59.310 * <timeseries> Detected redis oss (cluster-enabled=no)
+1049344:M 16 Dec 2026 06:32:59.310 * <timeseries> Subscribe to ASM events
+1049344:M 16 Dec 2026 06:32:59.310 * <timeseries> Subscribe to topology changes events
+1049344:M 16 Dec 2026 06:32:59.310 * <timeseries> Enabled diskless replication
+1049344:M 16 Dec 2026 06:32:59.310 * Module 'timeseries' loaded from /home/rwong2020/rls-linux/modules/timing/timeseries-replay-packed.so
+1049344:M 16 Dec 2026 06:32:59.310 * Server initialized
+1049344:M 16 Dec 2026 06:32:59.310 * Ready to accept connections unix
+1049344:M 16 Dec 2026 06:32:59.310 # WARNING: Redis does not require authentication. Redis will accept connections from any local client.
+1049344:signal-handler (1797402783) Received SIGTERM scheduling shutdown...
+1049344:M 16 Dec 2026 06:33:04.060 * User requested shutdown...
+1049344:M 16 Dec 2026 06:33:04.061 * Removing the unix socket file.
+1049344:M 16 Dec 2026 06:33:04.061 # Redis is now ready to exit, bye bye...
+1049350:C 16 Dec 2026 06:33:04.087 # WARNING Memory overcommit must be enabled! Without it, a background save or replication may fail under low memory condition. Being disabled, it can also cause failures without low memory condition, see https://github.com/jemalloc/jemalloc/issues/1328. To fix this issue add 'vm.overcommit_memory = 1' to /etc/sysctl.conf and then reboot or run the command 'sysctl vm.overcommit_memory=1' for this to take effect.
+1049350:C 16 Dec 2026 06:33:04.087 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+1049350:C 16 Dec 2026 06:33:04.087 * Redis version=8.10.1, bits=64, commit=3399357e, modified=0, pid=1049350, just started
+1049350:C 16 Dec 2026 06:33:04.087 * Configuration loaded
+1049350:M 16 Dec 2026 06:33:04.087 * Increased maximum number of open files to 10032 (it was originally set to 1024).
+1049350:M 16 Dec 2026 06:33:04.087 * monotonic clock: POSIX clock_gettime
+1049350:M 16 Dec 2026 06:33:04.089 * Running mode=standalone, port=0.
+1049350:M 16 Dec 2026 06:33:04.093 * <timeseries> RedisTimeSeries version 81000, git_sha=66f6f219913c1fdc6a6669ca839ea06313fb9ba1
+1049350:M 16 Dec 2026 06:33:04.093 * <timeseries> Redis version found by RedisTimeSeries : 8.10.1 - oss
+1049350:M 16 Dec 2026 06:33:04.093 * <timeseries> Registering configuration options: [
+1049350:M 16 Dec 2026 06:33:04.093 * <timeseries> 	{ ts-compaction-policy   :              }
+1049350:M 16 Dec 2026 06:33:04.093 * <timeseries> 	{ ts-num-threads         :            3 }
+1049350:M 16 Dec 2026 06:33:04.093 * <timeseries> 	{ ts-libmr-protocol      :     INTERNAL }
+1049350:M 16 Dec 2026 06:33:04.093 * <timeseries> 	{ ts-retention-policy    :            0 }
+1049350:M 16 Dec 2026 06:33:04.093 * <timeseries> 	{ ts-duplicate-policy    :        block }
+1049350:M 16 Dec 2026 06:33:04.093 * <timeseries> 	{ ts-chunk-size-bytes    :         4096 }
+1049350:M 16 Dec 2026 06:33:04.093 * <timeseries> 	{ ts-encoding            :   compressed }
+1049350:M 16 Dec 2026 06:33:04.093 * <timeseries> 	{ ts-ignore-max-time-diff:            0 }
+1049350:M 16 Dec 2026 06:33:04.093 * <timeseries> 	{ ts-ignore-max-val-diff :     0.000000 }
+1049350:M 16 Dec 2026 06:33:04.093 * <timeseries> 	{ ts-topology-events     :         true }
+1049350:M 16 Dec 2026 06:33:04.093 * <timeseries> ]
+1049350:M 16 Dec 2026 06:33:04.093 * <timeseries> Detected redis oss (cluster-enabled=no)
+1049350:M 16 Dec 2026 06:33:04.093 * <timeseries> Subscribe to ASM events
+1049350:M 16 Dec 2026 06:33:04.093 * <timeseries> Subscribe to topology changes events
+1049350:M 16 Dec 2026 06:33:04.093 * <timeseries> Enabled diskless replication
+1049350:M 16 Dec 2026 06:33:04.093 * Module 'timeseries' loaded from /home/rwong2020/rls-linux/modules/timing/timeseries-replay-rotated.so
+1049350:M 16 Dec 2026 06:33:04.094 * Server initialized
+1049350:M 16 Dec 2026 06:33:04.094 * Ready to accept connections unix
+1049350:M 16 Dec 2026 06:33:04.094 # WARNING: Redis does not require authentication. Redis will accept connections from any local client.
+1049350:signal-handler (1797402788) Received SIGTERM scheduling shutdown...
+1049350:M 16 Dec 2026 06:33:08.688 * User requested shutdown...
+1049350:M 16 Dec 2026 06:33:08.688 * Removing the unix socket file.
+1049350:M 16 Dec 2026 06:33:08.688 # Redis is now ready to exit, bye bye...

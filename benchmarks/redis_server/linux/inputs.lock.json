@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "source_commit": "0dcfe6556e6e26b5e7a175f4f8d7d54af8c72519",
+  "policy": "Verify the source SHA-256 before projection and the projected CSV SHA-256 after projection; fail on a mismatch instead of silently accepting changed source data.",
+  "provenance": "Fresh downloads whose projected profiles and deterministic replay invariants matched committed diagnostics; historical original source hashes were not committed.",
+  "inputs": [
+    {
+      "dataset": "ocean-ii",
+      "required_for_minimal_timing": true,
+      "source": {
+        "file": "g1135-subset.txt",
+        "url": "https://thredds.dataexplorer.oceanobservatories.org/thredds/dodsC/ooigoldcopy/public/CE05MOAS-G1135-04-DOSTAM000-recovered_host-dosta_abcdjm_glider_recovered/deployment0001_CE05MOAS-G1135-05-CTDGVM000-recovered_host-ctdgv_m_glider_instrument_recovered_20250520T195452.121000-20250728T165946.008000.nc.ascii?ingestion_timestamp%5B0:1:65535%5D,time%5B0:1:65535%5D,depth%5B0:1:65535%5D",
+        "bytes": 3749487,
+        "sha256": "40eefe7726c76223d9b319342b680c3d68c08a5d8845a5cbcce1c2d76264c78d"
+      },
+      "projection": {
+        "script": "project_ooi_trace.py",
+        "arguments": [
+          "{source}",
+          "{output}",
+          "--prefill",
+          "32758"
+        ],
+        "file": "g1135-trace.csv",
+        "bytes": 3440541,
+        "sha256": "3c251367ebd54f9811dbf83a0fc16836d524447f1c720e4a1f5453196ad5a276",
+        "records": 65536,
+        "prefill": 32758,
+        "receipt_ties": "event-ascending"
+      }
+    },
+    {
+      "dataset": "citi-bike",
+      "required_for_minimal_timing": true,
+      "source": {
+        "file": "JC-202606-citibike-tripdata.csv.zip",
+        "url": "https://s3.amazonaws.com/tripdata/JC-202606-citibike-tripdata.csv.zip",
+        "bytes": 3703598,
+        "sha256": "db9ef503532e30edfef457553a827d7485e2c9442ec131a538ae75f8d464322d"
+      },
+      "projection": {
+        "script": "project_citibike_trace.py",
+        "arguments": [
+          "{output}",
+          "{source}",
+          "--records",
+          "65536",
+          "--prefill",
+          "32768"
+        ],
+        "file": "citibike-trace.csv",
+        "bytes": 2751706,
+        "sha256": "42ddbd66b412603a5548f3dbeb9667613ae887c1648dbec085a90fc61acad094",
+        "records": 65536,
+        "prefill": 32768,
+        "receipt_ties": "event-ascending"
+      }
+    }
+  ]
+}

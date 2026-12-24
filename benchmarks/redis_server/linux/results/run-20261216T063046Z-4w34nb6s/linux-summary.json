@@ -1,0 +1,1441 @@
+{
+  "status": "complete",
+  "validated_rows": 54,
+  "trials_per_layout_case": 6,
+  "seeds": [
+    91,
+    271,
+    991,
+    2311,
+    5783,
+    7481
+  ],
+  "validation_scope": "CSV protocol, row completeness, input late fractions, and trial pairing; host identity and benchmark execution are not verified by this tool",
+  "method": {
+    "gain": "median of six within-trial speed ratios minus one, expressed as a percentage",
+    "server_speed_ratio": "baseline total server microseconds per write / candidate total server microseconds per write, including scheduled reads",
+    "quartiles": "inclusive linear interpolation of the six paired percentage gains",
+    "memory": "TS.INFO per-series allocation estimate; not process RSS",
+    "uncertainty": "quartiles, range, and win counts are descriptive; no confidence interval or significance claim"
+  },
+  "sources": [
+    {
+      "dataset": "ocean-ii",
+      "file": "ocean-ii-linux-trials.csv",
+      "sha256": "f6cf62a9e7da16eaf4820ab8fa8757dd4b15ca7abe5ea207f8cd62ada85baae2",
+      "rows": 18
+    },
+    {
+      "dataset": "citi-bike",
+      "file": "citibike-linux-trials.csv",
+      "sha256": "fb098a0c3c38e29f193b97eb7c5e3b71b6d966e85ec9956548eb1e251a79a369",
+      "rows": 36
+    }
+  ],
+  "cases": [
+    {
+      "dataset": "ocean-ii",
+      "label": "Ocean II",
+      "chunk_kib": 256,
+      "range_every": 0,
+      "expected_counts_from_protocol": {
+        "writes": 65556,
+        "ranges": 0,
+        "commands": 65556
+      },
+      "layout_summaries": [
+        {
+          "layout": "packed-batched",
+          "trials": 6,
+          "medians": {
+            "late_lag_p50": 34868.849499915836,
+            "late_lag_p95": 47168.540499985174,
+            "max_late_run": 14579.0,
+            "actual_late_pct": 97.72713405332846,
+            "commands_per_second": 55863.089251296966,
+            "add_server_us": 12.3,
+            "range_server_us": 0.0,
+            "add_p99_us": 46.079,
+            "range_p99_us": 0.0,
+            "series_bytes": 1246760.0,
+            "server_us_per_write_including_reads": 12.295442064799559,
+            "chunks_per_series": 5.0,
+            "buffer_growths": 900.0,
+            "chunk_splits": 4.0,
+            "end_to_end_writes_per_second": 55863.089251296966
+          }
+        },
+        {
+          "layout": "rotated-batched",
+          "trials": 6,
+          "medians": {
+            "late_lag_p50": 34868.849499915836,
+            "late_lag_p95": 47168.540499985174,
+            "max_late_run": 14579.0,
+            "actual_late_pct": 97.72713405332846,
+            "commands_per_second": 79661.12562616586,
+            "add_server_us": 6.47,
+            "range_server_us": 0.0,
+            "add_p99_us": 34.047,
+            "range_p99_us": 0.0,
+            "series_bytes": 1102784.0,
+            "server_us_per_write_including_reads": 6.4693010555860635,
+            "chunks_per_series": 5.0,
+            "buffer_growths": 614.0,
+            "chunk_splits": 4.0,
+            "end_to_end_writes_per_second": 79661.12562616586
+          }
+        },
+        {
+          "layout": "slotted-batched",
+          "trials": 6,
+          "medians": {
+            "late_lag_p50": 34868.849499915836,
+            "late_lag_p95": 47168.540499985174,
+            "max_late_run": 14579.0,
+            "actual_late_pct": 97.72713405332846,
+            "commands_per_second": 83568.65708978698,
+            "add_server_us": 5.8,
+            "range_server_us": 0.0,
+            "add_p99_us": 35.583,
+            "range_p99_us": 0.0,
+            "series_bytes": 1410184.0,
+            "server_us_per_write_including_reads": 5.797112392458356,
+            "chunks_per_series": 6.0,
+            "buffer_growths": 628.0,
+            "chunk_splits": 4.0,
+            "end_to_end_writes_per_second": 83568.65708978698
+          }
+        }
+      ],
+      "comparisons": [
+        {
+          "candidate": "rotated-batched",
+          "baseline": "packed-batched",
+          "end_to_end": {
+            "metric": "commands_per_second",
+            "lower_is_better": false,
+            "paired_trials": 6,
+            "median_gain_percent": 41.79609150056014,
+            "q1_gain_percent": 37.64394293201936,
+            "q3_gain_percent": 46.13977331004786,
+            "minimum_gain_percent": 36.93778988079784,
+            "maximum_gain_percent": 50.90582869328375,
+            "wins": 6,
+            "ties": 0,
+            "losses": 0,
+            "pairs": [
+              {
+                "trial": 1,
+                "seed": 91,
+                "candidate": 76587.62882144775,
+                "baseline": 55928.775313312755,
+                "speed_ratio": 1.3693778988079783,
+                "gain_percent": 36.93778988079784
+              },
+              {
+                "trial": 2,
+                "seed": 271,
+                "candidate": 77001.61780578688,
+                "baseline": 55797.403189281176,
+                "speed_ratio": 1.3800215315500397,
+                "gain_percent": 38.00215315500397
+              },
+              {
+                "trial": 3,
+                "seed": 991,
+                "candidate": 80944.82355731698,
+                "baseline": 55319.26755711973,
+                "speed_ratio": 1.4632302113135838,
+                "gain_percent": 46.323021131358374
+              },
+              {
+                "trial": 4,
+                "seed": 2311,
+                "candidate": 80994.57966046648,
+                "baseline": 55631.95484338796,
+                "speed_ratio": 1.455900298461163,
+                "gain_percent": 45.59002984611631
+              },
+              {
+                "trial": 5,
+                "seed": 5783,
+                "candidate": 84472.00539985525,
+                "baseline": 55976.63531707889,
+                "speed_ratio": 1.5090582869328375,
+                "gain_percent": 50.90582869328375
+              },
+              {
+                "trial": 6,
+                "seed": 7481,
+                "candidate": 78377.42769501472,
+                "baseline": 56991.59434824562,
+                "speed_ratio": 1.3752453952435781,
+                "gain_percent": 37.52453952435781
+              }
+            ]
+          },
+          "server_execution": {
+            "metric": "server_us_per_write_including_reads",
+            "lower_is_better": true,
+            "paired_trials": 6,
+            "median_gain_percent": 89.0500034505479,
+            "q1_gain_percent": 81.85514177525135,
+            "q3_gain_percent": 96.53022554300507,
+            "minimum_gain_percent": 80.35932000644107,
+            "maximum_gain_percent": 101.04338289422947,
+            "wins": 6,
+            "ties": 0,
+            "losses": 0,
+            "pairs": [
+              {
+                "trial": 1,
+                "seed": 91,
+                "candidate": 6.747467813777534,
+                "baseline": 12.255415217523948,
+                "speed_ratio": 1.8162984330951288,
+                "gain_percent": 81.62984330951288
+              },
+              {
+                "trial": 2,
+                "seed": 271,
+                "candidate": 6.766443956312161,
+                "baseline": 12.350860333150283,
+                "speed_ratio": 1.825310371724668,
+                "gain_percent": 82.5310371724668
+              },
+              {
+                "trial": 3,
+                "seed": 991,
+                "candidate": 6.282598084080786,
+                "baseline": 12.367334797730186,
+                "speed_ratio": 1.968506441477971,
+                "gain_percent": 96.8506441477971
+              },
+              {
+                "trial": 4,
+                "seed": 2311,
+                "candidate": 6.307477576423211,
+                "baseline": 12.335468912075171,
+                "speed_ratio": 1.95568969728629,
+                "gain_percent": 95.568969728629
+              },
+              {
+                "trial": 5,
+                "seed": 5783,
+                "candidate": 6.092104460308744,
+                "baseline": 12.24777289645494,
+                "speed_ratio": 2.0104338289422947,
+                "gain_percent": 101.04338289422947
+              },
+              {
+                "trial": 6,
+                "seed": 7481,
+                "candidate": 6.631124534748917,
+                "baseline": 11.959851119653425,
+                "speed_ratio": 1.8035932000644106,
+                "gain_percent": 80.35932000644107
+              }
+            ]
+          }
+        },
+        {
+          "candidate": "slotted-batched",
+          "baseline": "packed-batched",
+          "end_to_end": {
+            "metric": "commands_per_second",
+            "lower_is_better": false,
+            "paired_trials": 6,
+            "median_gain_percent": 48.621625477038464,
+            "q1_gain_percent": 47.523631972147875,
+            "q3_gain_percent": 50.46583067934357,
+            "minimum_gain_percent": 45.19609565598026,
+            "maximum_gain_percent": 96.25401628308931,
+            "wins": 6,
+            "ties": 0,
+            "losses": 0,
+            "pairs": [
+              {
+                "trial": 1,
+                "seed": 91,
+                "candidate": 83065.22726787173,
+                "baseline": 55928.775313312755,
+                "speed_ratio": 1.485196605907079,
+                "gain_percent": 48.51966059070789
+              },
+              {
+                "trial": 2,
+                "seed": 271,
+                "candidate": 109504.64474063288,
+                "baseline": 55797.403189281176,
+                "speed_ratio": 1.9625401628308932,
+                "gain_percent": 96.25401628308931
+              },
+              {
+                "trial": 3,
+                "seed": 991,
+                "candidate": 80321.41663842322,
+                "baseline": 55319.26755711973,
+                "speed_ratio": 1.4519609565598026,
+                "gain_percent": 45.19609565598026
+              },
+              {
+                "trial": 4,
+                "seed": 2311,
+                "candidate": 84030.16376020975,
+                "baseline": 55631.95484338796,
+                "speed_ratio": 1.5104657745133507,
+                "gain_percent": 51.046577451335075
+              },
+              {
+                "trial": 5,
+                "seed": 5783,
+                "candidate": 83250.46180816938,
+                "baseline": 55976.63531707889,
+                "speed_ratio": 1.4872359036336904,
+                "gain_percent": 48.72359036336904
+              },
+              {
+                "trial": 6,
+                "seed": 7481,
+                "candidate": 83886.85237140457,
+                "baseline": 56991.59434824562,
+                "speed_ratio": 1.4719162243262787,
+                "gain_percent": 47.19162243262787
+              }
+            ]
+          },
+          "server_execution": {
+            "metric": "server_us_per_write_including_reads",
+            "lower_is_better": true,
+            "paired_trials": 6,
+            "median_gain_percent": 109.52517422412134,
+            "q1_gain_percent": 108.40160171185573,
+            "q3_gain_percent": 114.35118833653496,
+            "minimum_gain_percent": 103.66686930702028,
+            "maximum_gain_percent": 157.13945445364382,
+            "wins": 6,
+            "ties": 0,
+            "losses": 0,
+            "pairs": [
+              {
+                "trial": 1,
+                "seed": 91,
+                "candidate": 5.8494722069680885,
+                "baseline": 12.255415217523948,
+                "speed_ratio": 2.095131797177339,
+                "gain_percent": 109.5131797177339
+              },
+              {
+                "trial": 2,
+                "seed": 271,
+                "candidate": 4.803175910671792,
+                "baseline": 12.350860333150283,
+                "speed_ratio": 2.5713945445364383,
+                "gain_percent": 157.13945445364382
+              },
+              {
+                "trial": 3,
+                "seed": 991,
+                "candidate": 6.072335102812862,
+                "baseline": 12.367334797730186,
+                "speed_ratio": 2.0366686930702027,
+                "gain_percent": 103.66686930702028
+              },
+              {
+                "trial": 4,
+                "seed": 2311,
+                "candidate": 5.712032460796876,
+                "baseline": 12.335468912075171,
+                "speed_ratio": 2.159558615385437,
+                "gain_percent": 115.95586153854369
+              },
+              {
+                "trial": 5,
+                "seed": 5783,
+                "candidate": 5.845155287082799,
+                "baseline": 12.24777289645494,
+                "speed_ratio": 2.0953716873050876,
+                "gain_percent": 109.53716873050877
+              },
+              {
+                "trial": 6,
+                "seed": 7481,
+                "candidate": 5.749069497833913,
+                "baseline": 11.959851119653425,
+                "speed_ratio": 2.0803107570989634,
+                "gain_percent": 108.03107570989634
+              }
+            ]
+          }
+        },
+        {
+          "candidate": "slotted-batched",
+          "baseline": "rotated-batched",
+          "end_to_end": {
+            "metric": "commands_per_second",
+            "lower_is_better": false,
+            "paired_trials": 6,
+            "median_gain_percent": 5.388618359744212,
+            "q1_gain_percent": 0.35934927341808587,
+            "q3_gain_percent": 8.100658405424133,
+            "minimum_gain_percent": -1.4460928042415833,
+            "maximum_gain_percent": 42.21083642271643,
+            "wins": 4,
+            "ties": 0,
+            "losses": 2,
+            "pairs": [
+              {
+                "trial": 1,
+                "seed": 91,
+                "candidate": 83065.22726787173,
+                "baseline": 76587.62882144775,
+                "speed_ratio": 1.0845776079779867,
+                "gain_percent": 8.457760797798674
+              },
+              {
+                "trial": 2,
+                "seed": 271,
+                "candidate": 109504.64474063288,
+                "baseline": 77001.61780578688,
+                "speed_ratio": 1.4221083642271644,
+                "gain_percent": 42.21083642271643
+              },
+              {
+                "trial": 3,
+                "seed": 991,
+                "candidate": 80321.41663842322,
+                "baseline": 80944.82355731698,
+                "speed_ratio": 0.9922983720082814,
+                "gain_percent": -0.7701627991718585
+              },
+              {
+                "trial": 4,
+                "seed": 2311,
+                "candidate": 84030.16376020975,
+                "baseline": 80994.57966046648,
+                "speed_ratio": 1.0374788549118792,
+                "gain_percent": 3.747885491187919
+              },
+              {
+                "trial": 5,
+                "seed": 5783,
+                "candidate": 83250.46180816938,
+                "baseline": 84472.00539985525,
+                "speed_ratio": 0.9855390719575842,
+                "gain_percent": -1.4460928042415833
+              },
+              {
+                "trial": 6,
+                "seed": 7481,
+                "candidate": 83886.85237140457,
+                "baseline": 78377.42769501472,
+                "speed_ratio": 1.070293512283005,
+                "gain_percent": 7.029351228300507
+              }
+            ]
+          },
+          "server_execution": {
+            "metric": "server_us_per_write_including_reads",
+            "lower_is_better": true,
+            "paired_trials": 6,
+            "median_gain_percent": 12.88348524933376,
+            "q1_gain_percent": 5.774739185627043,
+            "q3_gain_percent": 15.349445585150722,
+            "minimum_gain_percent": 3.4626379754721492,
+            "maximum_gain_percent": 40.87437316793543,
+            "wins": 6,
+            "ties": 0,
+            "losses": 0,
+            "pairs": [
+              {
+                "trial": 1,
+                "seed": 91,
+                "candidate": 5.8494722069680885,
+                "baseline": 6.747467813777534,
+                "speed_ratio": 1.1535173730272148,
+                "gain_percent": 15.35173730272148
+              },
+              {
+                "trial": 2,
+                "seed": 271,
+                "candidate": 4.803175910671792,
+                "baseline": 6.766443956312161,
+                "speed_ratio": 1.4087437316793543,
+                "gain_percent": 40.87437316793543
+              },
+              {
+                "trial": 3,
+                "seed": 991,
+                "candidate": 6.072335102812862,
+                "baseline": 6.282598084080786,
+                "speed_ratio": 1.0346263797547215,
+                "gain_percent": 3.4626379754721492
+              },
+              {
+                "trial": 4,
+                "seed": 2311,
+                "candidate": 5.712032460796876,
+                "baseline": 6.307477576423211,
+                "speed_ratio": 1.1042440006622907,
+                "gain_percent": 10.424400066229067
+              },
+              {
+                "trial": 5,
+                "seed": 5783,
+                "candidate": 5.845155287082799,
+                "baseline": 6.092104460308744,
+                "speed_ratio": 1.0422485222542637,
+                "gain_percent": 4.224852225426368
+              },
+              {
+                "trial": 6,
+                "seed": 7481,
+                "candidate": 5.749069497833913,
+                "baseline": 6.631124534748917,
+                "speed_ratio": 1.1534257043243845,
+                "gain_percent": 15.342570432438452
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "dataset": "citi-bike",
+      "label": "Citi Bike",
+      "chunk_kib": 256,
+      "range_every": 0,
+      "expected_counts_from_protocol": {
+        "writes": 65536,
+        "ranges": 0,
+        "commands": 65536
+      },
+      "layout_summaries": [
+        {
+          "layout": "packed-batched",
+          "trials": 6,
+          "medians": {
+            "late_lag_p50": 21.80848738730326,
+            "late_lag_p95": 149.12904107092405,
+            "max_late_run": 35.0,
+            "actual_late_pct": 78.369140625,
+            "commands_per_second": 102096.96658831232,
+            "add_server_us": 3.575,
+            "range_server_us": 0.0,
+            "add_p99_us": 10.527000000000001,
+            "range_p99_us": 0.0,
+            "series_bytes": 1051280.0,
+            "server_us_per_write_including_reads": 3.5751876831054688,
+            "chunks_per_series": 4.0,
+            "buffer_growths": 4.0,
+            "chunk_splits": 0.0,
+            "end_to_end_writes_per_second": 102096.96658831232
+          }
+        },
+        {
+          "layout": "rotated-batched",
+          "trials": 6,
+          "medians": {
+            "late_lag_p50": 21.80848738730326,
+            "late_lag_p95": 149.12904107092405,
+            "max_late_run": 35.0,
+            "actual_late_pct": 78.369140625,
+            "commands_per_second": 100684.9629328162,
+            "add_server_us": 3.755,
+            "range_server_us": 0.0,
+            "add_p99_us": 12.031,
+            "range_p99_us": 0.0,
+            "series_bytes": 1314680.0,
+            "server_us_per_write_including_reads": 3.7584152221679688,
+            "chunks_per_series": 5.0,
+            "buffer_growths": 6.0,
+            "chunk_splits": 0.0,
+            "end_to_end_writes_per_second": 100684.9629328162
+          }
+        },
+        {
+          "layout": "slotted-batched",
+          "trials": 6,
+          "medians": {
+            "late_lag_p50": 21.80848738730326,
+            "late_lag_p95": 149.12904107092405,
+            "max_late_run": 35.0,
+            "actual_late_pct": 78.369140625,
+            "commands_per_second": 101517.79951241598,
+            "add_server_us": 3.605,
+            "range_server_us": 0.0,
+            "add_p99_us": 18.047,
+            "range_p99_us": 0.0,
+            "series_bytes": 1313846.0,
+            "server_us_per_write_including_reads": 3.6067657470703125,
+            "chunks_per_series": 5.0,
+            "buffer_growths": 4.0,
+            "chunk_splits": 0.0,
+            "end_to_end_writes_per_second": 101517.79951241598
+          }
+        }
+      ],
+      "comparisons": [
+        {
+          "candidate": "rotated-batched",
+          "baseline": "packed-batched",
+          "end_to_end": {
+            "metric": "commands_per_second",
+            "lower_is_better": false,
+            "paired_trials": 6,
+            "median_gain_percent": -2.0578409917927534,
+            "q1_gain_percent": -3.0987553870246902,
+            "q3_gain_percent": -0.34032809377891604,
+            "minimum_gain_percent": -4.146237252278418,
+            "maximum_gain_percent": 2.3407965718535317,
+            "wins": 2,
+            "ties": 0,
+            "losses": 4,
+            "pairs": [
+              {
+                "trial": 1,
+                "seed": 91,
+                "candidate": 98084.14943045768,
+                "baseline": 101420.38867422848,
+                "speed_ratio": 0.9671048465956179,
+                "gain_percent": -3.2895153404382094
+              },
+              {
+                "trial": 2,
+                "seed": 271,
+                "candidate": 100229.66516835194,
+                "baseline": 97937.15558778228,
+                "speed_ratio": 1.0234079657185353,
+                "gain_percent": 2.3407965718535317
+              },
+              {
+                "trial": 3,
+                "seed": 991,
+                "candidate": 99242.62210053633,
+                "baseline": 103535.44738951346,
+                "speed_ratio": 0.9585376274772158,
+                "gain_percent": -4.146237252278418
+              },
+              {
+                "trial": 4,
+                "seed": 2311,
+                "candidate": 101140.26069728045,
+                "baseline": 102773.54450239617,
+                "speed_ratio": 0.9841079354319863,
+                "gain_percent": -1.589206456801373
+              },
+              {
+                "trial": 5,
+                "seed": 5783,
+                "candidate": 101334.56384566732,
+                "baseline": 101257.64378651936,
+                "speed_ratio": 1.0007596469389524,
+                "gain_percent": 0.0759646938952363
+              },
+              {
+                "trial": 6,
+                "seed": 7481,
+                "candidate": 101370.48218208466,
+                "baseline": 103997.96532435801,
+                "speed_ratio": 0.9747352447321587,
+                "gain_percent": -2.5264755267841332
+              }
+            ]
+          },
+          "server_execution": {
+            "metric": "server_us_per_write_including_reads",
+            "lower_is_better": true,
+            "paired_trials": 6,
+            "median_gain_percent": -4.5227661585195476,
+            "q1_gain_percent": -6.1488691287899995,
+            "q3_gain_percent": -2.9127620436317225,
+            "minimum_gain_percent": -6.614629723883447,
+            "maximum_gain_percent": 4.391578761530646,
+            "wins": 1,
+            "ties": 0,
+            "losses": 5,
+            "pairs": [
+              {
+                "trial": 1,
+                "seed": 91,
+                "candidate": 3.83740234375,
+                "baseline": 3.5835723876953125,
+                "speed_ratio": 0.9338537027611655,
+                "gain_percent": -6.614629723883447
+              },
+              {
+                "trial": 2,
+                "seed": 271,
+                "candidate": 3.8029022216796875,
+                "baseline": 3.96990966796875,
+                "speed_ratio": 1.0439157876153065,
+                "gain_percent": 4.391578761530646
+              },
+              {
+                "trial": 3,
+                "seed": 991,
+                "candidate": 3.8192138671875,
+                "baseline": 3.566802978515625,
+                "speed_ratio": 0.9339102502636878,
+                "gain_percent": -6.608974973631221
+              },
+              {
+                "trial": 4,
+                "seed": 2311,
+                "candidate": 3.71392822265625,
+                "baseline": 3.555084228515625,
+                "speed_ratio": 0.9572301927722724,
+                "gain_percent": -4.276980722772761
+              },
+              {
+                "trial": 5,
+                "seed": 5783,
+                "candidate": 3.7122344970703125,
+                "baseline": 3.6209869384765625,
+                "speed_ratio": 0.9754197751608196,
+                "gain_percent": -2.458022483918043
+              },
+              {
+                "trial": 6,
+                "seed": 7481,
+                "candidate": 3.6949005126953125,
+                "baseline": 3.518707275390625,
+                "speed_ratio": 0.9523144840573367,
+                "gain_percent": -4.768551594266334
+              }
+            ]
+          }
+        },
+        {
+          "candidate": "slotted-batched",
+          "baseline": "packed-batched",
+          "end_to_end": {
+            "metric": "commands_per_second",
+            "lower_is_better": false,
+            "paired_trials": 6,
+            "median_gain_percent": -0.5802131054066351,
+            "q1_gain_percent": -1.6552920912443843,
+            "q3_gain_percent": -0.35874030649524213,
+            "minimum_gain_percent": -12.839950822866331,
+            "maximum_gain_percent": -0.28256346418723544,
+            "wins": 0,
+            "ties": 0,
+            "losses": 6,
+            "pairs": [
+              {
+                "trial": 1,
+                "seed": 91,
+                "candidate": 101117.07054170559,
+                "baseline": 101420.38867422848,
+                "speed_ratio": 0.997009298263516,
+                "gain_percent": -0.29907017364839694
+              },
+              {
+                "trial": 2,
+                "seed": 271,
+                "candidate": 97410.497843117,
+                "baseline": 97937.15558778228,
+                "speed_ratio": 0.9946224929496422,
+                "gain_percent": -0.5377507050357777
+              },
+              {
+                "trial": 3,
+                "seed": 991,
+                "candidate": 102890.75751882182,
+                "baseline": 103535.44738951346,
+                "speed_ratio": 0.9937732449422251,
+                "gain_percent": -0.6226755057774924
+              },
+              {
+                "trial": 4,
+                "seed": 2311,
+                "candidate": 102483.14401478218,
+                "baseline": 102773.54450239617,
+                "speed_ratio": 0.9971743653581276,
+                "gain_percent": -0.28256346418723544
+              },
+              {
+                "trial": 5,
+                "seed": 5783,
+                "candidate": 88256.2121199371,
+                "baseline": 101257.64378651936,
+                "speed_ratio": 0.8716004917713367,
+                "gain_percent": -12.839950822866331
+              },
+              {
+                "trial": 6,
+                "seed": 7481,
+                "candidate": 101918.52848312636,
+                "baseline": 103997.96532435801,
+                "speed_ratio": 0.9800050238026665,
+                "gain_percent": -1.999497619733348
+              }
+            ]
+          },
+          "server_execution": {
+            "metric": "server_us_per_write_including_reads",
+            "lower_is_better": true,
+            "paired_trials": 6,
+            "median_gain_percent": -1.1920078360041608,
+            "q1_gain_percent": -2.1261060301994403,
+            "q3_gain_percent": -0.783900014707048,
+            "minimum_gain_percent": -23.96775506150055,
+            "maximum_gain_percent": -0.5035392466916644,
+            "wins": 0,
+            "ties": 0,
+            "losses": 6,
+            "pairs": [
+              {
+                "trial": 1,
+                "seed": 91,
+                "candidate": 3.6119232177734375,
+                "baseline": 3.5835723876953125,
+                "speed_ratio": 0.9921507661240923,
+                "gain_percent": -0.7849233875907746
+              },
+              {
+                "trial": 2,
+                "seed": 271,
+                "candidate": 4.034423828125,
+                "baseline": 3.96990966796875,
+                "speed_ratio": 0.9840090771558245,
+                "gain_percent": -1.599092284417547
+              },
+              {
+                "trial": 3,
+                "seed": 991,
+                "candidate": 3.5848541259765625,
+                "baseline": 3.566802978515625,
+                "speed_ratio": 0.9949646075330834,
+                "gain_percent": -0.5035392466916644
+              },
+              {
+                "trial": 4,
+                "seed": 2311,
+                "candidate": 3.583160400390625,
+                "baseline": 3.555084228515625,
+                "speed_ratio": 0.9921644110958753,
+                "gain_percent": -0.7835588904124724
+              },
+              {
+                "trial": 5,
+                "seed": 5783,
+                "candidate": 4.7624359130859375,
+                "baseline": 3.6209869384765625,
+                "speed_ratio": 0.7603224493849945,
+                "gain_percent": -23.96775506150055
+              },
+              {
+                "trial": 6,
+                "seed": 7481,
+                "candidate": 3.6016082763671875,
+                "baseline": 3.518707275390625,
+                "speed_ratio": 0.976982227212066,
+                "gain_percent": -2.3017772787934043
+              }
+            ]
+          }
+        },
+        {
+          "candidate": "slotted-batched",
+          "baseline": "rotated-batched",
+          "end_to_end": {
+            "metric": "commands_per_second",
+            "lower_is_better": false,
+            "paired_trials": 6,
+            "median_gain_percent": 0.9341902735177321,
+            "q1_gain_percent": -1.9743713949053774,
+            "q3_gain_percent": 2.65105763533644,
+            "minimum_gain_percent": -12.906111428720967,
+            "maximum_gain_percent": 3.675976451518781,
+            "wins": 4,
+            "ties": 0,
+            "losses": 2,
+            "pairs": [
+              {
+                "trial": 1,
+                "seed": 91,
+                "candidate": 101117.07054170559,
+                "baseline": 98084.14943045768,
+                "speed_ratio": 1.0309216232067984,
+                "gain_percent": 3.0921623206798365
+              },
+              {
+                "trial": 2,
+                "seed": 271,
+                "candidate": 97410.497843117,
+                "baseline": 100229.66516835194,
+                "speed_ratio": 0.9718729248421643,
+                "gain_percent": -2.8127075157835746
+              },
+              {
+                "trial": 3,
+                "seed": 991,
+                "candidate": 102890.75751882182,
+                "baseline": 99242.62210053633,
+                "speed_ratio": 1.0367597645151878,
+                "gain_percent": 3.675976451518781
+              },
+              {
+                "trial": 4,
+                "seed": 2311,
+                "candidate": 102483.14401478218,
+                "baseline": 101140.26069728045,
+                "speed_ratio": 1.0132774357930625,
+                "gain_percent": 1.3277435793062509
+              },
+              {
+                "trial": 5,
+                "seed": 5783,
+                "candidate": 88256.2121199371,
+                "baseline": 101334.56384566732,
+                "speed_ratio": 0.8709388857127903,
+                "gain_percent": -12.906111428720967
+              },
+              {
+                "trial": 6,
+                "seed": 7481,
+                "candidate": 101918.52848312636,
+                "baseline": 101370.48218208466,
+                "speed_ratio": 1.0054063696772921,
+                "gain_percent": 0.5406369677292133
+              }
+            ]
+          },
+          "server_execution": {
+            "metric": "server_us_per_write_including_reads",
+            "lower_is_better": true,
+            "paired_trials": 6,
+            "median_gain_percent": 3.119902256949525,
+            "q1_gain_percent": -3.656416713324939,
+            "q3_gain_percent": 5.594352742027631,
+            "minimum_gain_percent": -22.05177004334996,
+            "maximum_gain_percent": 6.537497286506588,
+            "wins": 4,
+            "ties": 0,
+            "losses": 2,
+            "pairs": [
+              {
+                "trial": 1,
+                "seed": 91,
+                "candidate": 3.6119232177734375,
+                "baseline": 3.83740234375,
+                "speed_ratio": 1.0624263342218994,
+                "gain_percent": 6.242633422189936
+              },
+              {
+                "trial": 2,
+                "seed": 271,
+                "candidate": 4.034423828125,
+                "baseline": 3.8029022216796875,
+                "speed_ratio": 0.9426134644478064,
+                "gain_percent": -5.738653555219364
+              },
+              {
+                "trial": 3,
+                "seed": 991,
+                "candidate": 3.5848541259765625,
+                "baseline": 3.8192138671875,
+                "speed_ratio": 1.0653749728650659,
+                "gain_percent": 6.537497286506588
+              },
+              {
+                "trial": 4,
+                "seed": 2311,
+                "candidate": 3.583160400390625,
+                "baseline": 3.71392822265625,
+                "speed_ratio": 1.0364951070154071,
+                "gain_percent": 3.6495107015407147
+              },
+              {
+                "trial": 5,
+                "seed": 5783,
+                "candidate": 4.7624359130859375,
+                "baseline": 3.7122344970703125,
+                "speed_ratio": 0.7794822995665004,
+                "gain_percent": -22.05177004334996
+              },
+              {
+                "trial": 6,
+                "seed": 7481,
+                "candidate": 3.6016082763671875,
+                "baseline": 3.6949005126953125,
+                "speed_ratio": 1.0259029381235834,
+                "gain_percent": 2.5902938123583352
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "dataset": "citi-bike",
+      "label": "Citi Bike",
+      "chunk_kib": 256,
+      "range_every": 10,
+      "expected_counts_from_protocol": {
+        "writes": 65536,
+        "ranges": 6554,
+        "commands": 72090
+      },
+      "layout_summaries": [
+        {
+          "layout": "packed-batched",
+          "trials": 6,
+          "medians": {
+            "late_lag_p50": 21.80848738730326,
+            "late_lag_p95": 149.12904107092405,
+            "max_late_run": 35.0,
+            "actual_late_pct": 78.369140625,
+            "commands_per_second": 57250.24390354275,
+            "add_server_us": 3.74,
+            "range_server_us": 46.635000000000005,
+            "add_p99_us": 19.071,
+            "range_p99_us": 107.263,
+            "series_bytes": 1051280.0,
+            "server_us_per_write_including_reads": 8.399246215820312,
+            "chunks_per_series": 4.0,
+            "buffer_growths": 4.0,
+            "chunk_splits": 0.0,
+            "end_to_end_writes_per_second": 52045.387494279064
+          }
+        },
+        {
+          "layout": "rotated-batched",
+          "trials": 6,
+          "medians": {
+            "late_lag_p50": 21.80848738730326,
+            "late_lag_p95": 149.12904107092405,
+            "max_late_run": 35.0,
+            "actual_late_pct": 78.369140625,
+            "commands_per_second": 64260.547197799184,
+            "add_server_us": 3.91,
+            "range_server_us": 23.205,
+            "add_p99_us": 21.119,
+            "range_p99_us": 61.183,
+            "series_bytes": 1314680.0,
+            "server_us_per_write_including_reads": 6.2288818359375,
+            "chunks_per_series": 5.0,
+            "buffer_growths": 6.0,
+            "chunk_splits": 0.0,
+            "end_to_end_writes_per_second": 58418.35512768716
+          }
+        },
+        {
+          "layout": "slotted-batched",
+          "trials": 6,
+          "medians": {
+            "late_lag_p50": 21.80848738730326,
+            "late_lag_p95": 149.12904107092405,
+            "max_late_run": 35.0,
+            "actual_late_pct": 78.369140625,
+            "commands_per_second": 64140.06296711485,
+            "add_server_us": 3.815,
+            "range_server_us": 22.88,
+            "add_p99_us": 19.583,
+            "range_p99_us": 60.159,
+            "series_bytes": 1313846.0,
+            "server_us_per_write_including_reads": 6.109962463378906,
+            "chunks_per_series": 5.0,
+            "buffer_growths": 4.0,
+            "chunk_splits": 0.0,
+            "end_to_end_writes_per_second": 58308.824616629754
+          }
+        }
+      ],
+      "comparisons": [
+        {
+          "candidate": "rotated-batched",
+          "baseline": "packed-batched",
+          "end_to_end": {
+            "metric": "commands_per_second",
+            "lower_is_better": false,
+            "paired_trials": 6,
+            "median_gain_percent": 12.490639913224955,
+            "q1_gain_percent": 5.252236129875615,
+            "q3_gain_percent": 13.20596870222941,
+            "minimum_gain_percent": 2.2921499203974127,
+            "maximum_gain_percent": 21.461148923975237,
+            "wins": 6,
+            "ties": 0,
+            "losses": 0,
+            "pairs": [
+              {
+                "trial": 1,
+                "seed": 91,
+                "candidate": 65306.24054606573,
+                "baseline": 63842.86633616197,
+                "speed_ratio": 1.0229214992039741,
+                "gain_percent": 2.2921499203974127
+              },
+              {
+                "trial": 2,
+                "seed": 271,
+                "candidate": 64341.22185694835,
+                "baseline": 52972.67679990472,
+                "speed_ratio": 1.2146114892397524,
+                "gain_percent": 21.461148923975237
+              },
+              {
+                "trial": 3,
+                "seed": 991,
+                "candidate": 62445.21090170761,
+                "baseline": 60660.77725916065,
+                "speed_ratio": 1.0294165970693605,
+                "gain_percent": 2.9416597069360506
+              },
+              {
+                "trial": 4,
+                "seed": 2311,
+                "candidate": 64179.87253865002,
+                "baseline": 57209.4882816444,
+                "speed_ratio": 1.121839653986943,
+                "gain_percent": 12.183965398694308
+              },
+              {
+                "trial": 5,
+                "seed": 5783,
+                "candidate": 64934.87169811508,
+                "baseline": 57290.999525441104,
+                "speed_ratio": 1.1334218679372068,
+                "gain_percent": 13.342186793720678
+              },
+              {
+                "trial": 6,
+                "seed": 7481,
+                "candidate": 64172.3923205775,
+                "baseline": 56891.773218305316,
+                "speed_ratio": 1.127973144277556,
+                "gain_percent": 12.797314427755602
+              }
+            ]
+          },
+          "server_execution": {
+            "metric": "server_us_per_write_including_reads",
+            "lower_is_better": true,
+            "paired_trials": 6,
+            "median_gain_percent": 34.25154940082407,
+            "q1_gain_percent": 16.209419085995325,
+            "q3_gain_percent": 37.42745832426388,
+            "minimum_gain_percent": 8.275431337340923,
+            "maximum_gain_percent": 57.49167917749374,
+            "wins": 6,
+            "ties": 0,
+            "losses": 0,
+            "pairs": [
+              {
+                "trial": 1,
+                "seed": 91,
+                "candidate": 6.0589447021484375,
+                "baseline": 6.5603485107421875,
+                "speed_ratio": 1.0827543133734092,
+                "gain_percent": 8.275431337340923
+              },
+              {
+                "trial": 2,
+                "seed": 271,
+                "candidate": 6.2303619384765625,
+                "baseline": 9.812301635742188,
+                "speed_ratio": 1.5749167917749374,
+                "gain_percent": 57.49167917749374
+              },
+              {
+                "trial": 3,
+                "seed": 991,
+                "candidate": 6.5130462646484375,
+                "baseline": 7.201263427734375,
+                "speed_ratio": 1.1056674764958216,
+                "gain_percent": 10.566747649582165
+              },
+              {
+                "trial": 4,
+                "seed": 2311,
+                "candidate": 6.2857818603515625,
+                "baseline": 8.368728637695312,
+                "speed_ratio": 1.331374333952348,
+                "gain_percent": 33.13743339523481
+              },
+              {
+                "trial": 5,
+                "seed": 5783,
+                "candidate": 6.1605682373046875,
+                "baseline": 8.508651733398438,
+                "speed_ratio": 1.3811472263021407,
+                "gain_percent": 38.11472263021407
+              },
+              {
+                "trial": 6,
+                "seed": 7481,
+                "candidate": 6.2274017333984375,
+                "baseline": 8.429763793945312,
+                "speed_ratio": 1.3536566540641333,
+                "gain_percent": 35.36566540641333
+              }
+            ]
+          }
+        },
+        {
+          "candidate": "slotted-batched",
+          "baseline": "packed-batched",
+          "end_to_end": {
+            "metric": "commands_per_second",
+            "lower_is_better": false,
+            "paired_trials": 6,
+            "median_gain_percent": 9.887418487685185,
+            "q1_gain_percent": 3.825494767841364,
+            "q3_gain_percent": 13.781239917710977,
+            "minimum_gain_percent": -0.1670834852836922,
+            "maximum_gain_percent": 19.546033582802448,
+            "wins": 5,
+            "ties": 0,
+            "losses": 1,
+            "pairs": [
+              {
+                "trial": 1,
+                "seed": 91,
+                "candidate": 63736.1954499825,
+                "baseline": 63842.86633616197,
+                "speed_ratio": 0.9983291651471631,
+                "gain_percent": -0.1670834852836922
+              },
+              {
+                "trial": 2,
+                "seed": 271,
+                "candidate": 63326.7339969235,
+                "baseline": 52972.67679990472,
+                "speed_ratio": 1.1954603358280245,
+                "gain_percent": 19.546033582802448
+              },
+              {
+                "trial": 3,
+                "seed": 991,
+                "candidate": 64543.9304842472,
+                "baseline": 60660.77725916065,
+                "speed_ratio": 1.0640142345769257,
+                "gain_percent": 6.401423457692568
+              },
+              {
+                "trial": 4,
+                "seed": 2311,
+                "candidate": 64860.349720896134,
+                "baseline": 57209.4882816444,
+                "speed_ratio": 1.133734135176778,
+                "gain_percent": 13.3734135176778
+              },
+              {
+                "trial": 5,
+                "seed": 5783,
+                "candidate": 58990.73861690476,
+                "baseline": 57290.999525441104,
+                "speed_ratio": 1.029668518712243,
+                "gain_percent": 2.9668518712242964
+              },
+              {
+                "trial": 6,
+                "seed": 7481,
+                "candidate": 64809.50486917042,
+                "baseline": 56891.773218305316,
+                "speed_ratio": 1.1391718205105537,
+                "gain_percent": 13.917182051055367
+              }
+            ]
+          },
+          "server_execution": {
+            "metric": "server_us_per_write_including_reads",
+            "lower_is_better": true,
+            "paired_trials": 6,
+            "median_gain_percent": 28.37609396753129,
+            "q1_gain_percent": 14.518608424469882,
+            "q3_gain_percent": 39.353838645761286,
+            "minimum_gain_percent": 6.584378462934359,
+            "maximum_gain_percent": 51.321529925028585,
+            "wins": 6,
+            "ties": 0,
+            "losses": 0,
+            "pairs": [
+              {
+                "trial": 1,
+                "seed": 91,
+                "candidate": 6.1550750732421875,
+                "baseline": 6.5603485107421875,
+                "speed_ratio": 1.0658437846293436,
+                "gain_percent": 6.584378462934359
+              },
+              {
+                "trial": 2,
+                "seed": 271,
+                "candidate": 6.484405517578125,
+                "baseline": 9.812301635742188,
+                "speed_ratio": 1.5132152992502859,
+                "gain_percent": 51.321529925028585
+              },
+              {
+                "trial": 3,
+                "seed": 991,
+                "candidate": 6.064849853515625,
+                "baseline": 7.201263427734375,
+                "speed_ratio": 1.1873770335072686,
+                "gain_percent": 18.737703350726864
+              },
+              {
+                "trial": 4,
+                "seed": 2311,
+                "candidate": 6.06365966796875,
+                "baseline": 8.368728637695312,
+                "speed_ratio": 1.3801448458433572,
+                "gain_percent": 38.01448458433572
+              },
+              {
+                "trial": 5,
+                "seed": 5783,
+                "candidate": 7.522308349609375,
+                "baseline": 8.508651733398438,
+                "speed_ratio": 1.1311224344905089,
+                "gain_percent": 13.112243449050887
+              },
+              {
+                "trial": 6,
+                "seed": 7481,
+                "candidate": 6.0298614501953125,
+                "baseline": 8.429763793945312,
+                "speed_ratio": 1.3980028999956982,
+                "gain_percent": 39.80028999956981
+              }
+            ]
+          }
+        },
+        {
+          "candidate": "slotted-batched",
+          "baseline": "rotated-batched",
+          "end_to_end": {
+            "metric": "commands_per_second",
+            "lower_is_better": false,
+            "paired_trials": 6,
+            "median_gain_percent": -0.2919583566918016,
+            "q1_gain_percent": -2.197278103572467,
+            "q3_gain_percent": 1.0434028045072263,
+            "minimum_gain_percent": -9.153992185962634,
+            "maximum_gain_percent": 3.360897580829847,
+            "wins": 3,
+            "ties": 0,
+            "losses": 3,
+            "pairs": [
+              {
+                "trial": 1,
+                "seed": 91,
+                "candidate": 63736.1954499825,
+                "baseline": 65306.24054606573,
+                "speed_ratio": 0.9759587279415395,
+                "gain_percent": -2.4041272058460517
+              },
+              {
+                "trial": 2,
+                "seed": 271,
+                "candidate": 63326.7339969235,
+                "baseline": 64341.22185694835,
+                "speed_ratio": 0.9842326920324829,
+                "gain_percent": -1.576730796751713
+              },
+              {
+                "trial": 3,
+                "seed": 991,
+                "candidate": 64543.9304842472,
+                "baseline": 62445.21090170761,
+                "speed_ratio": 1.0336089758082985,
+                "gain_percent": 3.360897580829847
+              },
+              {
+                "trial": 4,
+                "seed": 2311,
+                "candidate": 64860.349720896134,
+                "baseline": 64179.87253865002,
+                "speed_ratio": 1.010602657115536,
+                "gain_percent": 1.0602657115535985
+              },
+              {
+                "trial": 5,
+                "seed": 5783,
+                "candidate": 58990.73861690476,
+                "baseline": 64934.87169811508,
+                "speed_ratio": 0.9084600781403737,
+                "gain_percent": -9.153992185962634
+              },
+              {
+                "trial": 6,
+                "seed": 7481,
+                "candidate": 64809.50486917042,
+                "baseline": 64172.3923205775,
+                "speed_ratio": 1.009928140833681,
+                "gain_percent": 0.9928140833681098
+              }
+            ]
+          },
+          "server_execution": {
+            "metric": "server_us_per_write_including_reads",
+            "lower_is_better": true,
+            "paired_trials": 6,
+            "median_gain_percent": 0.8571134481289155,
+            "q1_gain_percent": -3.3287732036494186,
+            "q3_gain_percent": 3.566386261210275,
+            "minimum_gain_percent": -18.102689347684098,
+            "maximum_gain_percent": 7.390066068544221,
+            "wins": 3,
+            "ties": 0,
+            "losses": 3,
+            "pairs": [
+              {
+                "trial": 1,
+                "seed": 91,
+                "candidate": 6.1550750732421875,
+                "baseline": 6.0589447021484375,
+                "speed_ratio": 0.9843819336157807,
+                "gain_percent": -1.5618066384219254
+              },
+              {
+                "trial": 2,
+                "seed": 271,
+                "candidate": 6.484405517578125,
+                "baseline": 6.2303619384765625,
+                "speed_ratio": 0.9608223794127475,
+                "gain_percent": -3.9177620587252493
+              },
+              {
+                "trial": 3,
+                "seed": 991,
+                "candidate": 6.064849853515625,
+                "baseline": 6.5130462646484375,
+                "speed_ratio": 1.0739006606854422,
+                "gain_percent": 7.390066068544221
+              },
+              {
+                "trial": 4,
+                "seed": 2311,
+                "candidate": 6.06365966796875,
+                "baseline": 6.2857818603515625,
+                "speed_ratio": 1.0366317050338711,
+                "gain_percent": 3.6631705033871143
+              },
+              {
+                "trial": 5,
+                "seed": 5783,
+                "candidate": 7.522308349609375,
+                "baseline": 6.1605682373046875,
+                "speed_ratio": 0.818973106523159,
+                "gain_percent": -18.102689347684098
+              },
+              {
+                "trial": 6,
+                "seed": 7481,
+                "candidate": 6.0298614501953125,
+                "baseline": 6.2274017333984375,
+                "speed_ratio": 1.0327603353467976,
+                "gain_percent": 3.2760335346797564
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

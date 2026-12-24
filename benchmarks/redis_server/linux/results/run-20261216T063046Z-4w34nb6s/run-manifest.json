@@ -1,0 +1,209 @@
+{
+  "status": "complete",
+  "started_at_utc": "2026-12-16T06:30:46.083095+00:00",
+  "source_commit": "0dcfe6556e6e26b5e7a175f4f8d7d54af8c72519",
+  "build_root": "/home/rwong2020/rls-linux",
+  "private_server_root": "/tmp/rlsrun-5fuen_aa",
+  "validated_binary_sha256": {
+    "redis-core/src/redis-server": "18e2a9805f318c19f779bb4348f8f451746e7b83a77942de7a4403c160295fe6",
+    "timeseries-stock.so": "ef77fdc8acde68f5ed45cf8ec32dd01458fa473d82c140dc92823a07cbb0118b",
+    "modules/timing/timeseries-replay-packed.so": "470079e7892abeafce57f29e944c0de1693a3893f9500648ceb803918953f0e9",
+    "modules/timing/timeseries-replay-rotated.so": "763b100a7f08328a6c80e1ef95c5116ff0fc7770b3fcc95498f68c71aa7f55ae",
+    "modules/timing/timeseries-replay-slotted.so": "18a8c3ca27d08142fcabea792ce63ec1efa8f52873936c75c1e0a494c6f0f208"
+  },
+  "benchmark_source_sha256": {
+    "apply_redis_changes.py": "754948a4b2b625ba822298344eb7a8f4540869be7d8890635ae418c05ae5bbf8",
+    "compare_backfill_patterns.py": "89d7bc71af856e028e59af7bd6b2de1f84143b42076f4c0e6ec63e9475540cc1",
+    "compare_growth_sweep.py": "4a0aad4ac4debeb6dc7eb46cccdee10b84893027a8676c9ea5d0097be92c3062",
+    "compare_redis_benchmark.py": "12914168be042dee8ff248a46da59368a3c63859da285d116d119ea456121ccb",
+    "compare_redis_server.py": "63e875d4c92211b2f1a13246a0ea9667a8e79453833811ffca4fce2c7f32ac6c",
+    "diagnose_backfill.py": "6f8733205debe6b8381fef18d3556f3f32a6d4f09e7d3d9d00f9a7feec1f1121",
+    "packed_trace_profile.py": "7f0d9a2e3c4bb6f1c822ac6c00a80ef94768282dcb938ffe9f75ed89683168a3",
+    "project_citibike_trace.py": "c6f480ed567999c74325109ed291661a2fc8fce62aa149c0958faf5fe2804dad",
+    "project_madis_trace.py": "8b847e389d320d4f3d07a305c54f2132bfc0f12f889b982b2a9bb1e7b4fe9f0d",
+    "project_ooi_trace.py": "3bf5d876dbd99a5a055c338f90789c72e3802047447052ad6f94c62fe24339b6",
+    "project_tardis_trade_trace.py": "bcbd58d134bccb5f40f475ff9cb8dfda9149745c155d28a53ac1259bf6a06197",
+    "summarize_late_arrival_sweep.py": "85d6a8dc318bcfd499f0bb7c6c37a8a0bde088139ebd46e034ece212098d3f6b"
+  },
+  "kit_sha256": {
+    "README.md": "ebae34a6f1746d2ece6a91812cfc86238d48f57ffdfec0f9ef2a95d4c8a11fb2",
+    "SHA256SUMS": "097f2016986e7d2360c1f6cf114318540d64a571bd619cbe828e54755efeb26e",
+    "capture_environment.py": "2f95c936c5406892708693b00780ca4f39542f91df9faf46101686a58279c158",
+    "inputs.lock.json": "e3b3a66cf32c803ef64c591a9d387e6e00bf8eacc5812af54e2b2b50cd09cf6d",
+    "run_linux_replays.py": "1160e0fec276a37eefd56f759073a6ab23a8318340df50a8f84fd280a228415a",
+    "summarize_linux_results.py": "585d96ae2b8ad00fba85dce6fc8b1e31505d198d122d7f3ffefde8c057463731"
+  },
+  "protocol": {
+    "chunk_kib": 256,
+    "layouts": [
+      "packed-batched",
+      "rotated-batched",
+      "slotted-batched"
+    ],
+    "trials_per_layout_case": 6,
+    "seeds": [
+      91,
+      271,
+      991,
+      2311,
+      5783,
+      7481
+    ],
+    "expected_rows": 54,
+    "receipt_ties": "event-ascending",
+    "range_width_ms": 120000,
+    "prefill": {
+      "ocean-ii": 32758,
+      "citi-bike": 32768
+    },
+    "range_every": {
+      "ocean-ii": [
+        0
+      ],
+      "citi-bike": [
+        0,
+        10
+      ]
+    },
+    "series_per_case": 2,
+    "cpu_affinity_policy": "inherited; wrapper does not pin CPUs",
+    "persistence": "RDB saves and AOF disabled by upstream harness",
+    "transport": "private local Unix socket; no TCP listener",
+    "arrival_replay": "arrival order only; no original interarrival sleeps",
+    "repetitions": "same recorded write trace; seeds vary query windows and case/layout order",
+    "server_lifetime": "fresh per layout/trial; Citi Bike cases share the process with deletion/prefill between cases",
+    "timed_interval": "client command replay; prefill and correctness checks are outside timing"
+  },
+  "projections": [
+    {
+      "dataset": "ocean-ii",
+      "source_url": "https://thredds.dataexplorer.oceanobservatories.org/thredds/dodsC/ooigoldcopy/public/CE05MOAS-G1135-04-DOSTAM000-recovered_host-dosta_abcdjm_glider_recovered/deployment0001_CE05MOAS-G1135-05-CTDGVM000-recovered_host-ctdgv_m_glider_instrument_recovered_20250520T195452.121000-20250728T165946.008000.nc.ascii?ingestion_timestamp%5B0:1:65535%5D,time%5B0:1:65535%5D,depth%5B0:1:65535%5D",
+      "raw_sha256": "40eefe7726c76223d9b319342b680c3d68c08a5d8845a5cbcce1c2d76264c78d",
+      "trace_sha256": "3c251367ebd54f9811dbf83a0fc16836d524447f1c720e4a1f5453196ad5a276",
+      "script": "/home/rwong2020/rls-linux/rotated-sort/benchmarks/redis_server/project_ooi_trace.py",
+      "arguments": [
+        "/home/rwong2020/linux-replay-kit/inputs/raw/g1135-subset.txt",
+        "/home/rwong2020/rls-linux/linux-results/run-20261216T063046Z-4w34nb6s/inputs/g1135-trace.csv",
+        "--prefill",
+        "32758"
+      ],
+      "records": 65536,
+      "prefill": 32758
+    },
+    {
+      "dataset": "citi-bike",
+      "source_url": "https://s3.amazonaws.com/tripdata/JC-202606-citibike-tripdata.csv.zip",
+      "raw_sha256": "db9ef503532e30edfef457553a827d7485e2c9442ec131a538ae75f8d464322d",
+      "trace_sha256": "42ddbd66b412603a5548f3dbeb9667613ae887c1648dbec085a90fc61acad094",
+      "script": "/home/rwong2020/rls-linux/rotated-sort/benchmarks/redis_server/project_citibike_trace.py",
+      "arguments": [
+        "/home/rwong2020/rls-linux/linux-results/run-20261216T063046Z-4w34nb6s/inputs/citibike-trace.csv",
+        "/home/rwong2020/linux-replay-kit/inputs/raw/JC-202606-citibike-tripdata.csv.zip",
+        "--records",
+        "65536",
+        "--prefill",
+        "32768"
+      ],
+      "records": 65536,
+      "prefill": 32768
+    }
+  ],
+  "timing_invocations": [
+    {
+      "dataset": "ocean-ii",
+      "started_at_utc": "2026-12-16T06:30:48.735679+00:00",
+      "script": "/home/rwong2020/rls-linux/rotated-sort/benchmarks/redis_server/compare_backfill_patterns.py",
+      "arguments": [
+        "/tmp/rlsrun-5fuen_aa/ocean-ii",
+        "/home/rwong2020/rls-linux/modules/timing",
+        "--trace",
+        "/home/rwong2020/rls-linux/linux-results/run-20261216T063046Z-4w34nb6s/inputs/g1135-trace.csv",
+        "--trace-prefill",
+        "32758",
+        "--receipt-ties",
+        "event-ascending",
+        "--trace-range-ms",
+        "120000",
+        "--chunks",
+        "256",
+        "--range-every",
+        "0",
+        "--trials",
+        "6",
+        "--layouts",
+        "packed-batched",
+        "rotated-batched",
+        "slotted-batched"
+      ],
+      "result_csv": "ocean-ii-linux-trials.csv",
+      "finished_at_utc": "2026-12-16T06:31:37.876264+00:00",
+      "status": "completed"
+    },
+    {
+      "dataset": "citi-bike",
+      "started_at_utc": "2026-12-16T06:31:37.879840+00:00",
+      "script": "/home/rwong2020/rls-linux/rotated-sort/benchmarks/redis_server/compare_backfill_patterns.py",
+      "arguments": [
+        "/tmp/rlsrun-5fuen_aa/citi-bike",
+        "/home/rwong2020/rls-linux/modules/timing",
+        "--trace",
+        "/home/rwong2020/rls-linux/linux-results/run-20261216T063046Z-4w34nb6s/inputs/citibike-trace.csv",
+        "--trace-prefill",
+        "32768",
+        "--receipt-ties",
+        "event-ascending",
+        "--trace-range-ms",
+        "120000",
+        "--chunks",
+        "256",
+        "--range-every",
+        "0",
+        "10",
+        "--trials",
+        "6",
+        "--layouts",
+        "packed-batched",
+        "rotated-batched",
+        "slotted-batched"
+      ],
+      "result_csv": "citibike-linux-trials.csv",
+      "finished_at_utc": "2026-12-16T06:33:08.724699+00:00",
+      "status": "completed"
+    }
+  ],
+  "exit_code": 0,
+  "finished_at_utc": "2026-12-16T06:33:09.051999+00:00",
+  "result_file_sha256": {
+    "citibike-linux-trials.csv": "fb098a0c3c38e29f193b97eb7c5e3b71b6d966e85ec9956548eb1e251a79a369",
+    "environment-after.json": "28550b201ed31d78eedf8b7282d002da2c17aa1c137f535422cc32c96d445213",
+    "environment-before.json": "c13b42d294147555c329da211651b518f0474e986a7465fe9d562f0d6dcbee05",
+    "inputs/citibike-trace.csv": "42ddbd66b412603a5548f3dbeb9667613ae887c1648dbec085a90fc61acad094",
+    "inputs/g1135-trace.csv": "3c251367ebd54f9811dbf83a0fc16836d524447f1c720e4a1f5453196ad5a276",
+    "linux-summary.json": "366af3a0dbe06d0600c21acbfc6f976b790644639b93f772da37b2e67c372673",
+    "linux-summary.md": "6b01ccbadb270fe0d1b7402fdf2033e21c4f459c8876811df3f54ac484721b32",
+    "logs/citi-bike-progress.log": "85ad96b6c44fcfbd7099bb6373b1a3fb50910d631f0eb13d03b2c00b298da853",
+    "logs/citi-bike-projection.json": "d36d57e67e12481e6194ce47d75a21c8bd2d7be636e67ae36616094fcae30ca1",
+    "logs/citi-bike-projection.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "logs/ocean-ii-progress.log": "c735df30788bd98a3766534cc95d4e91b99a393fb4ca99bcb458be760a8a2533",
+    "logs/ocean-ii-projection.json": "45abaf8a563e41943ff3b7433a7187fede52ba19de37f3133bc39f5247bdfe35",
+    "logs/ocean-ii-projection.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "logs/redis-citi-bike-rotated.log": "1e6429eb3019a9c13b6beb347b184da2c8afc263c4d7bea3cbe13b7f9006b116",
+    "logs/redis-ocean-ii-rotated.log": "7f7586ac2f651565592e1c3dbc7bb0e213061d6f65f93c7779a182ff078700ec",
+    "ocean-ii-linux-trials.csv": "f6cf62a9e7da16eaf4820ab8fa8757dd4b15ca7abe5ea207f8cd62ada85baae2",
+    "provenance/README.md": "5b4820eed9eba7f22d7bf74870fc2819df6256b84fc596a564d62bf779848430",
+    "provenance/build-manifest.json": "d3c3fb2114376ded1a86e979e512aaf3e709ba1e01063ae141657d4313159bbb",
+    "provenance/capture_environment.py": "2f95c936c5406892708693b00780ca4f39542f91df9faf46101686a58279c158",
+    "provenance/inputs.lock.json": "e3b3a66cf32c803ef64c591a9d387e6e00bf8eacc5812af54e2b2b50cd09cf6d",
+    "provenance/run_linux_replays.py": "1160e0fec276a37eefd56f759073a6ab23a8318340df50a8f84fd280a228415a",
+    "provenance/summarize_linux_results.py": "585d96ae2b8ad00fba85dce6fc8b1e31505d198d122d7f3ffefde8c057463731",
+    "provenance/verification.json": "e8ada7a9a73937bb31cc3344b91f717309f3acd1a6f1ebb56e1657999cf6eff8"
+  },
+  "documentation_updates": {
+    "provenance/README.md": {
+      "original_sha256": "ebae34a6f1746d2ece6a91812cfc86238d48f57ffdfec0f9ef2a95d4c8a11fb2",
+      "sha256": "5b4820eed9eba7f22d7bf74870fc2819df6256b84fc596a564d62bf779848430",
+      "reason": "Protocol documentation revised for repository distribution; measurements and executable snapshots unchanged."
+    }
+  },
+  "original_archive_sha256": "45b3492447614a315157d3e1a04c7874898b2ad26f6e4bf42ce509300c055628"
+}

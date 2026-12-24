@@ -1,0 +1,86 @@
+[
+  {
+    "exchange": "binance-futures",
+    "symbol": "BTCUSDT",
+    "source_sha256": "f636e8cebb88575280d6c3c258b6a9579941de7f696a3ade8d5af77885bb2725",
+    "chunk_kib": 256,
+    "first_receipt_utc": "2020-02-01T00:00:02.497052+00:00",
+    "last_receipt_utc": "2020-02-01T23:59:54.937135+00:00",
+    "day": {
+      "records": 229564,
+      "late_records": 0,
+      "late_pct": 0.0,
+      "shift_p50_if_late": null,
+      "shift_p95_if_late": null,
+      "shift_max": 0,
+      "shifts_at_least_4096": 0,
+      "final_chunks": 15
+    },
+    "window": {
+      "start_row": 0,
+      "prefill": 32768,
+      "first_receipt_utc": "2020-02-01T00:00:02.497052+00:00",
+      "timed_start_utc": "2020-02-01T02:51:22.678969+00:00",
+      "last_receipt_utc": "2020-02-01T04:54:07.506465+00:00",
+      "records": 16384,
+      "late_records": 0,
+      "late_pct": 0.0,
+      "shift_p50_if_late": null,
+      "shift_p95_if_late": null,
+      "shift_max": 0,
+      "shifts_at_least_4096": 0,
+      "final_chunks": 3
+    }
+  },
+  {
+    "exchange": "bitmex",
+    "symbol": "XBTUSD",
+    "source_sha256": "3a65ce2f96ce1de03a784d790548044765b292d8b031c8ef886781d2ed1e0d04",
+    "chunk_kib": 256,
+    "first_receipt_utc": "2019-07-01T00:00:05.934605+00:00",
+    "last_receipt_utc": "2019-07-01T23:59:59.883881+00:00",
+    "day": {
+      "records": 1460963,
+      "late_records": 0,
+      "late_pct": 0.0,
+      "shift_p50_if_late": null,
+      "shift_p95_if_late": null,
+      "shift_max": 0,
+      "shifts_at_least_4096": 0,
+      "final_chunks": 90
+    },
+    "window": {
+      "start_row": 0,
+      "prefill": 32768,
+      "first_receipt_utc": "2019-07-01T00:00:05.934605+00:00",
+      "timed_start_utc": "2019-07-01T00:18:20.266361+00:00",
+      "last_receipt_utc": "2019-07-01T00:31:19.741263+00:00",
+      "records": 16384,
+      "late_records": 0,
+      "late_pct": 0.0,
+      "shift_p50_if_late": null,
+      "shift_p95_if_late": null,
+      "shift_max": 0,
+      "shifts_at_least_4096": 0,
+      "final_chunks": 3
+    }
+  },
+  {
+    "exchange": "okex",
+    "symbol": "BTC-USDT",
+    "source_sha256": "1bcee79ee43b001e360423ae5a56bb79bbe6f7ea52188e4515dd6d770547ed69",
+    "chunk_kib": 256,
+    "first_receipt_utc": "2020-01-01T00:00:10.704604+00:00",
+    "last_receipt_utc": "2020-01-01T23:59:25.683456+00:00",
+    "day": {
+      "records": 70079,
+      "late_records": 0,
+      "late_pct": 0.0,
+      "shift_p50_if_late": null,
+      "shift_p95_if_late": null,
+      "shift_max": 0,
+      "shifts_at_least_4096": 0,
+      "final_chunks": 5
+    }
+  }
+]

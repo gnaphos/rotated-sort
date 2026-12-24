@@ -1,0 +1,30 @@
+{
+  "source_sha256": "40eefe7726c76223d9b319342b680c3d68c08a5d8845a5cbcce1c2d76264c78d",
+  "records": 65536,
+  "prefill": 32758,
+  "first_observation_utc": "2025-05-20T19:54:52.121000+00:00",
+  "last_observation_utc": "2025-05-22T13:52:17.752000+00:00",
+  "first_ingested_utc": "2026-01-06T23:38:43.013000+00:00",
+  "last_ingested_utc": "2026-01-06T23:39:20.309000+00:00",
+  "file_order_resolves_ties_by_event": true,
+  "packed_64_kib": {
+    "records": 32778,
+    "late_records": 32033,
+    "late_pct": 97.72713405332846,
+    "shift_p50_if_late": 489,
+    "shift_p95_if_late": 980,
+    "shift_max": 3361,
+    "shifts_at_least_4096": 0,
+    "final_chunks": 21
+  },
+  "packed_256_kib": {
+    "records": 32778,
+    "late_records": 32033,
+    "late_pct": 97.72713405332846,
+    "shift_p50_if_late": 8682,
+    "shift_p95_if_late": 9059,
+    "shift_max": 9741,
+    "shifts_at_least_4096": 19396,
+    "final_chunks": 5
+  }
+}

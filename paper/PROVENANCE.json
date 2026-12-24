@@ -50,15 +50,15 @@
     "overfull_boxes": false,
     "remaining_rerun_warnings": false,
     "pdf_sha256": {
-      "rotated-backfill.pdf": "2f070630bdea2f93d032310ed1ed32c78bfb52e87104af3c9ad3dbba4466b63c",
+      "rotated-backfill.pdf": "197c2dbd07426cb0ac9c88e077d96429610fb5c35496897c38ccd01b356b91e1",
       "rotated-backfill-supplement.pdf": "6ab7ef726255e4c32298d84f8e689332f20c26cb13f525112a6a73aee5fd0c1d",
-      "rotated-backfill-full.pdf": "3313f9fc29265f9ff6b55947b33af3710558683dd05a62d24380b7a9733f1f4c"
+      "rotated-backfill-full.pdf": "fd3c7dfc8d3698f504a21580e64277435e794d39e44aef30c614535cabb238c7"
     },
-    "verified_on": "2026-12-24",
+    "verified_on": "2026-12-25",
     "full_pdf_pages": 26,
     "full_version_tables": "Tables 9--15 contain the complete replay, diagnostic and Linux summaries."
   },
-  "manuscript_updated": "2026-12-24",
+  "manuscript_updated": "2026-12-25",
   "apple_environment": {
     "source": "Hardware and software configuration supplied by Franky Lam for the recorded Mac experiments",
     "computer": "14-inch MacBook Pro (2023)",
@@ -124,6 +124,6 @@
     "diagnostics": "Tables 11--13",
     "worked_example": "Section 4.1",
     "stress_trials_and_arrival_share": "Sections 6.2--6.3",
-    "artifact_commit": "8fb1d9d0b5bbaf74f53ca47f7d12ccb573ef0029"
+    "artifact_url": "https://github.com/gnaphos/rotated-sort/tree/main"
   }
 }

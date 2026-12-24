@@ -76,7 +76,7 @@ These hashes identify the downloads prepared for the Linux run. The earlier upst
 
 Sources:
 
-- [Pinned benchmark source](https://github.com/gnaphos/rotated-sort/tree/0dcfe6556e6e26b5e7a175f4f8d7d54af8c72519/benchmarks/redis_server).
+- [Benchmark source](https://github.com/gnaphos/rotated-sort/tree/main/benchmarks/redis_server). The measured software revision is recorded in the protocol table above.
 - [Ocean Observatories Initiative data access](https://oceanobservatories.org/data-access/); the exact G1135 URL is in `inputs.lock.json`.
 - [Citi Bike system data](https://citibikenyc.com/system-data) and the [June 2026 Jersey City archive](https://s3.amazonaws.com/tripdata/JC-202606-citibike-tripdata.csv.zip).
 

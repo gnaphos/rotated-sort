@@ -34,7 +34,7 @@ The main PDF has 12 content pages, including acknowledgements, followed by one r
 
 The full version shares the main scientific text and generated data. Its wrapper selects a single-column layout and includes the complete replay, diagnostic and Linux tables as regular numbered sections, together with the worked example and supporting sweeps. It omits the PVLDB publication block. Tables S1--S7 in the separate supporting PDF correspond to Tables 9--15 in the full version.
 
-The PVLDB manuscript cites the [extended version hosted at UNSW](https://cgi.cse.unsw.edu.au/~wong/rotated-backfill-full.pdf). Its supporting references use that version's numbering: Table 9 for the synthetic sweep, Table 10 for recorded replays, Tables 11--13 for diagnostics, Section 4.1 for the worked example, and Sections 6.2--6.3 for the stress trials and arrival-share sweep. The reproducibility link points to the verified GitHub artifact snapshot at commit `8fb1d9d0b5bbaf74f53ca47f7d12ccb573ef0029`.
+The PVLDB manuscript cites the [extended version hosted at UNSW](https://cgi.cse.unsw.edu.au/~wong/rotated-backfill-full.pdf). Its supporting references use that version's numbering: Table 9 for the synthetic sweep, Table 10 for recorded replays, Tables 11--13 for diagnostics, Section 4.1 for the worked example, and Sections 6.2--6.3 for the stress trials and arrival-share sweep. The artifact links point to the maintained [main branch](https://github.com/gnaphos/rotated-sort/tree/main). The recorded software revisions and measurement provenance remain in `PROVENANCE.json` and the benchmark manifests.
 
 ## Files
 
@@ -90,5 +90,5 @@ The default Linux audit passed 37 checks and matched all 927 numerical compariso
 
 ## Source revisions
 
-- [Research code and original experimental data](https://github.com/gnaphos/rotated-sort/tree/0dcfe6556e6e26b5e7a175f4f8d7d54af8c72519)
-- [Official PVLDB template](https://github.com/vldbproceedings/VLDB-Template/tree/39c95f5c6fcbe652a83be24e4eff8f2134cd3fbc)
+- [Research code and experimental data](https://github.com/gnaphos/rotated-sort/tree/main)
+- [Official PVLDB template](https://github.com/vldbproceedings/VLDB-Template)

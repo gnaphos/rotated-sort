@@ -13,7 +13,7 @@
 %%% VLDB block end %%%
 \renewcommand\vldbdoi{XX.XX/XXX.XX}
 \renewcommand\vldbpages{XXX-XXX}
-\renewcommand\vldbavailabilityurl{https://github.com/gnaphos/rotated-sort}
+\renewcommand\vldbavailabilityurl{https://github.com/gnaphos/rotated-sort/tree/8fb1d9d0b5bb}
 \fi
 \usepackage{amsmath,booktabs,graphicx}
 \usepackage{algorithm,algpseudocode}
@@ -40,9 +40,9 @@
 \newcommand{\recordedresults}{Table~\ref{tab:all-observed}}
 \newcommand{\diagnosticresults}{Tables~\ref{tab:all-write-depth-memory}--\ref{tab:all-range-phases}}
 \else
-\newcommand{\patternresults}{Supplementary Table~S1}
-\newcommand{\recordedresults}{Supplementary Table~S2}
-\newcommand{\diagnosticresults}{Supplementary Tables~S3--S5}
+\newcommand{\patternresults}{Table~9 of the extended version~\cite{lamwong2026extended}}
+\newcommand{\recordedresults}{Table~10 of the extended version~\cite{lamwong2026extended}}
+\newcommand{\diagnosticresults}{Tables~11--13 of the extended version~\cite{lamwong2026extended}}
 \fi
 
 \newcommand{\plotslotted}[1]{%
@@ -276,7 +276,7 @@ Growth after a full chunk is a separate cost from creating space within a block.
 \subsection{Worked example across chunks}
 \input{chunk-worked-example.tex}
 \else
-A conceptual example of rank lookup, insertion and splitting is retained in Supplementary Section~C. The evaluated Redis commands route by timestamp; they do not implement a global-rank API.
+A conceptual example of rank lookup, insertion and splitting appears in Section~4.1 of the extended version~\cite{lamwong2026extended}. The evaluated Redis commands route by timestamp; they do not implement a global-rank API.
 \fi
 
 \section{Evaluation methodology}\label{sec:method}
@@ -336,7 +336,7 @@ The same stress test also reports lower tail latency. The median p99 across runs
 \subsection{Individual stress trials and arrival-share sensitivity}
 \input{allocation-supporting-results.tex}
 \else
-Supplementary Section~D retains the individual stress trials and the earlier late-arrival-share sweep, including its range-read schedules.
+Sections~6.2--6.3 of the extended version~\cite{lamwong2026extended} retain the individual stress trials and the earlier late-arrival-share sweep, including its range-read schedules.
 \fi
 The following matched comparisons vary insertion depth and layout under a common allocation policy.
 

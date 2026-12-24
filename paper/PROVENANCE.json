@@ -50,15 +50,15 @@
     "overfull_boxes": false,
     "remaining_rerun_warnings": false,
     "pdf_sha256": {
-      "rotated-backfill.pdf": "c624ca1fb4521dc48ee913cd284dfa9075ef03f81463ee35d4f757e25eebcd44",
+      "rotated-backfill.pdf": "2f070630bdea2f93d032310ed1ed32c78bfb52e87104af3c9ad3dbba4466b63c",
       "rotated-backfill-supplement.pdf": "6ab7ef726255e4c32298d84f8e689332f20c26cb13f525112a6a73aee5fd0c1d",
       "rotated-backfill-full.pdf": "3313f9fc29265f9ff6b55947b33af3710558683dd05a62d24380b7a9733f1f4c"
     },
-    "verified_on": "2026-12-23",
+    "verified_on": "2026-12-24",
     "full_pdf_pages": 26,
     "full_version_tables": "Tables 9--15 contain the complete replay, diagnostic and Linux summaries."
   },
-  "manuscript_updated": "2026-12-23",
+  "manuscript_updated": "2026-12-24",
   "apple_environment": {
     "source": "Hardware and software configuration supplied by Franky Lam for the recorded Mac experiments",
     "computer": "14-inch MacBook Pro (2023)",
@@ -113,5 +113,17 @@
     "mac_recovered_trial_rows": 2196,
     "scope": "Regeneration from archived measurements and profiles, plus the default Linux data/protocol audit.",
     "fresh_timed_experiments_run": false
+  },
+  "extended_version_reference": {
+    "url": "https://cgi.cse.unsw.edu.au/~wong/rotated-backfill-full.pdf",
+    "checked_on": "2026-12-24",
+    "hosted_pages": 26,
+    "hosted_pdf_sha256": "b324533a4dbdef8920a164f669b787a700253921c13f05038c0321d55767f8f0",
+    "synthetic_sweep": "Table 9",
+    "recorded_replays": "Table 10",
+    "diagnostics": "Tables 11--13",
+    "worked_example": "Section 4.1",
+    "stress_trials_and_arrival_share": "Sections 6.2--6.3",
+    "artifact_commit": "8fb1d9d0b5bbaf74f53ca47f7d12ccb573ef0029"
   }
 }
